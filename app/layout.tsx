@@ -95,7 +95,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/contractors">For main contractors</Link>
                 <Link href="/looking-for-work">Looking for work</Link>
                 <Link href="/#checks">What we check</Link>
-                <a href="https://www.facebook.com/groups/2967370086968418" target="_blank" rel="noopener noreferrer">Join our Facebook group</a>
+                <a href="https://www.facebook.com/groups/tlgbtrades" target="_blank" rel="noopener noreferrer">Join our Facebook group</a>
               </div>
               <div>
                 <h3>Account</h3>
