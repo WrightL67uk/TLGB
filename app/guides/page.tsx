@@ -9,6 +9,8 @@ export const metadata = {
 
 const KNOW_HOW = [
   { href: '/guides/finding-leads', title: 'Finding leads worth chasing', text: 'Which leads turn into work, and how to work each type.' },
+  { href: '/guides/get-on-a-tier-1-supply-chain', title: 'Getting onto a tier 1 supply chain', text: 'What main contractors ask for, how to register and how to stay on their approved lists.' },
+  { href: '/guides/chas-smas-constructionline', title: 'CHAS vs SMAS vs Constructionline', text: 'What each accreditation covers and which to get first.' },
   { href: '/guides/winning-tenders', title: 'Winning tenders and PQQs', text: 'Prequalification, pricing to win and getting onto contractors’ approved lists.' },
   { href: '/guides/retention-ban', title: 'The retention ban', text: 'Where the law has got to, when it could start and what to do now.' },
 ];

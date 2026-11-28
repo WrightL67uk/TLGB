@@ -5,12 +5,14 @@ import { HOW_TOS } from '@/lib/howTo';
 import { LEGAL_PAGES } from '@/app/legal/pages';
 import { publicListings } from '@/lib/seo';
 import { ADVICE } from '@/lib/advice';
+import { TRADES } from '@/lib/config';
+import { TRADE_INFO } from '@/lib/tradeInfo';
 
 export const revalidate = 3600;
 
 const STATIC = [
   '/', '/search', '/tenders', '/leads', '/jobs', '/recruitment', '/looking-for-work', '/suppliers', '/suppliers/join',
-  '/help-hub', '/guides', '/guides/finding-leads', '/guides/retention-ban', '/guides/winning-tenders',
+  '/help-hub', '/guides', '/guides/finding-leads', '/guides/retention-ban', '/guides/winning-tenders', '/guides/get-on-a-tier-1-supply-chain', '/guides/chas-smas-constructionline', '/trades',
   '/find', '/advice', '/newsletter', '/accreditation-help', '/contact', '/supply-chains', '/contractors', '/contractors/join', '/join', '/tour', '/tools/payment-dates', '/legal',
 ];
 
@@ -20,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const out: MetadataRoute.Sitemap = [
     ...STATIC.map((p) => ({ url: `${base}${p === '/' ? '' : p}`, lastModified: now })),
+    ...TRADES.filter((t) => TRADE_INFO[t.slug]).map((t) => ({ url: `${base}/trades/${t.slug}` })),
     ...ADVICE.map((a) => ({ url: `${base}/advice/${a.slug}` })),
     ...HOW_TOS.map((h) => ({ url: `${base}/guides/${h.slug}` })),
     ...LEGAL_PAGES.map((l) => ({ url: `${base}/legal/${l.slug}` })),

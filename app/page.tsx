@@ -66,8 +66,23 @@ const CHECKS = [
 
 async function Home() {
   const { count: openTenders } = await db().from('leads').select('id', { count: 'exact', head: true }).eq('kind', 'tender').or(`deadline.is.null,deadline.gte.${new Date().toISOString()}`);
+  const orgLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://www.tlgb.co.uk/#org',
+        name: 'The Little Green Book',
+        url: 'https://www.tlgb.co.uk',
+        description: 'A directory of vetted landscaping and external works trades, with tenders, supply chain routes and guides for subcontractors.',
+        sameAs: ['https://www.facebook.com/groups/tlgbtrades'],
+      },
+      { '@type': 'WebSite', '@id': 'https://www.tlgb.co.uk/#site', url: 'https://www.tlgb.co.uk', name: 'The Little Green Book', publisher: { '@id': 'https://www.tlgb.co.uk/#org' } },
+    ],
+  };
   return (
     <div className="landing">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd).replace(/</g, '\\u003c') }} />
       <section className="band hero-band">
         <div className="band-in">
           <h1>Find a trade you can rely on</h1>

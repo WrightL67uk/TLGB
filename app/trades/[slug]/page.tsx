@@ -1,0 +1,66 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { TRADES, tradeLabel, siteUrl } from '@/lib/config';
+import { TRADE_INFO } from '@/lib/tradeInfo';
+import { tradePlural, tradePluralCap } from '@/lib/seo';
+import { tradeFaqs } from '@/lib/faqs';
+import FaqList from '@/app/FaqList';
+
+export const dynamicParams = false;
+export const generateStaticParams = () => TRADES.filter((t) => TRADE_INFO[t.slug]).map((t) => ({ slug: t.slug }));
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const info = TRADE_INFO[slug];
+  if (!info) return { title: 'Not found | The Little Green Book', robots: { index: false } };
+  return {
+    title: `${tradePluralCap(slug)}: what they do and what to check | The Little Green Book`,
+    description: `${info.does} What to ask for, which accreditations matter, and how to find a vetted one.`,
+    alternates: { canonical: `/trades/${slug}` },
+  };
+}
+
+export default async function TradeInfoPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const info = TRADE_INFO[slug];
+  if (!info) notFound();
+  const plural = tradePlural(slug);
+  const base = siteUrl();
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trades', item: `${base}/trades` },
+      { '@type': 'ListItem', position: 2, name: tradeLabel(slug), item: `${base}/trades/${slug}` },
+    ],
+  };
+  const faqs = [
+    { q: `What does a ${tradeLabel(slug).toLowerCase()} do?`, a: info.does },
+    { q: `What should I check before hiring ${plural}?`, a: `${info.checks.join('; ')}. Ask for the certificate rather than trusting a logo.` },
+    { q: 'What should I ask before they start?', a: info.ask },
+    ...tradeFaqs(slug).filter((f) => !f.q.toLowerCase().startsWith('what does')),
+  ];
+  return (
+    <div className="narrow">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs).replace(/</g, '\\u003c') }} />
+      <p><Link href="/trades">&larr; All trades</Link></p>
+      <h1>{tradePluralCap(slug)}</h1>
+      <p className="lead">{info.does}</p>
+
+      <h2>Typical work</h2>
+      <ul>{info.jobs.map((j) => <li key={j}>{j}</li>)}</ul>
+
+      <h2>What to check before you appoint</h2>
+      <ul>{info.checks.map((c) => <li key={c}>{c}</li>)}</ul>
+      <p><strong>One question to ask:</strong> {info.ask}</p>
+
+      <h2>How The Little Green Book vets {plural}</h2>
+      <p>Businesses marked <strong>Verified</strong> have had their company details, public liability insurance and accreditations checked by us before they were listed. The badge drops off if insurance runs out. Listings we have not checked say so on the page.</p>
+      <p><Link href={`/search?trade=${slug}`} className="sq sq-rust">Find {plural} near you</Link></p>
+
+      <FaqList faqs={faqs} />
+      <p><Link href="/advice">More advice on hiring a trade</Link> &middot; <Link href="/join">Are you a {tradeLabel(slug).toLowerCase()}? List your business</Link></p>
+    </div>
+  );
+}
