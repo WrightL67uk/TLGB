@@ -12,6 +12,16 @@ export const metadata: Metadata = {
   title: 'The Little Green Book',
   description: 'Find vetted landscape and external works trades near your job.',
   icons: { icon: LOGO_SRC },
+  metadataBase: new URL('https://www.tlgb.co.uk'),
+  openGraph: {
+    title: 'The Little Green Book',
+    description: 'Find vetted landscape and external works trades near your job.',
+    url: 'https://www.tlgb.co.uk',
+    siteName: 'The Little Green Book',
+    type: 'website',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'The Little Green Book' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
