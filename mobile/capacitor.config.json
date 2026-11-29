@@ -1,0 +1,15 @@
+{
+  "appId": "uk.co.tlgb.app",
+  "appName": "The Little Green Book",
+  "webDir": "www",
+  "server": {
+    "url": "https://www.tlgb.co.uk",
+    "cleartext": false,
+    "allowNavigation": ["www.tlgb.co.uk", "tlgb.co.uk", "*.tlgb.co.uk", "checkout.stripe.com", "billing.stripe.com", "connect.stripe.com"]
+  },
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1500, "backgroundColor": "#f4f3ec", "showSpinner": false },
+    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+  }
+}
