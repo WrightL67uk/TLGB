@@ -12,6 +12,11 @@ export default function ThanksPage() {
         Not seeing our email? Check your junk folder, and add{' '}
         <strong>{TLGB_EMAIL}</strong> to your contacts so our approval email reaches your inbox.
       </p>
+      <p>
+        While you wait, join our free{' '}
+        <a href="https://www.facebook.com/groups/tlgbtrades" target="_blank" rel="noopener noreferrer">Facebook group for trades</a>{' '}
+        to meet other businesses and hear about new leads and tips.
+      </p>
       <p><Link href="/">Back to the home page</Link></p>
     </div>
   );

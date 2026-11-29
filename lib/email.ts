@@ -94,6 +94,9 @@ async function send(to: string | string[], subject: string, body: string, catego
   }
 }
 
+const FB_GROUP_URL = 'https://www.facebook.com/groups/tlgbtrades';
+const fbLine = () => `<p>Want to meet other trades and hear about new leads and tips? Join our free <a href="${FB_GROUP_URL}">Facebook group for trades</a>.</p>`;
+
 export type ApplicationSummary = {
   id: string;
   tradingName: string;
@@ -140,7 +143,8 @@ export async function emailApplicantReceived(a: ApplicationSummary) {
     'We have your application',
     `<p>Hi ${esc(a.contactName)},</p>
 <p>Thanks for applying to list <strong>${esc(a.tradingName)}</strong> on The Little Green Book.</p>
-<p>We check every business by hand before it goes live, so we will look over your documents and be in touch, usually within two working days.</p>`,
+<p>We check every business by hand before it goes live, so we will look over your documents and be in touch, usually within two working days.</p>
+${fbLine()}`,
     'application-received'
   );
 }
@@ -179,7 +183,7 @@ ${membershipMode
   ? `<p>Log in to choose how you are listed: a free listing, or verified membership paid monthly or yearly${trialDays ? `, starting with ${trialDays} days free` : ''}. Verified members get the badge, every lead and contractor job, and all the member tools.</p>`
   : `<p>To go live, log in and press <strong>Start membership</strong> on your listing page. Once you have paid, contractors searching your area can find you, and you get the full leads feed, the supply chain finder and the Help Hub.</p>`}${loginLine}`;
   }
-  await send(to, `${tradingName} is approved`, body, 'application-approved');
+  await send(to, `${tradingName} is approved`, body + fbLine(), 'application-approved');
 }
 
 export async function emailApplicantRejected(to: string, name: string, tradingName: string, reason: string) {
@@ -1148,6 +1152,7 @@ export async function emailSignupNudge(to: string, name: string, business: strin
 <p><strong>Stuck, or not sure what we need?</strong> Press the button below and one of us will get in touch, or just reply to this email. We check every listing by hand, so a real person reads it.</p>
 <p><a href="${esc(stuckLink)}" style="display:inline-block;border:2px solid #163f27;color:#163f27;padding:10px 18px;text-decoration:none;border-radius:6px;font-weight:600">I'm stuck, please help</a></p>
 ${stopLink ? `<p class="small">Changed your mind? <a href="${esc(stopLink)}">Stop these reminders</a> and we will leave you be. Your account stays open if you ever want it.</p>` : '<p>If you have changed your mind, you can ignore this and we will stop after a few reminders.</p>'}
+<p>Not ready to list yet? You are welcome to join our free <a href="${FB_GROUP_URL}">Facebook group for trades</a> in the meantime.</p>
 <p>Ed and Trudy<br>The Little Green Book<br>admin@tlgb.co.uk</p>`,
     'signup-nudge'
   );
