@@ -5,11 +5,35 @@
   "server": {
     "url": "https://www.tlgb.co.uk",
     "cleartext": false,
-    "allowNavigation": ["www.tlgb.co.uk", "tlgb.co.uk", "*.tlgb.co.uk", "checkout.stripe.com", "billing.stripe.com", "connect.stripe.com"]
+    "allowNavigation": [
+      "www.tlgb.co.uk",
+      "tlgb.co.uk",
+      "*.tlgb.co.uk",
+      "checkout.stripe.com",
+      "billing.stripe.com",
+      "connect.stripe.com"
+    ]
   },
-  "android": { "allowMixedContent": false },
+  "android": {
+    "allowMixedContent": false
+  },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 1500, "backgroundColor": "#f4f3ec", "showSpinner": false },
-    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#f4f3ec",
+      "showSpinner": false
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#163f27",
+      "overlaysWebContent": false
+    }
   }
 }
