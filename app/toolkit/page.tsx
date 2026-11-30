@@ -4,12 +4,13 @@ import '../resources.css';
 
 export const metadata = {
   title: 'Toolkit | The Little Green Book',
-  description: 'Tools for landscaping and external works businesses: get estimates from suppliers, payment date calculator, supply chain finder, accreditation help and Word templates.',
+  description: 'Tools for landscaping and external works businesses: get estimates from suppliers, payment date calculator, supply chain finder, document signing, accreditation help and Word templates.',
 };
 
 const TOOLS = [
   { href: '/account/quotes', title: 'Estimates', text: 'Send one plant or materials list to several suppliers and compare their prices side by side. For members.', tag: 'Members' },
   { href: '/tools/payment-dates', title: 'Payment dates calculator', text: 'Every Construction Act deadline for an application, with the notices to send. Free.' },
+  { href: '/sign', title: 'Sign documents', text: 'Upload your own contract as a PDF and everyone signs from an emailed link. You all get the signed copy with a certificate.', tag: 'Log in' },
   { href: '/supply-chains', title: 'Supply chain finder', text: 'Where to register with main contractors, housebuilders, portals and frameworks.' },
   { href: '/accreditation-help', title: 'Help with Constructionline, CHAS and SSIP', text: 'Let us do the paperwork for your accreditation applications.' },
   { href: '/suppliers', title: 'Suppliers', text: 'Soil, turf, trees, fencing, paving and more. Free to search.' },
