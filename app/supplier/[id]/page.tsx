@@ -84,6 +84,7 @@ export default async function SupplierAccount({ params, searchParams }: { params
                   <input type="hidden" name="tier" value={k} />
                   <strong>{TIER_INFO[k].label}</strong> <span className="muted">{pounds(prices[k])} a year</span>
                   <p className="muted small">{TIER_INFO[k].tagline}</p>
+                  <label className="small">Discount code (if you have one) <input name="code" maxLength={20} autoCapitalize="characters" defaultValue={s.signup_code ?? ''} /></label>
                   <button type="submit" className={s.tier === k ? 'primary' : ''} disabled={!stripeEnabled()}>{s.tier ? 'Pay for' : 'Upgrade to'} {TIER_INFO[k].label}</button>
                 </form>
               ))}

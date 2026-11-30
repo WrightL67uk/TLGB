@@ -11,6 +11,7 @@ import { PLACEMENT_TYPES, AGENCY_BODIES, newReferralCode } from '@/lib/agencies'
 import { startSession } from '@/lib/roles';
 import { checkPassword, passwordProblem, setPassword } from '@/lib/passwords';
 import { agencyCheckoutUrl } from '@/lib/agencyCheckout';
+import { cleanCode, CODE_COOKIE } from '@/lib/discounts';
 import { emailAdminNewAgency, emailAgencyReceived } from '@/lib/email';
 
 export const runtime = 'nodejs';
@@ -122,6 +123,10 @@ export async function POST(req: NextRequest) {
     console.error('agency insert failed', error);
     return err(req, 'Something went wrong saving your details. Please try again.');
   }
+
+  // The code they arrived with (from a shared link), kept so it is applied when they pay. Ignored if the column is not there yet.
+  const arrivedCode = cleanCode(req.cookies.get(CODE_COOKIE)?.value);
+  if (arrivedCode) await db().from('agencies').update({ signup_code: arrivedCode }).eq('id', agency.id);
 
   const pwSet = await setPassword(d.email, d.password);
   if (pwSet.error) console.error('agency password failed', pwSet.error);

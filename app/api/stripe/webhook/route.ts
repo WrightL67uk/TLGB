@@ -124,14 +124,18 @@ async function recordDiscount(session: Json) {
     : await db().from('discount_codes').select('id').eq('stripe_promo_id', promo).maybeSingle();
   if (!code) return;
   const sup = session.metadata?.supplier_id ? await findSupplier({ id: session.metadata.supplier_id, customer: session.customer }) : null;
-  const b = sup ? null : await findBusiness({ id: session.metadata?.business_id ?? session.client_reference_id, customer: session.customer });
-  await db().from('discount_redemptions').insert({
+  const agencyId = !sup && typeof session.metadata?.agency_id === 'string' && /^[0-9a-f-]{36}$/.test(session.metadata.agency_id) ? session.metadata.agency_id : null;
+  const b = sup || agencyId ? null : await findBusiness({ id: session.metadata?.business_id ?? session.client_reference_id, customer: session.customer });
+  const row = {
     code_id: code.id,
     business_id: b?.id ?? null,
     supplier_id: sup?.id ?? null,
     stripe_session_id: session.id,
     amount_off_pence: session.total_details?.amount_discount ?? null,
-  });
+  };
+  // agency_id needs migration 052: if it is not there yet, still record the use
+  const { error } = await db().from('discount_redemptions').insert({ ...row, agency_id: agencyId });
+  if (error?.code === '42703') await db().from('discount_redemptions').insert(row);
 }
 
 export async function POST(req: NextRequest) {

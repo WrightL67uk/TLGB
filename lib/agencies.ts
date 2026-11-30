@@ -15,6 +15,7 @@ export type Agency = {
   referral_code: string; referrals_per_credit: number | null; referral_monthly_cap: number | null;
   stripe_customer_id: string | null; stripe_subscription_id: string | null; subscription_status: string; paid_until: string | null;
   admin_notes: string | null; rejection_reason: string | null; approved_at: string | null;
+  signup_code?: string | null;
 };
 
 export const PLACEMENT_TYPES = [

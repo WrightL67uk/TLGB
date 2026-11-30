@@ -4,7 +4,7 @@ import QuickStart from './QuickStart';
 import JoinSteps from './JoinSteps';
 import PlanCards from '@/app/PlanCards';
 import PromoVideo from '@/app/PromoVideo';
-import { CODE_COOKIE, describe, findCode, usable } from '@/lib/discounts';
+import { CODE_COOKIE, describe, findCode, usable, appliesTo } from '@/lib/discounts';
 import { getPricing, bandsWithPrices, yearlySaving } from '@/lib/pricing';
 import { stripeEnabled } from '@/lib/stripe';
 import '../plans.css';
@@ -20,7 +20,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
   const sp = await searchParams;
   const raw = sp.code || (await cookies()).get(CODE_COOKIE)?.value;
   const found = raw ? await findCode(raw).catch(() => null) : null;
-  const offer = found && usable(found.code, found.uses) ? found.code : null;
+  const offer = found && usable(found.code, found.uses) && appliesTo(found.code, 'trades') ? found.code : null;
   const pricing = await getPricing();
   const bands = bandsWithPrices(pricing).map(({ key, label }) => ({ key, label }));
   const membership = pricing.mode === 'membership';

@@ -3,7 +3,7 @@ import { db } from '@/lib/supabase';
 import { stripe } from '@/lib/stripe';
 import { siteUrl } from '@/lib/config';
 import { bandPrice, planKey, PLAN_INFO, type Interval, type Pricing } from '@/lib/pricing';
-import { findCode, usable } from '@/lib/discounts';
+import { findCode, usable, appliesTo } from '@/lib/discounts';
 import type { Business } from '@/lib/account';
 
 /** Opens a Stripe payment page for this business and returns its address, or an error message for them. */
@@ -44,7 +44,7 @@ export async function openCheckout(b: Business, pricing: Pricing, choice: { inte
   // A code from a shared link is applied for them. Otherwise they can type one on Stripe's page.
   // Stripe does not allow both at once.
   const fromLink = b.signup_code ? await findCode(b.signup_code) : null;
-  const live = fromLink && usable(fromLink.code, fromLink.uses) ? fromLink.code : null;
+  const live = fromLink && usable(fromLink.code, fromLink.uses) && appliesTo(fromLink.code, 'trades') ? fromLink.code : null;
   const promo = live && live.kind !== 'price' ? live.stripe_promo_id : null;
   // A code that sets the monthly price (for example £25 a month for life). Monthly membership only.
   const fixed = live && live.kind === 'price' && pricing.mode === 'membership' && item.interval === 'month' && Number(live.value) < item.price ? live : null;

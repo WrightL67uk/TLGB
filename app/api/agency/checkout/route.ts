@@ -3,6 +3,8 @@ import { sameOrigin } from '@/lib/session';
 import { getAgency } from '@/lib/agencies';
 import { agencyCheckoutUrl } from '@/lib/agencyCheckout';
 import { stripeEnabled } from '@/lib/stripe';
+import { db } from '@/lib/supabase';
+import { cleanCode, findCode, usable, appliesTo } from '@/lib/discounts';
 
 export const runtime = 'nodejs';
 
@@ -16,6 +18,16 @@ export async function POST(req: NextRequest) {
   if (a.status === 'rejected' || a.status === 'suspended') return back(req, 'billing=' + encodeURIComponent('This account cannot take a plan. Contact admin@tlgb.co.uk.'));
   if (!stripeEnabled()) return back(req, 'billing=' + encodeURIComponent('Online payment is not switched on yet. We will be in touch.'));
   if (['active', 'trialing', 'past_due'].includes(a.subscription_status)) return back(req, 'billing=' + encodeURIComponent('Your plan is already active. Use Manage billing to change it.'));
+  // A code typed on the plan page: check it is for recruiters, then keep it on the account so it is applied at payment.
+  const fd = await req.formData().catch(() => null);
+  const typed = cleanCode(fd?.get('code'));
+  if (typed) {
+    const found = await findCode(typed);
+    if (!found) return back(req, 'billing=' + encodeURIComponent(`We do not recognise the code ${typed}. Check it and try again, or email admin@tlgb.co.uk.`));
+    if (!usable(found.code, found.uses)) return back(req, 'billing=' + encodeURIComponent(`The code ${typed} has ended or been used up. Email admin@tlgb.co.uk and we will sort it.`));
+    if (!appliesTo(found.code, 'recruiters') || found.code.kind === 'price') return back(req, 'billing=' + encodeURIComponent(`The code ${typed} is not for recruitment agency plans. Email admin@tlgb.co.uk if you think that is wrong.`));
+    await db().from('agencies').update({ signup_code: found.code.code }).eq('id', a.id);
+  }
   try {
     const url = await agencyCheckoutUrl(a, '/recruiter');
     if (!url) return back(req, 'billing=' + encodeURIComponent('Online payment is not switched on yet. We will be in touch.'));

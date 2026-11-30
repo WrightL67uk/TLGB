@@ -3,6 +3,7 @@ import { stripe, stripeEnabled } from './stripe';
 import { siteUrl } from './config';
 import { db } from './supabase';
 import { getAgencyPlan, type Agency } from './agencies';
+import { findCode, usable, appliesTo } from './discounts';
 
 export const agencyPaid = (status: string) => ['active', 'trialing', 'past_due'].includes(status);
 
@@ -16,10 +17,22 @@ export async function agencyCheckoutUrl(a: Pick<Agency, 'id' | 'name' | 'email' 
     customer = c.id as string;
     await db().from('agencies').update({ stripe_customer_id: customer }).eq('id', a.id);
   }
+  // A code from a shared link or typed on the plan page is applied for them, if it is for recruiters.
+  let code: { promo: string | null; free: boolean } | null = null;
+  try {
+    const { data } = await db().from('agencies').select('signup_code').eq('id', a.id).maybeSingle();
+    const found = data?.signup_code ? await findCode(data.signup_code) : null;
+    if (found && usable(found.code, found.uses) && appliesTo(found.code, 'recruiters') && found.code.kind !== 'price' && found.code.stripe_promo_id) {
+      code = { promo: found.code.stripe_promo_id, free: found.code.kind === 'percent' && Number(found.code.value) >= 100 };
+    }
+  } catch (e) {
+    console.warn('agency code lookup failed', e);
+  }
   const meta = { agency_id: a.id, credits: String(plan.credits) };
   const tax = process.env.STRIPE_AUTOMATIC_TAX === '1';
-  const session = await stripe('POST', 'checkout/sessions', {
+  const params = {
     mode: 'subscription',
+    ...(code?.free ? { payment_method_collection: 'if_required' } : {}),
     customer,
     client_reference_id: a.id,
     line_items: [{
@@ -34,13 +47,22 @@ export async function agencyCheckoutUrl(a: Pick<Agency, 'id' | 'name' | 'email' 
     }],
     subscription_data: { metadata: meta },
     metadata: meta,
-    allow_promotion_codes: 'true',
+    ...(code?.promo ? { discounts: [{ promotion_code: code.promo }] } : { allow_promotion_codes: 'true' }),
     billing_address_collection: 'auto',
     customer_update: { address: 'auto', name: 'auto' },
     ...(tax ? { automatic_tax: { enabled: 'true' }, tax_id_collection: { enabled: 'true' } } : {}),
     success_url: `${siteUrl()}/agencies/join/thanks?paid=1`,
     cancel_url: `${siteUrl()}${cancelPath}`,
-  });
+  };
+  let session;
+  try {
+    session = await stripe('POST', 'checkout/sessions', params);
+  } catch (e) {
+    if (!code?.promo) throw e;
+    console.warn('agency checkout with code failed, retrying without', e);
+    const { discounts: _drop, payment_method_collection: _pm, ...rest } = params as Record<string, unknown>; // eslint-disable-line @typescript-eslint/no-unused-vars
+    session = await stripe('POST', 'checkout/sessions', { ...rest, allow_promotion_codes: 'true' });
+  }
   return session.url as string;
 }
 

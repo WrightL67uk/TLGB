@@ -70,7 +70,10 @@ export default async function Recruiter({ searchParams }: { searchParams: Promis
             <>
               <p>£{plan.price} for the year, with {plan.credits} credits to use when you need them. {agency.status === 'pending' ? 'We can only check your agency once this is paid.' : ''}</p>
               {stripeEnabled()
-                ? <form method="post" action="/api/agency/checkout"><button type="submit" className="primary">Pay for the year</button></form>
+                ? <form method="post" action="/api/agency/checkout">
+                    <label className="small">Discount code (if you have one) <input name="code" maxLength={20} autoCapitalize="characters" defaultValue={agency.signup_code ?? ''} /></label>{' '}
+                    <button type="submit" className="primary">Pay for the year</button>
+                  </form>
                 : <p className="muted">Online payment is not switched on yet.</p>}
             </>
           )}

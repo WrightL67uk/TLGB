@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/supabase';
-import { cleanCode, pushToStripe, setActiveInStripe, type DiscountCode } from '@/lib/discounts';
+import { cleanCode, pushToStripe, setActiveInStripe, AUDIENCES, type DiscountCode } from '@/lib/discounts';
 
 export const runtime = 'nodejs';
 
@@ -30,8 +30,12 @@ export async function POST(req: NextRequest) {
     if (kind === 'price' && durationRaw !== 'months' && durationRaw !== 'forever') return back(req, err('A set monthly price lasts for a number of monthly payments, or for life. Choose one of those under How long it lasts.'));
     if (expires && !/^\d{4}-\d{2}-\d{2}$/.test(expires)) return back(req, err('The end date is not a valid date.'));
 
+    const ticks = Object.fromEntries(AUDIENCES.map((a) => [a.field, fd.get(a.field) === 'on'])) as Record<string, boolean>;
+    if (kind === 'price') { ticks.applies_suppliers = false; ticks.applies_recruiters = false; ticks.applies_trades = true; }
+    if (!Object.values(ticks).some(Boolean)) return back(req, err('Tick who the code is for: trades, suppliers or recruiters.'));
+
     const duration = durationRaw === 'forever' ? 'forever' : durationRaw === 'years' || durationRaw === 'months' ? 'repeating' : 'once';
-    const { data, error } = await db().from('discount_codes').insert({
+    const row = {
       code,
       kind,
       value,
@@ -41,7 +45,10 @@ export async function POST(req: NextRequest) {
       expires_on: expires || null,
       first_time_only: fd.get('first_time_only') === 'on',
       note: String(fd.get('note') ?? '').trim().slice(0, 200) || null,
-    }).select('*').single();
+    };
+    let { data, error } = await db().from('discount_codes').insert({ ...row, ...ticks }).select('*').single();
+    // Before migration 052 is run the three tick columns do not exist: save the code without them.
+    if (error?.code === '42703') ({ data, error } = await db().from('discount_codes').insert(row).select('*').single());
     if (error || !data) return back(req, err(error?.code === '23505' ? `${code} already exists.` : 'Could not save the code.'));
     try {
       await pushToStripe(data as DiscountCode);
@@ -56,6 +63,15 @@ export async function POST(req: NextRequest) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return back(req, err('Code not found.'));
   const { data: c } = await db().from('discount_codes').select('*').eq('id', id).maybeSingle();
   if (!c) return back(req, err('Code not found.'));
+
+  if (action === 'audience') {
+    const ticks = Object.fromEntries(AUDIENCES.map((a) => [a.field, fd.get(a.field) === 'on'])) as Record<string, boolean>;
+    if (c.kind === 'price') return back(req, err('A code that sets a monthly price is for trades only.'));
+    if (!Object.values(ticks).some(Boolean)) return back(req, err('Tick at least one of trades, suppliers or recruiters. To stop a code working, switch it off instead.'));
+    const { error } = await db().from('discount_codes').update(ticks).eq('id', id);
+    if (error) return back(req, err('Could not save that. Has migration 052_code_audiences.sql been run?'));
+    return back(req, msg(`${c.code} saved.`));
+  }
 
   try {
     if (action === 'off' || action === 'on') {

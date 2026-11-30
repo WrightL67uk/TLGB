@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { cookies } from 'next/headers';
 import SupplierSignup from './SupplierSignup';
 import PromoVideo from '@/app/PromoVideo';
-import { CODE_COOKIE, describe, findCode, usable } from '@/lib/discounts';
+import { CODE_COOKIE, describe, findCode, usable, appliesTo } from '@/lib/discounts';
 import { getSupplierPricing, tierKey, TIER_INFO, SUPPLIER_TIERS, BASIC_INFO } from '@/lib/supplierPricing';
 import { stripeEnabled } from '@/lib/stripe';
 import '../../plans.css';
@@ -21,7 +21,7 @@ export default async function SupplierJoin({ searchParams }: { searchParams: Pro
   const sp = await searchParams;
   const raw = sp.code || (await cookies()).get(CODE_COOKIE)?.value;
   const found = raw ? await findCode(raw).catch(() => null) : null;
-  const offer = found && usable(found.code, found.uses) && found.code.kind !== 'price' ? found.code : null;
+  const offer = found && usable(found.code, found.uses) && found.code.kind !== 'price' && appliesTo(found.code, 'suppliers') ? found.code : null;
   const prices = await getSupplierPricing();
   const live = stripeEnabled();
   const tier = sp.plan === 'basic' ? 'basic' as const : tierKey(sp.plan);

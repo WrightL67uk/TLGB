@@ -3,7 +3,7 @@ import { db } from '@/lib/supabase';
 import { ownedBusiness } from '@/lib/account';
 import { sameOrigin } from '@/lib/session';
 import { tooMany, visitor } from '@/lib/rateLimit';
-import { cleanCode, findCode, usable, describe } from '@/lib/discounts';
+import { cleanCode, findCode, usable, describe, appliesTo } from '@/lib/discounts';
 
 export const runtime = 'nodejs';
 
@@ -26,6 +26,7 @@ export async function POST(req: NextRequest) {
   const found = await findCode(raw);
   if (!found) return back('billing=' + encodeURIComponent(`We do not recognise the code ${raw}. Check it and try again, or email admin@tlgb.co.uk.`));
   if (!usable(found.code, found.uses)) return back('billing=' + encodeURIComponent(`The code ${raw} has ended or been used up. Email admin@tlgb.co.uk and we will sort it.`));
+  if (!appliesTo(found.code, 'trades')) return back('billing=' + encodeURIComponent(`The code ${raw} is not for trade memberships. Email admin@tlgb.co.uk if you think that is wrong.`));
   await db().from('businesses').update({ signup_code: found.code.code }).eq('id', b.id);
   return back('code=' + encodeURIComponent(`${found.code.code}: ${describe(found.code)}`));
 }

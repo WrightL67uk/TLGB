@@ -6,7 +6,7 @@ import JoinSteps from '@/app/join/JoinSteps';
 import PlanCards from '@/app/PlanCards';
 import { stripeEnabled } from '@/lib/stripe';
 import { getPricing, yearlySaving, WAITLIST_OFFER } from '@/lib/pricing';
-import { findCode, usable, describe } from '@/lib/discounts';
+import { findCode, usable, describe, appliesTo } from '@/lib/discounts';
 import '../../../plans.css';
 
 export const dynamic = 'force-dynamic';
@@ -33,7 +33,7 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
   const first = (b.contact_name ?? '').split(' ')[0];
   const live = stripeEnabled();
   const found = b.signup_code ? await findCode(b.signup_code) : null;
-  const code = found && usable(found.code, found.uses) ? found.code : null;
+  const code = found && usable(found.code, found.uses) && appliesTo(found.code, 'trades') ? found.code : null;
 
   return (
     <div className="plans-page">

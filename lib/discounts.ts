@@ -26,7 +26,28 @@ export type DiscountCode = {
   active: boolean;
   stripe_coupon_id: string | null;
   stripe_promo_id: string | null;
+  /** Who the code works for. Missing until migration 052 is run, then the old behaviour applies. */
+  applies_trades?: boolean;
+  applies_suppliers?: boolean;
+  applies_recruiters?: boolean;
 };
+
+export type Audience = 'trades' | 'suppliers' | 'recruiters';
+export const AUDIENCES: { key: Audience; label: string; field: 'applies_trades' | 'applies_suppliers' | 'applies_recruiters'; join: string }[] = [
+  { key: 'trades', label: 'Trades', field: 'applies_trades', join: '/join' },
+  { key: 'suppliers', label: 'Suppliers', field: 'applies_suppliers', join: '/suppliers/join' },
+  { key: 'recruiters', label: 'Recruiters', field: 'applies_recruiters', join: '/agencies/join' },
+];
+
+/** Does this code work for this kind of member? A code that sets a monthly price is for trades only. */
+export function appliesTo(c: Pick<DiscountCode, 'kind' | 'applies_trades' | 'applies_suppliers' | 'applies_recruiters'>, who: Audience) {
+  if (c.kind === 'price') return who === 'trades';
+  const v = who === 'trades' ? c.applies_trades : who === 'suppliers' ? c.applies_suppliers : c.applies_recruiters;
+  return v === undefined || v === null ? true : v; // before the migration, every code worked everywhere
+}
+
+export const audienceText = (c: DiscountCode) => AUDIENCES.filter((a) => appliesTo(c, a.key)).map((a) => a.label).join(', ') || 'Nobody';
+
 
 export const cleanCode = (v: unknown) => String(v ?? '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
 

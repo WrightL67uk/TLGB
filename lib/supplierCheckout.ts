@@ -2,7 +2,7 @@ import 'server-only';
 import { db } from '@/lib/supabase';
 import { stripe } from '@/lib/stripe';
 import { siteUrl } from '@/lib/config';
-import { findCode, usable } from '@/lib/discounts';
+import { findCode, usable, appliesTo } from '@/lib/discounts';
 import { TIER_INFO, type SupplierPricing, type SupplierTier } from '@/lib/supplierPricing';
 import type { Supplier } from '@/lib/supplierAccount';
 
@@ -19,7 +19,7 @@ export async function openSupplierCheckout(s: Supplier, pricing: SupplierPricing
   const tax = process.env.STRIPE_AUTOMATIC_TAX === '1';
   // A code from a shared link is applied for them. Otherwise they can type one on Stripe's page.
   const fromLink = s.signup_code ? await findCode(s.signup_code) : null;
-  const promo = fromLink && usable(fromLink.code, fromLink.uses) ? fromLink.code.stripe_promo_id : null;
+  const promo = fromLink && usable(fromLink.code, fromLink.uses) && appliesTo(fromLink.code, 'suppliers') ? fromLink.code.stripe_promo_id : null;
   const params = {
     mode: 'subscription',
     payment_method_collection: 'if_required', // a 100% code means no card is asked for

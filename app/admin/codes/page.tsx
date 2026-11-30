@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { db } from '@/lib/supabase';
 import { stripeEnabled } from '@/lib/stripe';
-import { describe, usable, type DiscountCode } from '@/lib/discounts';
+import { describe, usable, appliesTo, AUDIENCES, type DiscountCode } from '@/lib/discounts';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,7 +22,7 @@ export default async function AdminCodes({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   const [{ data: codes }, { data: uses }, { data: arrivals }] = await Promise.all([
     db().from('discount_codes').select('*').order('created_at', { ascending: false }),
-    db().from('discount_redemptions').select('id, created_at, code_id, business_id, amount_off_pence, businesses(trading_name)').order('created_at', { ascending: false }).limit(500),
+    db().from('discount_redemptions').select('*, businesses(trading_name), suppliers(name), agencies(name)').order('created_at', { ascending: false }).limit(500),
     db().from('businesses').select('id, trading_name, signup_code, status, subscription_status, created_at').not('signup_code', 'is', null).neq('status', 'draft').order('created_at', { ascending: false }).limit(500),
   ]);
   const list = (codes ?? []) as DiscountCode[];
@@ -85,6 +85,13 @@ export default async function AdminCodes({ searchParams }: { searchParams: Promi
             <input name="expires_on" type="date" />
           </label>
         </div>
+        <fieldset style={{ border: '1px solid #ddd8cc', borderRadius: 6, padding: '8px 12px' }}>
+          <legend>Who the code works for</legend>
+          {AUDIENCES.map((a) => (
+            <label key={a.key} style={{ display: 'flex', gap: 8, alignItems: 'center' }}><input type="checkbox" name={a.field} defaultChecked={a.key === 'trades'} style={{ width: 'auto', margin: 0 }} /> {a.label}</label>
+          ))}
+          <span className="muted small">A code that sets a monthly price is for trades only. Suppliers and recruiters pay yearly, so use % off or £ off for them.</span>
+        </fieldset>
         <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}><input type="checkbox" name="first_time_only" style={{ width: 'auto', margin: 0 }} /> New members only (not for someone who has paid before)</label>
         <label>Note for yourself (who it is for, where it was shared)
           <input name="note" maxLength={200} />
@@ -97,7 +104,7 @@ export default async function AdminCodes({ searchParams }: { searchParams: Promi
       {list.length > 0 && (
         <table className="table">
           <thead>
-            <tr><th>Code</th><th>Discount</th><th>Used</th><th>Limits</th><th>Status</th><th></th></tr>
+            <tr><th>Code</th><th>Works for</th><th>Discount</th><th>Used</th><th>Limits</th><th>Status</th><th></th></tr>
           </thead>
           <tbody>
             {list.map((c) => {
@@ -110,7 +117,17 @@ export default async function AdminCodes({ searchParams }: { searchParams: Promi
                   <td>
                     <strong>{c.code}</strong>
                     {c.note && <><br /><span className="muted">{c.note}</span></>}
-                    <br /><span className="muted">Link: tlgb.co.uk/join?code={c.code}</span>
+                    {AUDIENCES.filter((a) => appliesTo(c, a.key)).map((a) => <div key={a.key} className="muted">{a.label} link: tlgb.co.uk{a.join}?code={c.code}</div>)}
+                  </td>
+                  <td>
+                    <form method="post" action="/api/admin/codes">
+                      <input type="hidden" name="id" value={c.id} />
+                      <input type="hidden" name="action" value="audience" />
+                      {AUDIENCES.map((a) => (
+                        <label key={a.key} style={{ display: 'flex', gap: 6, alignItems: 'center' }}><input type="checkbox" name={a.field} defaultChecked={appliesTo(c, a.key)} disabled={c.kind === 'price' && a.key !== 'trades'} style={{ width: 'auto', margin: 0 }} /> {a.label}</label>
+                      ))}
+                      <button type="submit">Save</button>
+                    </form>
                   </td>
                   <td>{describe(c)}{c.first_time_only && <><br /><span className="muted">New members only</span></>}</td>
                   <td>
@@ -118,7 +135,7 @@ export default async function AdminCodes({ searchParams }: { searchParams: Promi
                     {u.map((x) => (
                       <div key={x.id} className="muted">
                         {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                        {x.business_id ? <Link href={`/admin/${x.business_id}`}>{(x.businesses as any)?.trading_name ?? 'Listing'}</Link> : 'Deleted listing'}, {ukDate(x.created_at)}
+                        {x.business_id ? <Link href={`/admin/${x.business_id}`}>{(x.businesses as any)?.trading_name ?? 'Listing'}</Link> : x.supplier_id ? <>Supplier: {(x.suppliers as any)?.name ?? 'deleted'}</> : x.agency_id ? <>Recruiter: {(x.agencies as any)?.name ?? 'deleted'}</> : 'Deleted listing'}, {ukDate(x.created_at)}
                       </div>
                     ))}
                     {arrived.length > 0 && <div className="muted">{arrived.length} signed up through the link</div>}
