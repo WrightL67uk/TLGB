@@ -355,6 +355,14 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
                 </form>
                 <Link href="/jobs" className="sq sq-rust">See jobs</Link>
               </div>
+              <p style={{ marginTop: 14 }}>
+                Public tender emails are <strong>{(b as { lead_alerts?: boolean }).lead_alerts ? 'on' : 'off'}</strong>. {(b as { lead_alerts?: boolean }).lead_alerts ? 'We send one email a day when new public tenders match your trades and area.' : 'Switch them on and we email you once a day when new public tenders match your trades and area. Nothing is sent on days with none.'}
+              </p>
+              <form method="post" action="/api/account/lead-alerts">
+                <input type="hidden" name="business_id" value={b.id} />
+                <input type="hidden" name="on" value={(b as { lead_alerts?: boolean }).lead_alerts ? '0' : '1'} />
+                <button type="submit">{(b as { lead_alerts?: boolean }).lead_alerts ? 'Turn tender emails off' : 'Turn tender emails on'}</button>
+              </form>
             </div>
           ) : (
             <p className="muted">Main contractors post work packages here. Members get matching jobs by email and reply with their compliance pack attached.</p>

@@ -9,6 +9,7 @@ import { runTeamReminders } from '@/lib/teamJob';
 import { runShortlistAlerts } from '@/lib/shortlistJob';
 import { runSeekerHousekeeping } from '@/lib/seekerJob';
 import { runRecruitAlerts } from '@/lib/recruitJob';
+import { runLeadAlerts } from '@/lib/leadAlertJob';
 import { runQuoteJob } from '@/lib/quoteJob';
 import { db } from '@/lib/supabase';
 import { runSignupNudges } from '@/lib/nudgeJob';
@@ -49,6 +50,7 @@ export async function GET(req: NextRequest) {
     for (const [k, v] of Object.entries(r.bySource)) if (typeof v === 'string') failures.push({ job: `Leads source: ${k}`, error: v });
     return r;
   });
+  await run('leadAlerts', 'Public tender emails to members', runLeadAlerts);
   await run('expiryFlags', 'Insurance and accreditation expiry reminders', runExpiryJob);
   await run('suppliersPlaced', 'Placing suppliers on the map', geocodeSuppliers);
   await run('membershipsSynced', 'Checking memberships with Stripe', syncOverdueMemberships);

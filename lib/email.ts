@@ -626,6 +626,24 @@ ${j.value ? `Value: ${esc(j.value)}<br>` : ''}${j.startDate ? `Start: ${esc(ukDa
   );
 }
 
+export type LeadDigestItem = { title: string; who: string | null; region: string | null; value: string | null; deadline: string | null };
+
+/** Daily digest of new public tenders to a member who switched it on. */
+export async function emailLeadDigest(to: string, contactName: string, tradingName: string, items: LeadDigestItem[], total: number, businessId: string) {
+  const list = items.map((i) => `<li style="margin-bottom:8px"><strong>${esc(i.title)}</strong><br>${[i.who, i.region, i.value, i.deadline ? `closes ${ukDate(i.deadline)}` : null].filter(Boolean).map((x) => esc(String(x))).join(', ')}</li>`).join('');
+  await send(
+    to,
+    total === 1 ? `1 new public tender for ${tradingName}` : `${total} new public tenders for ${tradingName}`,
+    `<p>Hi ${esc(contactName)},</p>
+<p>${total === 1 ? 'A new public tender matches' : `${total} new public tenders match`} the trades and area on your <strong>${esc(tradingName)}</strong> listing:</p>
+<ul style="padding-left:18px">${list}</ul>
+${total > items.length ? `<p>And ${total - items.length} more on the site.</p>` : ''}
+<p>${button(`${siteUrl()}/leads`, 'See them on TLGB')}</p>
+<p style="color:#777;font-size:13px">You get this because you switched on tender emails. <a href="${siteUrl()}/account/${businessId}#job-alerts">Turn them off from your listing page</a> any time.</p>`,
+    'lead-digest'
+  );
+}
+
 export async function emailAdminNewJob(j: { id: string; title: string; company: string; matched: number }) {
   await send(
     adminList(),
