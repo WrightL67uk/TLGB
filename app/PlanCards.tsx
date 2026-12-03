@@ -17,7 +17,9 @@ type Props = {
 export default function PlanCards({ monthly, yearly, trial, save, live, target }: Props) {
   const go = (kind: 'free' | 'month' | 'year', label: string, cls: string) =>
     'join' in target ? (
-      <Link href={`/join?plan=${kind}`} className={`plan-btn ${cls}`}>{label}</Link>
+      <Link href={kind === 'free' ? '/join/free-check' : `/join?plan=${kind}`} className={`plan-btn ${cls}`}>{label}</Link>
+    ) : kind === 'free' && !target.onFree ? (
+      <Link href={`/account/${target.businessId}/plan/free-check`} className="plan-btn">{label}</Link>
     ) : kind === 'free' ? (
       <form method="post" action="/api/billing/free">
         <input type="hidden" name="business_id" value={target.businessId} />

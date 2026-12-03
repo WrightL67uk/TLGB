@@ -53,3 +53,26 @@
 .code-box label { display: flex; gap: 10px; align-items: center; font-weight: 600; }
 .code-box input[name=code] { text-transform: uppercase; width: 11em; }
 .code-box button.link { background: none; border: 0; padding: 0; color: var(--rust, #b4532a); text-decoration: underline; cursor: pointer; font: inherit; }
+
+.free-check { max-width: 640px; }
+.fc-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 20px; }
+.fc-card { border-radius: 12px; padding: 14px 14px 12px; border: 1px solid #ddd8cc; background: #fff; }
+.fc-card h2 { font-size: 1.02rem; margin: 8px 0 2px; overflow-wrap: anywhere; }
+.fc-free { background: #f3f2ee; color: #6f6f6f; }
+.fc-paid { border: 2px solid #2f6b2a; background: #eef6ea; }
+.fc-tag { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+.fc-tag-free { background: #dcdad3; color: #555; }
+.fc-tag-paid { background: #163f27; color: #fff; }
+.fc-tick { display: inline-block; background: #2f6b2a; color: #fff; border-radius: 50%; width: 1.3em; height: 1.3em; line-height: 1.3em; text-align: center; font-size: .8em; }
+.fc-sub { margin: 0 0 8px; font-size: .85rem; font-style: italic; }
+.fc-sub-ok { color: #1f5a2d; font-style: normal; font-weight: 700; }
+.fc-line { margin: 4px 0; font-size: .88rem; }
+.fc-h { font-size: 1.05rem; margin: 6px 0 8px; }
+.fc-list { padding-left: 1.1em; margin: 0 0 14px; line-height: 1.5; }
+.fc-list li { margin-bottom: 6px; }
+.fc-proof { background: #eef6ea; border-radius: 8px; padding: 10px 12px; font-weight: 600; margin: 0 0 10px; }
+.fc-price { margin: 0 0 16px; }
+.fc-buttons { display: grid; gap: 10px; margin-bottom: 8px; }
+.fc-buttons .plan-btn, .fc-buttons button { display: block; width: 100%; text-align: center; padding: 14px 16px; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+.fc-free-btn { background: #fff; color: #333; border: 1px solid #b9b4a6; text-decoration: none; }
+@media (max-width: 520px) { .fc-compare { grid-template-columns: 1fr; } }
