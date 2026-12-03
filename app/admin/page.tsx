@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 const gbp0 = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`;
 
 /** Takings over the last 12 months against the VAT registration threshold. */
-function VatWatch({ t, who, f, split, fwho }: { t: Takings | 'error'; who: Map<string, { name: string; kind: string; href: string }>; f: Forecast | 'error'; split: { trades: number; suppliers: number; agencies: number; other: number }; fwho: Map<string, { name: string; kind: string; href: string }> }) {
+function VatWatch({ t, who, f, split, fwho, people }: { people: { id: string; name: string; kind: 'supplier' | 'trade' }[]; t: Takings | 'error'; who: Map<string, { name: string; kind: string; href: string }>; f: Forecast | 'error'; split: { trades: number; suppliers: number; agencies: number; other: number }; fwho: Map<string, { name: string; kind: string; href: string }> }) {
   if (t === null) return null;
   if (t === 'error') return <p className="muted small">VAT watch: could not read takings from Stripe just now.</p>;
   const pct = Math.min(100, (t.year / VAT_THRESHOLD) * 100);
@@ -46,7 +46,23 @@ function VatWatch({ t, who, f, split, fwho }: { t: Takings | 'error'; who: Map<s
                 const w = x.customer ? fwho.get(x.customer) : undefined;
                 return (
                   <tr key={i}>
-                    <td>{w ? <><Link href={w.href}>{w.name}</Link> <span className="muted small">({w.kind})</span></> : <span className="muted">Not matched: {x.name || x.email || 'no name in Stripe'}{x.name && x.email ? ` (${x.email})` : ''}{x.customer && <> · <a href={`https://dashboard.stripe.com/customers/${x.customer}`} target="_blank" rel="noopener">Open in Stripe</a></>}</span>}</td>
+                    <td>{w ? <><Link href={w.href}>{w.name}</Link> <span className="muted small">({w.kind})</span></> : <span className="muted">Not matched: {x.name || x.email || 'no name in Stripe'}{x.name && x.email ? ` (${x.email})` : ''}{x.customer && <> · <a href={`https://dashboard.stripe.com/customers/${x.customer}`} target="_blank" rel="noopener">Open in Stripe</a></>}</span>}
+                      {!w && x.customer && (
+                        <details style={{ marginTop: 6 }}>
+                          <summary className="small" style={{ cursor: 'pointer' }}>Link to a listing</summary>
+                          <form method="post" action="/api/admin/link-stripe" className="small" style={{ display: 'grid', gap: 6, marginTop: 6 }}>
+                            <input type="hidden" name="customer" value={x.customer} />
+                            <select name="target" required defaultValue="">
+                              <option value="" disabled>Choose the listing</option>
+                              <optgroup label="Suppliers">{people.filter((p) => p.kind === 'supplier').map((p) => <option key={p.id} value={`supplier:${p.id}`}>{p.name}</option>)}</optgroup>
+                              <optgroup label="Trades">{people.filter((p) => p.kind === 'trade').map((p) => <option key={p.id} value={`trade:${p.id}`}>{p.name}</option>)}</optgroup>
+                            </select>
+                            <select name="tier" defaultValue="appear"><option value="appear">Supplier plan: Appear</option><option value="match">Supplier plan: Match</option></select>
+                            <button type="submit">Link and switch the plan on</button>
+                          </form>
+                        </details>
+                      )}
+                    </td>
                     <td className="small">{x.charges}</td>
                     <td style={{ textAlign: 'right' }}>£{x.next12.toFixed(2)}</td>
                   </tr>
@@ -115,7 +131,7 @@ function memberLabel(r: { founding_member: boolean; subscription_status: string;
   return <span className="muted">Not chosen yet</span>;
 }
 
-export default async function AdminQueue({ searchParams }: { searchParams: Promise<{ status?: string; leads?: string; deleted?: string; delete_error?: string }> }) {
+export default async function AdminQueue({ searchParams }: { searchParams: Promise<{ status?: string; leads?: string; deleted?: string; delete_error?: string; linked?: string; link_error?: string }> }) {
   const sp = await searchParams;
   const { status: s, leads: leadsMsg } = sp;
   const status = TABS.some((t) => t.key === s) ? s! : 'pending_review';
@@ -234,9 +250,24 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
     }
   }
 
+  // Listings an unmatched Stripe payment could be linked to
+  let people: { id: string; name: string; kind: 'supplier' | 'trade' }[] = [];
+  if (forecast && forecast !== 'error' && forecast.subs.some((x) => x.customer && !fwho.has(x.customer))) {
+    const [{ data: ps }, { data: pb }] = await Promise.all([
+      db().from('suppliers').select('id, name').order('name'),
+      db().from('businesses').select('id, trading_name').neq('status', 'draft').order('trading_name'),
+    ]);
+    people = [
+      ...(ps ?? []).map((x) => ({ id: x.id as string, name: x.name as string, kind: 'supplier' as const })),
+      ...(pb ?? []).map((x) => ({ id: x.id as string, name: x.trading_name as string, kind: 'trade' as const })),
+    ];
+  }
+
   return (
     <div>
-      <VatWatch t={takings} who={who} f={forecast} split={split} fwho={fwho} />
+      {sp.linked && <p className="ok-box">Linked to {sp.linked}. Stripe will confirm in a moment and their plan switches on.</p>}
+      {sp.link_error && <p className="err big">{sp.link_error}</p>}
+      <VatWatch t={takings} who={who} f={forecast} split={split} fwho={fwho} people={people} />
       <div className="admin-head">
         <h1>Admin</h1>
         {sp.deleted && <p className="ok-box">Deleted {sp.deleted}.</p>}
