@@ -285,7 +285,8 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
             <p>
               Record your team&apos;s CSCS cards, plant tickets, PA1/PA6 and first aid. We remind you 60 days before anything runs out and build your training matrix.
             </p>
-            <Link href={`/account/${b.id}/team`} className="sq sq-rust">Open team and training</Link>
+            <Link href={`/account/${b.id}/team`} className="sq sq-rust">Open team and training</Link>{' '}
+            <Link href={`/account/${b.id}/rams`} className="sq sq-rust">Quick Sign for RAMS</Link>
           </div>
         </section>
       )}

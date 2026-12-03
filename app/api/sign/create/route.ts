@@ -5,7 +5,8 @@ import { db } from '@/lib/supabase';
 import { getSessionEmail, sameOrigin } from '@/lib/session';
 import { tooMany } from '@/lib/rateLimit';
 import { emailSigningRequest } from '@/lib/email';
-import { SIGN_BUCKET, MAX_PDF_BYTES, MAX_SIGNERS, EXPIRY_DAYS, sha256, newToken, tokenHash, signLink, logEvent, clientIp } from '@/lib/signing';
+import { isPaid } from '@/lib/membership';
+import { SIGN_BUCKET, MAX_PDF_BYTES, MAX_SIGNERS, RAMS_MAX_SIGNERS, EXPIRY_DAYS, sha256, newToken, tokenHash, signLink, logEvent, clientIp } from '@/lib/signing';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
@@ -14,7 +15,7 @@ const Signer = z.object({ name: z.string().trim().min(2).max(120), email: z.stri
 const Body = z.object({
   title: z.string().trim().min(2).max(160),
   message: z.string().trim().max(1500).optional(),
-  signers: z.array(Signer).min(1).max(MAX_SIGNERS),
+  signers: z.array(Signer).min(1).max(RAMS_MAX_SIGNERS),
 });
 
 const fail = (msg: string, status = 400) => NextResponse.json({ ok: false, error: msg }, { status });
@@ -46,6 +47,15 @@ export async function POST(req: NextRequest) {
     return fail(paths.includes('title') ? 'Give the document a title.' : paths.includes('signers') ? 'Add each signer\'s name and a valid email address (up to 6).' : 'Please check the form.');
   }
   const b = parsed.data;
+  // Quick Sign for RAMS: paid members only, and a whole crew can be sent the same document
+  const isRams = String(fd.get('kind') ?? '') === 'rams';
+  if (isRams) {
+    const { data: mine } = await db().from('businesses').select('status, founding_member, subscription_status').eq('email', owner).neq('status', 'draft');
+    if (!(mine ?? []).some((m) => isPaid(m))) return fail('Quick Sign for RAMS is for paid members.', 403);
+    if (!b.title.toUpperCase().startsWith('RAMS')) b.title = `RAMS: ${b.title}`.slice(0, 160);
+  } else if (b.signers.length > MAX_SIGNERS) {
+    return fail('You can add up to 6 signers.');
+  }
   if (new Set(b.signers.map((s) => s.email)).size !== b.signers.length) return fail('Each signer needs their own email address.');
   if (await tooMany('sign-create', owner, 15, 60 * 24)) return fail('You have sent a lot of documents today. Please try again tomorrow, or email admin@tlgb.co.uk.');
 
@@ -64,7 +74,7 @@ export async function POST(req: NextRequest) {
   const { error: se } = await db().from('signing_signers').insert(b.signers.map((s, i) => ({ envelope_id: env.id, position: i + 1, name: s.name, email: s.email, token_hash: tokenHash(tokens[i]) })));
   if (se) { console.error('signers insert failed', se); await db().from('signing_envelopes').delete().eq('id', env.id); return fail('Could not save the signers. Please try again.', 500); }
 
-  await logEvent(env.id, 'sent', `Sent by ${owner} to ${b.signers.length} signer${b.signers.length === 1 ? '' : 's'}`, null, clientIp(req));
+  await logEvent(env.id, 'sent', `${isRams ? 'RAMS sent' : 'Sent'} by ${owner} to ${b.signers.length} signer${b.signers.length === 1 ? '' : 's'}`, null, clientIp(req));
   const expires = new Date(Date.now() + EXPIRY_DAYS * 86_400_000).toLocaleDateString('en-GB', { dateStyle: 'long' });
   await Promise.all(b.signers.map((s, i) => emailSigningRequest({ to: s.email, name: s.name, sender: owner, title: b.title, message: b.message ?? null, link: signLink(tokens[i]), expires })));
   return NextResponse.json({ ok: true, id: env.id });

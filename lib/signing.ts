@@ -8,6 +8,8 @@ import { siteUrl } from './config';
 export const SIGN_BUCKET = 'signing';
 export const MAX_PDF_BYTES = 15 * 1024 * 1024;
 export const MAX_SIGNERS = 6;
+/** Quick Sign for RAMS: a whole crew can be sent one RAMS to read and sign. */
+export const RAMS_MAX_SIGNERS = 40;
 export const EXPIRY_DAYS = 30;
 
 export const sha256 = (b: Buffer | Uint8Array | string) => createHash('sha256').update(b).digest('hex');

@@ -20,6 +20,7 @@ const TOOLS = [
 const MEMBER_TOOLS = [
   { href: '/account/compliance', title: 'Compliance pack', text: 'Insurance, accreditations, RAMS and policies in one place, with share links for contractors.' },
   { href: '/account/pqq', title: 'PQQ answer bank', text: 'Save the answers to the questions every PQQ asks, then copy them in.' },
+  { href: '/account/rams', title: 'Quick Sign for RAMS', text: 'Upload a RAMS, pick your team and send it. Each person signs on their phone and you get a signed record.' },
   { href: '/account/team', title: 'Team and training', text: 'Every card and ticket your team holds, with expiry reminders and a downloadable matrix.' },
   { href: '/account/payments', title: 'Payment tracker', text: 'Every application, deadline and retention, with alerts and ready-made notices.' },
   { href: '/account/website', title: 'Your free website', text: 'A three-page website written from your listing, with an enquiry form.' },
