@@ -6,7 +6,7 @@ import { getSessionEmail, sameOrigin } from '@/lib/session';
 import { tooMany } from '@/lib/rateLimit';
 import { emailSigningRequest } from '@/lib/email';
 import { isPaid } from '@/lib/membership';
-import { SIGN_BUCKET, MAX_PDF_BYTES, MAX_SIGNERS, RAMS_MAX_SIGNERS, EXPIRY_DAYS, sha256, newToken, tokenHash, signLink, logEvent, clientIp } from '@/lib/signing';
+import { SIGN_BUCKET, ownerFolder, MAX_PDF_BYTES, MAX_SIGNERS, RAMS_MAX_SIGNERS, EXPIRY_DAYS, sha256, newToken, tokenHash, signLink, logEvent, clientIp } from '@/lib/signing';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
@@ -27,15 +27,30 @@ export async function POST(req: NextRequest) {
   const fd = await req.formData().catch(() => null);
   if (!fd) return fail('Something went wrong. Please try again.');
 
-  const file = fd.get('file');
-  if (!(file instanceof File) || !file.size) return fail('Choose the PDF you want signed.');
-  if (file.size > MAX_PDF_BYTES) return fail('That file is too big. The limit is 15 MB.');
-  const bytes = Buffer.from(await file.arrayBuffer());
-  if (bytes.subarray(0, 5).toString('latin1') !== '%PDF-') return fail('Only PDF files can be signed. In Word, choose Save as PDF first.');
+  // The PDF arrives either already in storage (uploadPath, from the browser) or as a small direct upload
+  const uploadPath = String(fd.get('uploadPath') ?? '');
+  let bytes: Buffer;
+  let fileName = 'document.pdf';
+  if (uploadPath) {
+    if (!uploadPath.startsWith(`${ownerFolder(owner)}/`) || uploadPath.includes('..')) return fail('Please upload the PDF again.');
+    const dl = await db().storage.from(SIGN_BUCKET).download(uploadPath);
+    if (dl.error || !dl.data) return fail('We could not find the uploaded file. Please upload it again.');
+    bytes = Buffer.from(await dl.data.arrayBuffer());
+    fileName = String(fd.get('fileName') ?? 'document.pdf');
+  } else {
+    const file = fd.get('file');
+    if (!(file instanceof File) || !file.size) return fail('Choose the PDF you want signed.');
+    bytes = Buffer.from(await file.arrayBuffer());
+    fileName = file.name;
+  }
+  const dropTemp = async () => { if (uploadPath) await db().storage.from(SIGN_BUCKET).remove([uploadPath]); };
+  if (bytes.length > MAX_PDF_BYTES) { await dropTemp(); return fail('That file is too big. The limit is 15 MB.'); }
+  if (bytes.subarray(0, 5).toString('latin1') !== '%PDF-') { await dropTemp(); return fail('Only PDF files can be signed. In Word, choose Save as PDF first.'); }
   try {
     const doc = await PDFDocument.load(bytes);
-    if (doc.getPageCount() < 1) return fail('That PDF has no pages.');
+    if (doc.getPageCount() < 1) { await dropTemp(); return fail('That PDF has no pages.'); }
   } catch {
+    await dropTemp();
     return fail('We could not read that PDF. If it is password protected, remove the password and try again.');
   }
 
@@ -60,13 +75,15 @@ export async function POST(req: NextRequest) {
   if (await tooMany('sign-create', owner, 15, 60 * 24)) return fail('You have sent a lot of documents today. Please try again tomorrow, or email admin@tlgb.co.uk.');
 
   const { data: env, error } = await db().from('signing_envelopes').insert({
-    owner_email: owner, title: b.title, message: b.message ?? null, original_path: 'pending', original_name: file.name.slice(0, 200) || 'document.pdf',
+    owner_email: owner, title: b.title, message: b.message ?? null, original_path: 'pending', original_name: fileName.slice(0, 200) || 'document.pdf',
     original_sha256: sha256(bytes), expires_at: new Date(Date.now() + EXPIRY_DAYS * 86_400_000).toISOString(),
   }).select('id').single();
   if (error || !env) { console.error('signing insert failed', error); return fail('Could not save the document. Please try again.', 500); }
 
   const path = `${env.id}/original.pdf`;
-  const up = await db().storage.from(SIGN_BUCKET).upload(path, bytes, { contentType: 'application/pdf' });
+  const up = uploadPath
+    ? await db().storage.from(SIGN_BUCKET).move(uploadPath, path)
+    : await db().storage.from(SIGN_BUCKET).upload(path, bytes, { contentType: 'application/pdf' });
   if (up.error) { console.error('signing upload failed', up.error); await db().from('signing_envelopes').delete().eq('id', env.id); return fail('Could not store the file. Please try again.', 500); }
   await db().from('signing_envelopes').update({ original_path: path }).eq('id', env.id);
 

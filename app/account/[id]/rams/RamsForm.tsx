@@ -1,4 +1,5 @@
 'use client';
+import { uploadPdfDirect } from '@/lib/signUpload';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -39,8 +40,10 @@ export default function RamsForm({ businessId, me, team }: { businessId: string;
     if (!agree) return setError('Please tick the box to confirm.');
     setBusy(true);
     try {
+      const up = await uploadPdfDirect(file);
+      if ('error' in up) return setError(up.error);
       const fd = new FormData();
-      fd.set('file', file); fd.set('title', title); fd.set('message', message); fd.set('kind', 'rams');
+      fd.set('uploadPath', up.path); fd.set('fileName', file.name); fd.set('title', title); fd.set('message', message); fd.set('kind', 'rams');
       fd.set('signers', JSON.stringify(chosen.map((r) => ({ name: r.name.trim(), email: r.email.trim() }))));
       const res = await fetch('/api/sign/create', { method: 'POST', body: fd });
       const json = await res.json().catch(() => null);
@@ -53,7 +56,7 @@ export default function RamsForm({ businessId, me, team }: { businessId: string;
         router.push(`/sign/${json.id}?msg=${encodeURIComponent(`Sent. ${chosen.length} ${chosen.length === 1 ? 'person has' : 'people have'} been emailed.`)}`);
       } else setError(json?.error ?? 'Something went wrong. Please try again.');
     } catch {
-      setError('Could not connect. Check your internet and try again.');
+      setError('Could not connect. Check your internet and try again, then send again.');
     } finally { setBusy(false); }
   }
 

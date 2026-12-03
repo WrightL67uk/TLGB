@@ -14,6 +14,8 @@ export const EXPIRY_DAYS = 30;
 
 export const sha256 = (b: Buffer | Uint8Array | string) => createHash('sha256').update(b).digest('hex');
 export const newToken = () => randomBytes(32).toString('base64url');
+// Folder for a member's not-yet-sent uploads
+export const ownerFolder = (email: string) => `incoming/${sha256(`sign-owner:${email}`).slice(0, 16)}`;
 export const tokenHash = (t: string) => sha256(`sign:${t}`);
 export const signLink = (token: string) => `${siteUrl()}/sign/s/${token}`;
 export const clientIp = (req: NextRequest) => (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
