@@ -6,7 +6,7 @@ import { lookupPostcode } from '@/lib/postcodes';
 import { reaches } from '@/lib/deliveryRadius';
 import { SUPPLIER_CATEGORIES, supplierCategoryLabel, miles, shortUrl } from '@/lib/resources';
 import { takesRequests, ratingsFor } from '@/lib/quotes';
-import { isLive, hasProfile } from '@/lib/supplierAccount';
+import { isLive, hasProfile, standardLabel } from '@/lib/supplierAccount';
 import './supplier.css';
 
 export const dynamic = 'force-dynamic';
@@ -20,7 +20,7 @@ type Supplier = {
   id: string; name: string; categories: string[]; description: string | null; website: string | null; phone: string | null;
   town: string | null; postcode: string | null; lat: number | null; lng: number | null; delivers_nationally: boolean; radius?: number | null;
   email: string | null; logo_path: string | null; quote_requests: boolean; quote_plan: string | null; quote_paid_until: string | null;
-  status?: 'approved'; tier?: 'appear' | 'match' | null; subscription_status?: string; slug?: string | null; public_email?: string | null; does_domestic?: boolean;
+  standards?: string[]; status?: 'approved'; tier?: 'appear' | 'match' | null; subscription_status?: string; slug?: string | null; public_email?: string | null; does_domestic?: boolean;
 };
 type SP = Promise<{ q?: string; category?: string; postcode?: string; home?: string }>;
 
@@ -35,7 +35,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
 
   let query = db()
     .from('suppliers')
-    .select('id, name, categories, description, website, phone, town, postcode, lat, lng, delivers_nationally, email, logo_path, quote_requests, quote_plan, quote_paid_until, status, tier, subscription_status, slug, public_email, does_domestic')
+    .select('id, name, categories, description, website, phone, town, postcode, lat, lng, delivers_nationally, email, logo_path, quote_requests, quote_plan, quote_paid_until, status, tier, subscription_status, slug, public_email, does_domestic, standards')
     .eq('status', 'approved')
     .order('name')
     .limit(500);
@@ -84,6 +84,25 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
     rows = rows.sort((a, b) => rank(a) - rank(b) || (a.dist ?? 9999) - (b.dist ?? 9999));
   }
 
+  // Paying suppliers: up to three are featured at the top, in a different order each day so the
+  // first to sign up does not hold the top spot for ever. Only suppliers that fit the search are here.
+  const day = new Date().toISOString().slice(0, 10);
+  const shuffle = (id: string) => { let h = 0; for (const ch of id + day) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+  const featured = rows.filter((x) => x.profile).sort((a, b) => rank(a) - rank(b) || shuffle(a.id) - shuffle(b.id)).slice(0, 3);
+  const featuredIds = new Set(featured.map((x) => x.id));
+  const others = rows.filter((x) => !featuredIds.has(x.id));
+  const photoOf = new Map<string, { path: string; caption: string | null }[]>();
+  if (featured.length) {
+    // Ignored if the table is not there
+    const { data: ph } = await db().from('supplier_photos').select('supplier_id, storage_path, caption').in('supplier_id', featured.map((x) => x.id)).order('sort_order').order('created_at');
+    for (const x of ph ?? []) {
+      const list = photoOf.get(x.supplier_id as string) ?? [];
+      if (list.length < 2) { list.push({ path: x.storage_path as string, caption: (x.caption as string | null) ?? null }); photoOf.set(x.supplier_id as string, list); }
+    }
+  }
+  const tierName = (s: { tier?: 'appear' | 'match' | null }) => (s.tier === 'match' ? 'Match supplier' : 'Supplier member');
+  const estimateHref = me.loggedIn ? '/account/quotes' : '/login?next=/account/quotes';
+
   return (
     <div>
       <h1>Suppliers</h1>
@@ -116,8 +135,54 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
       {where && !where.ok && <p className="err">{where.reason}</p>}
 
       {!rows.length && <p className="muted">No suppliers match that search yet.</p>}
+
+      {featured.length > 0 && (
+        <>
+          <p className="muted small" style={{ margin: '4px 0 8px' }}>Paid supplier listings. These suppliers pay to be featured, and only appear when they fit your search.</p>
+          {featured.map((s) => (
+            <div key={s.id} className="sup-feature">
+              <div className="sup-feature-top">
+                {s.logo_path && <img src={photoUrl(s.logo_path)} alt={`${s.name} logo`} className="sup-feature-logo" />}
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <span className="sup-pill">{tierName(s)}</span>
+                  <h2 style={{ margin: '4px 0 6px' }}><Link href={`/suppliers/${s.slug}`}>{s.name}</Link></h2>
+                  <div className="badges">
+                    {s.categories.slice(0, 3).map((c) => <span key={c} className="badge ok">{supplierCategoryLabel(c)}</span>)}
+                    {s.delivers_nationally ? <span className="badge">delivers nationally</span> : s.radius ? <span className="badge">delivers within {s.radius} miles</span> : null}
+                    {s.categories.length > 3 && <Link href={`/suppliers/${s.slug}`} className="small">View all categories</Link>}
+                    {s.does_domestic && <span className="badge ok">Homeowners welcome</span>}
+                    {soilChecked.has(s.id) && <span className="badge ok" title="We have checked their soil test certificates">Soil tests checked</span>}
+                    {ratings[s.id] && <span className="badge" title="Rated by members after real orders"><span style={{ color: '#c98a00' }}>★</span> {ratings[s.id].avg.toFixed(1)} from {ratings[s.id].count} order{ratings[s.id].count === 1 ? '' : 's'}</span>}
+                  </div>
+                </div>
+                <div className="sup-feature-cta">
+                  {takesRequests(s) && <Link href={estimateHref} className="sq sq-rust">Request an estimate</Link>}
+                  {s.website && <a href={s.website} target="_blank" rel="noopener">Visit website</a>}
+                </div>
+              </div>
+              {s.description && <p style={{ margin: '10px 0 0' }}>{s.description}</p>}
+              {(s.standards ?? []).length > 0 && (
+                <p className="sup-ticks">{(s.standards ?? []).slice(0, 5).map((k) => <span key={k}>✓ {standardLabel(k)}</span>)}</p>
+              )}
+              {(photoOf.get(s.id) ?? []).length > 0 && (
+                <div className="sup-feature-photos">
+                  {(photoOf.get(s.id) ?? []).map((p) => <img key={p.path} src={photoUrl(p.path)} alt={p.caption ?? `${s.name} product`} />)}
+                </div>
+              )}
+              <p className="res-meta" style={{ margin: '8px 0 0' }}>
+                {s.phone && <a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a>}
+                {s.town && <span>{s.town}</span>}
+                {s.dist != null && <span>{Math.round(s.dist)} miles away</span>}
+                {(s.public_email || s.email) && <a href={`mailto:${s.public_email || s.email}`}>{s.public_email || s.email}</a>}
+              </p>
+            </div>
+          ))}
+          {others.length > 0 && <p className="muted small" style={{ margin: '18px 0 8px' }}>More suppliers</p>}
+        </>
+      )}
+
       <div className="res-list">
-        {rows.map((s) => (
+        {others.map((s) => (
           <div key={s.id} className={`res-card ${s.profile ? 'sup-paid' : ''}`}>
             <h2>{s.profile && s.logo_path && <img src={photoUrl(s.logo_path)} alt={`${s.name} logo`} className="card-logo" />}{s.profile ? <Link href={`/suppliers/${s.slug}`}>{s.name}</Link> : s.name}</h2>
             <div className="badges">
@@ -125,19 +190,24 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
               {s.does_domestic && <span className="badge ok">Homeowners welcome</span>}
               {s.delivers_nationally ? <span className="badge">delivers nationally</span> : s.radius ? <span className="badge">delivers within {s.radius} miles</span> : null}
               {soilChecked.has(s.id) && <span className="badge ok" title="We have checked their soil test certificates">Soil tests checked</span>}
-              {s.tier === 'match' && <span className="badge ok">Match supplier</span>}
+              {s.profile && <span className="badge ok">{tierName(s)}</span>}
               {takesRequests(s) && <span className="badge ok">takes estimate requests</span>}
               {ratings[s.id] && <span className="badge" title="Rated by members after real orders"><span style={{ color: '#c98a00' }}>★</span> {ratings[s.id].avg.toFixed(1)} from {ratings[s.id].count} order{ratings[s.id].count === 1 ? '' : 's'}</span>}
             </div>
             {s.description && <p>{s.description}</p>}
             <p className="res-meta">
               {s.website && <a href={s.website} target="_blank" rel="noopener">{shortUrl(s.website)}</a>}
-              {s.phone && <a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a>}
+              {s.profile && s.phone && <a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a>}
               {s.town && <span>{s.town}</span>}
               {s.dist != null && <span>{Math.round(s.dist)} miles away</span>}
               {s.profile && (s.public_email || s.email) && <a href={`mailto:${s.public_email || s.email}`}>{s.public_email || s.email}</a>}
             </p>
             {s.profile && <p style={{ margin: '6px 0 0' }}><Link href={`/suppliers/${s.slug}`} className="sq">View company profile</Link></p>}
+            {!s.profile && (
+              <p className="muted small" style={{ margin: '6px 0 0' }}>
+                Not taking estimate requests yet.
+              </p>
+            )}
           </div>
         ))}
       </div>
