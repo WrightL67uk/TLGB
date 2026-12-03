@@ -4,7 +4,7 @@ import { isPaid } from './membership';
 import { isNationwide, siteUrl } from './config';
 import { emailLeadDigest, type LeadDigestItem } from './email';
 
-function miles(aLat: number, aLng: number, bLat: number, bLng: number) {
+export function miles(aLat: number, aLng: number, bLat: number, bLng: number) {
   const r = (x: number) => (x * Math.PI) / 180;
   const h = Math.sin(r(bLat - aLat) / 2) ** 2 + Math.cos(r(aLat)) * Math.cos(r(bLat)) * Math.sin(r(bLng - aLng) / 2) ** 2;
   return 3958.8 * 2 * Math.asin(Math.sqrt(h));

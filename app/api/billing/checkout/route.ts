@@ -4,6 +4,7 @@ import { ownedBusiness } from '@/lib/account';
 import { isPaid, PAID_STATUSES } from '@/lib/membership';
 import { stripeEnabled } from '@/lib/stripe';
 import { getPricing } from '@/lib/pricing';
+import { logPlanEvent } from '@/lib/planTrack';
 import { openCheckout } from '@/lib/checkout';
 
 export const runtime = 'nodejs';
@@ -18,6 +19,7 @@ export async function POST(req: NextRequest) {
   const own = await ownedBusiness(id);
   if (!own.ok) return NextResponse.redirect(new URL(own.status === 401 ? '/login?next=/account' : '/account', req.url), 303);
   const b = own.business;
+  if (fd?.get('from') === 'free_check') await logPlanEvent('go', 'account', b.id);
 
   if (!stripeEnabled()) return back(req, id, 'billing=' + encodeURIComponent('Online payment is not switched on yet. We will be in touch.'));
   const pricing = await getPricing();

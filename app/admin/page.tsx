@@ -131,7 +131,7 @@ function memberLabel(r: { founding_member: boolean; subscription_status: string;
   return <span className="muted">Not chosen yet</span>;
 }
 
-export default async function AdminQueue({ searchParams }: { searchParams: Promise<{ status?: string; leads?: string; deleted?: string; delete_error?: string; linked?: string; link_error?: string }> }) {
+export default async function AdminQueue({ searchParams }: { searchParams: Promise<{ status?: string; leads?: string; deleted?: string; delete_error?: string; linked?: string; link_error?: string; followup?: string }> }) {
   const sp = await searchParams;
   const { status: s, leads: leadsMsg } = sp;
   const status = TABS.some((t) => t.key === s) ? s! : 'pending_review';
@@ -250,6 +250,13 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
     }
   }
 
+  // Free-check page counts (last 30 days) and the follow-up email switch. Both ignore a missing table.
+  const since30 = new Date(Date.now() - 30 * 86_400_000).toISOString();
+  const { data: ev } = await db().from('plan_choice_events').select('event').gte('created_at', since30).limit(5000);
+  const evCount = (k: string) => (ev ?? []).filter((e) => e.event === k).length;
+  const { data: fu } = await db().from('site_settings').select('value').eq('key', 'free_followup').maybeSingle();
+  const followupOn = fu?.value === 'on';
+
   // Listings an unmatched Stripe payment could be linked to
   let people: { id: string; name: string; kind: 'supplier' | 'trade' }[] = [];
   if (forecast && forecast !== 'error' && forecast.subs.some((x) => x.customer && !fwho.has(x.customer))) {
@@ -265,6 +272,14 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
 
   return (
     <div>
+      <section className="small" style={{ margin: '0 0 12px' }}>
+        <strong>Before you choose free, last 30 days:</strong> {evCount('view')} views, {evCount('go')} chose verified, {evCount('free')} chose free.
+        <form method="post" action="/api/admin/free-followup" style={{ display: 'inline', marginLeft: 10 }}>
+          <input type="hidden" name="on" value={followupOn ? '0' : '1'} />
+          Free follow-up email is <strong>{followupOn ? 'ON' : 'OFF'}</strong>. <button type="submit" className="link">{followupOn ? 'Switch off' : 'Switch on'}</button>
+        </form>
+        {sp.followup && <> Saved.</>}
+      </section>
       {sp.linked && <p className="ok-box">Linked to {sp.linked}. Stripe will confirm in a moment and their plan switches on.</p>}
       {sp.link_error && <p className="err big">{sp.link_error}</p>}
       <VatWatch t={takings} who={who} f={forecast} split={split} fwho={fwho} people={people} />
