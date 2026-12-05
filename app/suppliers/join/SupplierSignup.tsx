@@ -187,7 +187,7 @@ export default function SupplierSignup({ tier }: { tier: 'basic' | 'appear' | 'm
           <button type="submit" className="primary" disabled={busy}>{busy ? (free ? 'Setting up your account...' : 'Opening secure payment...') : free ? 'Create my free listing' : 'Continue to payment'}</button>
           {free
             ? <p className="muted small">Next you add what you supply and your contact details, and send them to us to check. There is nothing to pay.</p>
-            : <p className="muted small">Next you go to Stripe to pay for the year. Then you add your products, pictures and company details, and send them to us to check. If we cannot approve your listing, you get your money back.</p>}
+            : <p className="muted small">Next you go to Stripe to pay for the year (already paid our invoice? Use the same email and you skip this). Then you add your products, pictures and company details, and send them to us to check. If we cannot approve your listing, you get your money back.</p>}
         </>
       )}
     </form>

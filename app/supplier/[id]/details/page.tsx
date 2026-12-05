@@ -10,8 +10,9 @@ import '../../../plans.css';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Your supplier details | TLGB' };
 
-export default async function SupplierDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function SupplierDetailsPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ invoice?: string }> }) {
   const { id } = await params;
+  const { invoice } = await searchParams;
   const own = await ownedSupplier(id);
   if (!own.ok) {
     if (own.status === 401) redirect(`/login?next=/supplier/${id}/details`);
@@ -31,6 +32,7 @@ export default async function SupplierDetailsPage({ params }: { params: Promise<
       )}
       <p className="small"><Link href={`/supplier/${s.id}`}>&larr; Back to my supplier account</Link></p>
       <h1>{started ? 'Tell buyers about your business' : 'Your profile'}</h1>
+      {invoice && isSubscribed(s) && <p className="ok-box"><strong>You&rsquo;ve paid by invoice.</strong> There is nothing more to pay. Add your details below.</p>}
       <p className="muted">
         {s.tier ? 'This is what contractors see on your company profile, and what we use to match you to estimate requests.' : 'This is what contractors see next to your name in the supplier list.'}
         {started && ' You can come back and finish later: nothing is sent to us until you press the last button.'}

@@ -4,6 +4,7 @@ import { ownedSupplier, isSubscribed } from '@/lib/supplierAccount';
 import { stripeEnabled } from '@/lib/stripe';
 import { getSupplierPricing, tierKey } from '@/lib/supplierPricing';
 import { openSupplierCheckout } from '@/lib/supplierCheckout';
+import { claimPaidInvoice } from '@/lib/supplierInvoice';
 import { db } from '@/lib/supabase';
 import { cleanCode, findCode, usable, appliesTo } from '@/lib/discounts';
 
@@ -22,6 +23,8 @@ export async function POST(req: NextRequest) {
   const tier = tierKey(fd?.get('tier')) ?? s.tier ?? 'appear';
   if (!stripeEnabled()) return back(req, id, 'billing=' + encodeURIComponent('Online payment is not switched on yet. We will be in touch.'));
   if (isSubscribed(s)) return back(req, id, 'billing=' + encodeURIComponent('Your plan is already active. Use Manage billing to change it.'));
+  const invoiced = await getSupplierPricing().then((p) => claimPaidInvoice(s.id, own.email, p)).catch((e) => { console.error('invoice check failed', e); return null; });
+  if (invoiced) return NextResponse.redirect(new URL(`/supplier/${id}${s.status === 'started' ? '/details' : ''}?invoice=1`, req.url), 303);
   // A code typed on this page: check it is for suppliers, then keep it on the account so it is applied at payment.
   let signupCode = s.signup_code;
   const typed = cleanCode(fd?.get('code'));

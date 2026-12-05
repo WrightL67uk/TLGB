@@ -9,6 +9,7 @@ import { startSession } from '@/lib/roles';
 import { stripeEnabled } from '@/lib/stripe';
 import { getSupplierPricing } from '@/lib/supplierPricing';
 import { openSupplierCheckout } from '@/lib/supplierCheckout';
+import { claimPaidInvoice } from '@/lib/supplierInvoice';
 import { cleanVat, freeSlug, vatOk, type Supplier } from '@/lib/supplierAccount';
 import { emailAdminSupplier } from '@/lib/email';
 import { tooMany, visitor, TOO_MANY } from '@/lib/rateLimit';
@@ -116,7 +117,13 @@ export async function POST(req: NextRequest) {
 
 async function finish(req: NextRequest, row: Supplier, d: z.infer<typeof Body>) {
   let next = `/supplier/${row.id}`;
-  if (d.tier === 'basic') {
+  const invoiced = stripeEnabled()
+    ? await getSupplierPricing().then((p) => claimPaidInvoice(row.id, d.email, p)).catch((e) => { console.error('invoice check failed', e); return null; })
+    : null;
+  if (invoiced) {
+    next = `/supplier/${row.id}/details?invoice=1`;
+    await emailAdminSupplier(`Paid by invoice: ${row.name}`, `${row.name} (${d.email}) signed up with an email that has a paid invoice (£${(invoiced.amountPence / 100).toFixed(2)}), so was not asked to pay. Their plan is ${invoiced.tier === 'match' ? 'Match' : 'Appear'}. The email address has not been verified: check it is really them before you approve.`, row.id).catch(() => null);
+  } else if (d.tier === 'basic') {
     next = `/supplier/${row.id}/details`; // free: nothing to pay, straight to their details
   } else if (stripeEnabled()) {
     try {

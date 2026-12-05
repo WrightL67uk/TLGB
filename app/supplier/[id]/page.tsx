@@ -12,7 +12,7 @@ export const metadata = { title: 'My supplier account | TLGB' };
 const pounds = (n: number) => `£${n.toLocaleString('en-GB')}`;
 const STATUS: Record<string, string> = { started: 'Details not sent yet', pending: 'Waiting for approval', approved: 'Live', rejected: 'Not approved' };
 
-export default async function SupplierAccount({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ paid?: string; billing?: string; sent?: string; upgraded?: string }> }) {
+export default async function SupplierAccount({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ paid?: string; billing?: string; sent?: string; upgraded?: string; invoice?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;
   const own = await ownedSupplier(id);
@@ -35,6 +35,7 @@ export default async function SupplierAccount({ params, searchParams }: { params
         <form action="/api/auth/logout" method="post"><button type="submit">Log out</button></form>
       </div>
       {sp.paid && <p className="ok-box"><strong>Payment received, thank you.</strong> {s.status === 'started' ? 'Next, add your details.' : ''}</p>}
+      {sp.invoice && subscribed && <p className="ok-box"><strong>You&rsquo;ve paid by invoice.</strong> There is nothing more to pay.</p>}
       {sp.upgraded && <p className="ok-box"><strong>You are now on Match.</strong> You will be matched to members&rsquo; estimate requests for what you supply.</p>}
       {sp.sent && <p className="ok-box"><strong>Sent for checking.</strong> We usually approve within a working day and will email you when you are live.</p>}
       {sp.billing && <p className="err big">{sp.billing}</p>}
