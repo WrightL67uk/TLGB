@@ -648,7 +648,7 @@ ${total > items.length ? `<p>And ${total - items.length} more on the site.</p>` 
 export type MissedLead = { kind: string; region: string | null; value: string | null; deadline: string | null };
 
 /** One email, a week or so after someone picks the free listing: what verified members could see that they could not. */
-export async function emailFreeFollowup(to: string, contactName: string, tradingName: string, total: number, examples: MissedLead[], link: string) {
+export async function emailFreeFollowup(to: string, contactName: string, tradingName: string, total: number, examples: MissedLead[], link: string, unsubscribe: string) {
   const list = examples.map((i) => `<li style="margin-bottom:6px">${[i.kind, i.region, i.value, i.deadline ? `closes ${ukDate(i.deadline)}` : null].filter(Boolean).map((x) => esc(String(x))).join(', ')}</li>`).join('');
   await send(
     to,
@@ -657,7 +657,7 @@ export async function emailFreeFollowup(to: string, contactName: string, trading
 <p>In the last two weeks, <strong>${total}</strong> public ${total === 1 ? 'tender' : 'tenders'} matching your trades and area ${total === 1 ? 'was' : 'were'} added to The Little Green Book. As a free listing, ${esc(tradingName)} cannot see ${total === 1 ? 'it' : 'them'}. Verified members can, along with every contractor job.</p>
 <ul style="padding-left:18px">${list}</ul>
 <p>${button(link, 'See what verified members get')}</p>
-<p style="color:#777;font-size:13px">This is the only email like this we will send you. Your free listing stays as it is.</p>`,
+<p style="color:#777;font-size:13px">This is the only email like this we will send you. Your free listing stays as it is. <a href="${unsubscribe}">Unsubscribe from emails about our services</a></p>`,
     'free-followup'
   );
 }

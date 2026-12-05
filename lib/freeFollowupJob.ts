@@ -5,6 +5,7 @@ import { isNationwide, siteUrl } from './config';
 import { createLoginToken } from './session';
 import { emailFreeFollowup, type MissedLead } from './email';
 import { miles } from './leadAlertJob';
+import { optOutUrl } from './optOut';
 
 const money = (n: number | null, c: string | null) =>
   n == null ? null : `${c && c !== 'GBP' ? `${c} ` : '£'}${n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}m` : n >= 1000 ? `${Math.round(n / 1000)}k` : n}`;
@@ -22,11 +23,11 @@ export async function runFreeFollowups() {
   const now = Date.now();
   const { data: members, error } = await db().from('businesses')
     .select('id, email, contact_name, trading_name, trades, lat, lng, radius_miles, status, founding_member, subscription_status, created_at')
-    .eq('status', 'approved').eq('free_listing', true).is('free_followup_at', null)
+    .eq('status', 'approved').eq('free_listing', true).is('free_followup_at', null).is('marketing_opt_out_at', null)
     .lte('created_at', new Date(now - 7 * 86_400_000).toISOString())
     .gte('created_at', new Date(now - 45 * 86_400_000).toISOString())
     .limit(100);
-  if (error) return { sent: 0, note: 'not set up yet (run migration 054)' };
+  if (error) return { sent: 0, note: 'not set up yet (run migrations 054 and 056)' };
 
   const since = new Date(now - 14 * 86_400_000).toISOString();
   const nowIso = new Date(now).toISOString();
@@ -50,7 +51,7 @@ export async function runFreeFollowups() {
     }));
     const token = await createLoginToken(b.email as string, 7 * 24 * 60, 'nudge');
     const link = `${siteUrl()}/login/verify?token=${encodeURIComponent(token)}&next=${encodeURIComponent(`/account/${b.id}/plan`)}`;
-    await emailFreeFollowup(b.email as string, (b.contact_name as string) || '', b.trading_name as string, leads.length, examples, link);
+    await emailFreeFollowup(b.email as string, (b.contact_name as string) || '', b.trading_name as string, leads.length, examples, link, optOutUrl(b.id as string));
     await db().from('businesses').update({ free_followup_at: nowIso }).eq('id', b.id);
     sent++;
   }

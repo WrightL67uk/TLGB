@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import QuickStart from './QuickStart';
+import PartnerConsent from './PartnerConsent';
 import JoinSteps from './JoinSteps';
 import PlanCards from '@/app/PlanCards';
 import PromoVideo from '@/app/PromoVideo';
@@ -17,7 +18,7 @@ const pounds = (n: number) => `£${Number.isInteger(n) ? n : n.toFixed(2)}`;
 type Plan = 'free' | 'month' | 'year';
 
 /** Sign-up: choose a plan first, then the account details, then payment (paid plans), then the rest. */
-export default async function JoinPage({ searchParams }: { searchParams: Promise<{ code?: string; plan?: string; as?: string }> }) {
+export default async function JoinPage({ searchParams }: { searchParams: Promise<{ code?: string; plan?: string; as?: string; partner?: string }> }) {
   const sp = await searchParams;
   const raw = sp.code || (await cookies()).get(CODE_COOKIE)?.value;
   const found = raw ? await findCode(raw).catch(() => null) : null;
@@ -25,6 +26,9 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
   // A partner code (typed here, or from a partner's own link) is not a discount, but it is a valid code
   const jar = await cookies();
   const partner = offer ? null : await findPartnerByCode(sp.code || jar.get(PARTNER_COOKIE)?.value || raw, { approvedOnly: true }).catch(() => null);
+  // Arrived on a partner's link: ask before remembering it
+  const sent = sp.partner ? await findPartnerByCode(sp.partner, { approvedOnly: true }).catch(() => null) : null;
+  const consent = sent && jar.get(PARTNER_COOKIE)?.value !== sent.code ? <PartnerConsent code={sent.code} name={sent.name} /> : null;
   const pricing = await getPricing();
   const bands = bandsWithPrices(pricing).map(({ key, label }) => ({ key, label }));
   const membership = pricing.mode === 'membership';
@@ -43,6 +47,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
       <div className="plans-page">
         <h1>Join The Little Green Book</h1>
         <p className="muted">First, tell us which you are, so we can show you the right sign-up.</p>
+        {consent}
         {offerBox}
         <div className="who">
           <Link href={`/join?as=trade${offer ? `&code=${encodeURIComponent(offer.code)}` : ''}`}>
