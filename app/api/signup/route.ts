@@ -32,6 +32,7 @@ const Body = z.object({
   terms: z.literal(true, { message: 'Please agree to the terms to continue' }),
   hp: z.string().optional(),
   plan: z.enum(['free', 'month', 'year']).optional(),
+  partner: z.string().max(20).optional(),
 });
 
 const fail = (error: string, status = 400) => NextResponse.json({ ok: false, error }, { status });
@@ -65,7 +66,7 @@ export async function POST(req: NextRequest) {
 
   const ch = company && company.ok ? company : null;
   // Who introduced them, if anyone: a partner link they followed, or a partner code they typed
-  const partner = await partnerForSignup(req);
+  const partner = await partnerForSignup(req, d.partner);
   const { data: biz, error } = await db().from('businesses').insert({
     status: 'started',
     business_type: d.business_type,

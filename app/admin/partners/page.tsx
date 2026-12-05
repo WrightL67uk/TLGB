@@ -36,7 +36,7 @@ export default async function AdminPartners({ searchParams }: { searchParams: Pr
       <h1>Partners</h1>
       <p className="muted">
         People and firms who introduce trades and earn a monthly commission while those members keep paying. Each partner has a link
-        ({siteUrl()}/p/CODE) and a private dashboard address you send them. Commission is earned on each paid invoice, never on the free trial.
+        ({siteUrl()}/p/CODE) and a private dashboard address. Both are emailed to them when you add them. Commission is earned on each paid invoice, never on the free trial.
       </p>
       {sp.msg && <p className="ok-box">{sp.msg}</p>}
       {sp.error && <p className="err big">{sp.error}</p>}
@@ -103,6 +103,7 @@ export default async function AdminPartners({ searchParams }: { searchParams: Pr
             </form>
             <p style={{ marginBottom: 0 }}>
               {owed > 0 && <><Post action="paid" fields={{ id: p.id }} label={`Mark ${money(owed)} as paid`} />{' '}</>}
+              {p.status === 'approved' && <><Post action="welcome" fields={{ id: p.id }} label="Email their links again" />{' '}</>}
               {p.status === 'approved'
                 ? <Post action="suspend" fields={{ id: p.id }} label="Switch off" />
                 : <Post action="activate" fields={{ id: p.id }} label="Switch on" />}

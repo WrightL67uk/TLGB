@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import FreeCheck from '@/app/FreeCheck';
+import ChoiceLink from './ChoiceLink';
 import { getPricing, yearlySaving } from '@/lib/pricing';
 import { logPlanEvent } from '@/lib/planTrack';
 import { verifiedShare } from '@/lib/verifiedShare';
@@ -20,8 +20,8 @@ export default async function JoinFreeCheck() {
       trial={m.trial_days}
       yearly={m.yearly}
       perMonth={save.perMonth}
-      go={<Link href="/api/plan-choice?to=go" className="plan-btn plan-go plan-go-big">{m.trial_days ? 'Start free trial' : 'Go verified'}</Link>}
-      free={<Link href="/api/plan-choice?to=free" className="plan-btn fc-free-btn">Continue with free</Link>}
+      go={<ChoiceLink to="go" className="plan-btn plan-go plan-go-big">{m.trial_days ? 'Start free trial' : 'Go verified'}</ChoiceLink>}
+      free={<ChoiceLink to="free" className="plan-btn fc-free-btn">Continue with free</ChoiceLink>}
     />
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { visit } from './visitPartner';
 
 type Hit = { companyNumber: string; name: string; status: string; address: string };
 type Band = { key: string; label: string };
@@ -51,6 +52,7 @@ export default function QuickStart({ bands, plan, priceLine }: { bands: Band[]; 
         body: JSON.stringify({
           business_type: type, company_number: company?.companyNumber, trading_name: type === 'ltd' ? company?.name : name,
           turnover_band: band, does_domestic: domestic, email, password: pw, terms, hp, ...(plan ? { plan } : {}),
+          ...(visit.partner ? { partner: visit.partner } : {}),
         }),
       });
       const json = await res.json();

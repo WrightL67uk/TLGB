@@ -61,12 +61,14 @@ export async function findPartnerByCode(raw: unknown, opts: { approvedOnly?: boo
 }
 
 /**
- * The partner who should get credit for a sign-up: the partner link they followed, otherwise a code they typed
- * (the sign-up page remembers typed codes in the discount code cookie).
+ * The partner who should get credit for a sign-up: the partner cookie, then the link followed on this visit,
+ * then a code they typed (the sign-up page remembers typed codes in the discount code cookie).
  */
-export async function partnerForSignup(req: NextRequest) {
+export async function partnerForSignup(req: NextRequest, thisVisit?: string) {
   const viaLink = await findPartnerByCode(req.cookies.get(PARTNER_COOKIE)?.value, { approvedOnly: true }).catch(() => null);
   if (viaLink) return viaLink;
+  const viaVisit = await findPartnerByCode(thisVisit, { approvedOnly: true }).catch(() => null);
+  if (viaVisit) return viaVisit;
   return findPartnerByCode(req.cookies.get(CODE_COOKIE)?.value, { approvedOnly: true }).catch(() => null);
 }
 

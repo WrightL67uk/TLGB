@@ -1392,3 +1392,17 @@ ${rows.map((r) => `<p><strong>${esc(r.name)}</strong>: ${esc(r.from)} to <strong
     'admin-risk'
   );
 }
+
+export async function emailPartnerWelcome(to: string, name: string, code: string, link: string, dashboard: string, monthly: string, yearly: string) {
+  await send(
+    to,
+    'Your Little Green Book partner link',
+    `<p>Hi ${esc(name)},</p>
+<p>You are set up as a partner of The Little Green Book.</p>
+<p><strong>Your link to share with trades:</strong><br><a href="${link}">${link}</a><br>Trades can also type your code, <strong>${esc(code)}</strong>, when they sign up.</p>
+<p><strong>What you earn:</strong> ${monthly} for each paid monthly payment and ${yearly} for each paid yearly payment from a trade you introduce. Nothing is earned during a free trial. Payments are made monthly by bank transfer once you are owed £25 or more.</p>
+<p><strong>Your private dashboard</strong> shows visits, sign-ups and what you are owed. Anyone with this link can see it, so please keep it to yourself:<br><a href="${dashboard}">${dashboard}</a></p>
+<p>Any questions, just reply to this email.</p>`,
+    'partner-welcome'
+  );
+}

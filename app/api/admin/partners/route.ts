@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/supabase';
-import { freshPartnerCode } from '@/lib/partners';
+import { freshPartnerCode, type Partner } from '@/lib/partners';
+import { sendPartnerWelcome } from '@/lib/partnerEmail';
 
 export const runtime = 'nodejs';
 
@@ -29,12 +30,13 @@ export async function POST(req: NextRequest) {
     const wanted = String(fd.get('code') ?? '').trim();
     const code = await freshPartnerCode(name, wanted || undefined);
     if (!code) return back(req, err(wanted ? `${wanted.toUpperCase()} is already used by a partner or a discount code. Pick another.` : 'Could not make a code. Type one in.'));
-    const { error } = await db().from('partners').insert({
+    const { data: made, error } = await db().from('partners').insert({
       name, email, kind, code, monthly_pence: monthly, yearly_pence: yearly,
       note: String(fd.get('note') ?? '').trim().slice(0, 300) || null,
-    });
-    if (error) return back(req, err('Could not save the partner.'));
-    return back(req, msg(`${name} added. Their link is /p/${code}.`));
+    }).select('*').single();
+    if (error || !made) return back(req, err('Could not save the partner.'));
+    await sendPartnerWelcome(made as Partner).catch((e) => console.error('partner welcome failed', e));
+    return back(req, msg(`${name} added. Their link is /p/${code}. A welcome email with their links has been sent to ${email}.`));
   }
 
   if (action === 'paid') {
@@ -59,6 +61,12 @@ export async function POST(req: NextRequest) {
   const id = String(fd.get('id') ?? '');
   if (!isId(id)) return back(req, err('Partner not found.'));
 
+  if (action === 'welcome') {
+    const { data } = await db().from('partners').select('*').eq('id', id).maybeSingle();
+    if (!data) return back(req, err('Partner not found.'));
+    await sendPartnerWelcome(data as Partner);
+    return back(req, msg(`Welcome email sent to ${data.email}.`));
+  }
   if (action === 'rates') {
     const monthly = pence(fd.get('monthly'));
     const yearly = pence(fd.get('yearly'));
