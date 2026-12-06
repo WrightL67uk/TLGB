@@ -6,6 +6,14 @@ export const metadata: Metadata = {
   title: 'Is a real Christmas tree carbon neutral? | The Little Green Book',
   description: 'A real Christmas tree is not strictly carbon neutral, but it is one of the lower-carbon choices if it is chipped or composted rather than sent to landfill.',
   alternates: { canonical: '/christmas-tree-carbon' },
+  openGraph: {
+    title: 'Is a real Christmas tree carbon neutral?',
+    description: 'Not strictly, but it is one of the lower-carbon choices if it is chipped or composted rather than sent to landfill. The numbers in one page.',
+    url: 'https://www.tlgb.co.uk/christmas-tree-carbon',
+    siteName: 'The Little Green Book',
+    type: 'article',
+  },
+  twitter: { card: 'summary_large_image' },
 };
 
 const BARS = [
