@@ -1,6 +1,7 @@
 import { badgeCode, BADGE_PATH, BADGE_W, BADGE_H } from './badge';
 import 'server-only';
 import { getPricing, WAITLIST_OFFER } from './pricing';
+import { db } from './supabase';
 import sgMail from '@sendgrid/mail';
 import { env, siteUrl, TLGB_EMAIL } from './config';
 import { CONTACT_RECIPIENTS } from './contact';
@@ -72,24 +73,43 @@ async function send(to: string | string[], subject: string, body: string, catego
   const text = toText(body + footer());
   const recipients = Array.isArray(to) ? to : [to];
   for (const rcpt of recipients) {
-    try {
-      await sgMail.send({
-        to: rcpt,
-        from: { email: TLGB_EMAIL, name: fromName },
-        replyTo,
-        subject,
-        html,
-        text,
-        categories: ['transactional', category],
-        ...(attachments ? { attachments } : {}),
-        trackingSettings: {
-          clickTracking: { enable: false, enableText: false },
-          openTracking: { enable: false },
-        },
-      });
-    } catch (err) {
-      // Never fail the user's request because an email bounced; log it for the admin.
-      console.error('SendGrid send failed', subject, err);
+    const msg = {
+      to: rcpt,
+      from: { email: TLGB_EMAIL, name: fromName },
+      replyTo,
+      subject,
+      html,
+      text,
+      categories: ['transactional', category],
+      ...(attachments ? { attachments } : {}),
+      trackingSettings: {
+        clickTracking: { enable: false, enableText: false },
+        openTracking: { enable: false },
+      },
+    };
+    // Try up to three times for problems that usually pass (busy, timeouts, server errors). A bad address is not retried.
+    let lastErr: unknown = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        await sgMail.send(msg);
+        lastErr = null;
+        break;
+      } catch (err) {
+        lastErr = err;
+        const code = (err as { code?: number })?.code;
+        const retryable = typeof code !== 'number' || code === 429 || code >= 500;
+        if (!retryable || attempt === 2) break;
+        await new Promise((r) => setTimeout(r, 500 * (attempt + 1) ** 2));
+      }
+    }
+    if (lastErr) {
+      // Never fail the user's request because an email bounced; keep a record for the admin page.
+      console.error('SendGrid send failed', subject, lastErr);
+      try {
+        const e = lastErr as { code?: number; message?: string; response?: { body?: unknown } };
+        const detail = `${e.code ?? ''} ${e.message ?? ''} ${e.response?.body ? JSON.stringify(e.response.body) : ''}`.trim().slice(0, 500);
+        await db().from('email_failures').insert({ to_email: rcpt, subject: subject.slice(0, 200), category, error: detail });
+      } catch { /* table may not exist yet */ }
     }
   }
 }

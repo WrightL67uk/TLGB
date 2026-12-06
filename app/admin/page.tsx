@@ -257,6 +257,9 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
   const { data: fu } = await db().from('site_settings').select('value').eq('key', 'free_followup').maybeSingle();
   const followupOn = fu?.value === 'on';
 
+  // Emails that failed even after retrying (last 7 days). Ignored if the table is not there yet.
+  const { data: failed } = await db().from('email_failures').select('created_at, to_email, subject, error').gte('created_at', new Date(Date.now() - 7 * 86_400_000).toISOString()).order('created_at', { ascending: false }).limit(10);
+
   // Listings an unmatched Stripe payment could be linked to
   let people: { id: string; name: string; kind: 'supplier' | 'trade' }[] = [];
   if (forecast && forecast !== 'error' && forecast.subs.some((x) => x.customer && !fwho.has(x.customer))) {
@@ -280,6 +283,14 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
         </form>
         {sp.followup && <> Saved.</>}
       </section>
+      {(failed ?? []).length > 0 && (
+        <details open className="err-box" style={{ margin: '0 0 12px' }}>
+          <summary><strong>{(failed ?? []).length} email{(failed ?? []).length === 1 ? '' : 's'} failed to send in the last 7 days</strong></summary>
+          <ul className="small" style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+            {(failed ?? []).map((f, i) => <li key={i}>{new Date(f.created_at as string).toLocaleString('en-GB')}: {f.subject as string} to {f.to_email as string}{f.error ? ` (${String(f.error).slice(0, 120)})` : ''}</li>)}
+          </ul>
+        </details>
+      )}
       {sp.linked && <p className="ok-box">Linked to {sp.linked}. Stripe will confirm in a moment and their plan switches on.</p>}
       {sp.link_error && <p className="err big">{sp.link_error}</p>}
       <VatWatch t={takings} who={who} f={forecast} split={split} fwho={fwho} people={people} />
