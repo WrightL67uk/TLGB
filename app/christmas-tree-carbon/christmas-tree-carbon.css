@@ -1,0 +1,28 @@
+.xt-wrap { max-width: 720px; margin: 0 auto; }
+.xt-card { position: relative; overflow: hidden; isolation: isolate; background: var(--forest); color: #f4f3ec; border-radius: 8px; padding: clamp(24px, 6vw, 52px); display: flex; flex-direction: column; gap: 36px; }
+.xt-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.xt-head { display: flex; flex-direction: column; gap: 14px; }
+.xt-eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #d9b96a; }
+.xt-card h1 { margin: 0; font-size: clamp(2rem, 8vw, 3.25rem); line-height: 1.04; color: #f4f3ec; }
+.xt-head p { margin: 0; font-size: 1.2rem; line-height: 1.45; color: #d5ddd3; }
+.xt-rule { width: 72px; height: 2px; background: #d9b96a; margin-top: 6px; }
+.xt-card h2 { margin: 0 0 14px; font-size: 1.35rem; color: #f4f3ec; }
+.xt-bars { display: flex; flex-direction: column; gap: 22px; }
+.xt-bar { display: flex; flex-direction: column; gap: 8px; }
+.xt-bar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 1.05rem; font-weight: 500; }
+.xt-bar-top strong { font-size: 1.5rem; white-space: nowrap; }
+.xt-track { height: 26px; background: rgba(255,255,255,.1); border-radius: 4px; }
+.xt-fill { height: 26px; border-radius: 4px; }
+.xt-b-leaf { color: #9ad3ae; } .xt-fill.xt-b-leaf { background: #9ad3ae; }
+.xt-b-gold { color: #f0c466; } .xt-fill.xt-b-gold { background: #f0c466; }
+.xt-b-rust { color: #e9a07f; } .xt-fill.xt-b-rust { background: #e9a07f; }
+.xt-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.xt-stats > div { background: rgba(255,255,255,.08); border-radius: 8px; padding: 22px; }
+.xt-stats strong { display: block; font-size: clamp(1.9rem, 7vw, 2.75rem); line-height: 1; margin-bottom: 8px; }
+.xt-stats p { margin: 0; font-size: 1rem; line-height: 1.4; color: #d5ddd3; }
+.xt-tips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 1.1rem; line-height: 1.4; color: #e4e9e1; }
+.xt-tips li { display: flex; gap: 14px; }
+.xt-tips b { color: #9ad3ae; }
+.xt-note { margin: 0; font-size: .85rem; line-height: 1.4; color: #b4c2b9; }
+.xt-after { margin-top: 16px; }
+@media (max-width: 560px) { .xt-stats { grid-template-columns: 1fr; } .xt-bar-top { flex-direction: column; gap: 2px; } }
