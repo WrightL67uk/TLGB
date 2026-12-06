@@ -8,6 +8,7 @@ import { expiryItems, daysUntil, fmtDate } from '@/lib/expiries';
 import { isPaid, unverifiedReason, type Pending, planChosen } from '@/lib/membership';
 import { accreditationLabel } from '@/lib/config';
 import { stripeEnabled } from '@/lib/stripe';
+import { PAID_STATUSES } from '@/lib/membership';
 import { getPricing, bandPrice, bandsWithPrices, PLAN_INFO, type PlanKey } from '@/lib/pricing';
 import { CORE_COUNT, DOC_TYPES } from '@/lib/complianceTypes';
 import { PQQ_COUNTABLE } from '@/lib/pqq';
@@ -99,6 +100,9 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
         )}
         {b.status === 'pending_review' && (
           <p><span className="status pending_review">Waiting for approval</span> {justSent ? 'Thank you, your details are with us. ' : ''}We check every business by hand, usually within one working day, and email you as soon as you are live.</p>
+        )}
+        {b.status === 'pending_review' && !b.stripe_subscription_id && !PAID_STATUSES.includes(b.subscription_status) && pricing.mode === 'membership' && pricing.membership.trial_days > 0 && (
+          <p className="small">Want to go verified now? <Link href={`/account/${b.id}/plan`}>Start your {pricing.membership.trial_days}-day free trial</Link>. Nothing is charged until it ends, and you are not charged at all if we cannot approve your listing.</p>
         )}
         {b.status === 'rejected' && (
           <>

@@ -25,8 +25,10 @@ export async function POST(req: NextRequest) {
   const pricing = await getPricing();
   // Quick sign-ups choose and pay before sending their details; everyone else pays once approved
   const startedOk = b.status === 'started' && pricing.mode === 'membership';
-  if (b.status !== 'approved' && !startedOk) return back(req, id, 'billing=' + encodeURIComponent('You can pay once your listing has been approved.'));
-  if (isPaid(b) || (startedOk && PAID_STATUSES.includes(b.subscription_status))) return back(req, id, 'billing=' + encodeURIComponent('Your membership is already active.'));
+  // Waiting for approval: only while a free trial applies, so nobody is charged before they are approved
+  const pendingOk = b.status === 'pending_review' && pricing.mode === 'membership' && pricing.membership.trial_days > 0 && !b.stripe_subscription_id;
+  if (b.status !== 'approved' && !startedOk && !pendingOk) return back(req, id, 'billing=' + encodeURIComponent('You can pay once your listing has been approved.'));
+  if (isPaid(b) || ((startedOk || pendingOk || b.status === 'pending_review') && PAID_STATUSES.includes(b.subscription_status))) return back(req, id, 'billing=' + encodeURIComponent('Your membership is already active.'));
   try {
     const r = await openCheckout(b, pricing, { interval: fd?.get('interval'), plan: fd?.get('plan') });
     if ('error' in r) return back(req, id, 'billing=' + encodeURIComponent(r.error));

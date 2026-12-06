@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { ownedBusiness } from '@/lib/account';
-import { isPaid, planChosen } from '@/lib/membership';
+import { isPaid, planChosen, PAID_STATUSES } from '@/lib/membership';
 import JoinSteps from '@/app/join/JoinSteps';
 import PlanCards from '@/app/PlanCards';
 import { stripeEnabled } from '@/lib/stripe';
@@ -25,7 +25,10 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
   const pricing = await getPricing();
   const started = b.status === 'started';
   if (started && planChosen(b)) redirect(`/account/${b.id}/details`);
-  if (pricing.mode !== 'membership' || !(b.status === 'approved' || started) || isPaid(b)) redirect(`/account/${b.id}`);
+  // Someone waiting for approval can start the free trial now. Nothing is charged until the trial ends, and
+  // a rejected application has its subscription cancelled, so only offered while a trial is running.
+  const pendingOk = b.status === 'pending_review' && pricing.membership.trial_days > 0 && !b.stripe_subscription_id && !PAID_STATUSES.includes(b.subscription_status);
+  if (pricing.mode !== 'membership' || !(b.status === 'approved' || started || pendingOk) || isPaid(b)) redirect(`/account/${b.id}`);
 
   const m = pricing.membership;
   const save = yearlySaving(pricing);
@@ -43,6 +46,7 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
         {trial ? <>Both verified options start with <strong>{trial} days free</strong>. Nothing to pay today. </> : null}
         You can change this at any time.
         {started && ' Next, add your details in your own time.'}
+        {pendingOk && ' You are still waiting for approval. Starting your trial now takes nothing from you today, and if we cannot approve your listing the trial is cancelled and you are not charged.'}
       </p>
       {sp.billing && <p className="err big">{sp.billing}</p>}
       {sp.code === 'removed' && <p className="ok-box">Code removed.</p>}
