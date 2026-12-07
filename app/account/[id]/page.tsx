@@ -291,6 +291,7 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
             </p>
             <Link href={`/account/${b.id}/team`} className="sq sq-rust">Open team and training</Link>{' '}
             <Link href={`/account/${b.id}/rams`} className="sq sq-rust">Quick Sign for RAMS</Link>
+            {b.status === 'approved' && <Link href={`/account/${b.id}/badge`} className="sq">Get your website badge</Link>}
           </div>
         </section>
       )}

@@ -11,7 +11,7 @@ import './supplier.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Suppliers | The Little Green Book',
+  title: 'Landscape suppliers directory UK | The Little Green Book',
   alternates: { canonical: '/suppliers' },
   description: 'Landscaping suppliers: topsoil, turf, trees and hedging, fencing, paving, tree pits, artificial grass, plus virtual assistants and business development support. Free to search.',
 };
@@ -105,7 +105,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
 
   return (
     <div>
-      <h1>Suppliers</h1>
+      <h1>Landscape suppliers directory</h1>
       <p className="lead">
         Topsoil, turf, trees and hedging, fencing, paving and everything else a landscaping job needs. Need help in the office? Virtual assistants, bid and tender writers and business development support and insurance brokers are here too. Free for everyone to search.
       </p>

@@ -15,9 +15,9 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
         description: 'A new home for landscaping and external works trades, coming soon. Join the waiting list for a launch discount and early membership.',
       }
     : {
-        title: 'The Little Green Book | Vetted landscaping and external works trades',
+        title: 'The Little Green Book (TLGB) | Landscaping Trades, Tenders and Suppliers',
         description:
-          'Find landscapers, arborists, groundworkers and other external works trades near your job. Every business is checked by hand: Companies House, insurance and accreditations.',
+          'Find vetted landscapers, arborists, groundworkers and other external works trades, public tenders and suppliers. Every business is checked by hand: Companies House, insurance and accreditations.',
       };
 }
 

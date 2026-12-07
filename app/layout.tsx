@@ -9,13 +9,13 @@ import Analytics from './Analytics';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'The Little Green Book',
-  description: 'Find vetted landscape and external works trades near your job.',
+  title: 'The Little Green Book (TLGB) | Landscaping Trades, Tenders and Suppliers',
+  description: 'Find vetted landscaping and external works trades, public tenders and suppliers. The Little Green Book (TLGB) checks every business by hand.',
   icons: { icon: LOGO_SRC },
   metadataBase: new URL('https://www.tlgb.co.uk'),
   openGraph: {
-    title: 'The Little Green Book',
-    description: 'Find vetted landscape and external works trades near your job.',
+    title: 'The Little Green Book (TLGB) | Landscaping Trades, Tenders and Suppliers',
+    description: 'Find vetted landscaping and external works trades, public tenders and suppliers. The Little Green Book (TLGB) checks every business by hand.',
     url: 'https://www.tlgb.co.uk',
     siteName: 'The Little Green Book',
     type: 'website',
@@ -40,6 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en-GB">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'The Little Green Book', alternateName: ['TLGB', 'The Little Green Book (TLGB)'], url: 'https://www.tlgb.co.uk' }) }} />
         <div className="util">
           <div className="util-in">
             {loggedIn

@@ -16,7 +16,7 @@ import '../workers.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Recruitment: landscaping jobs and people looking for work | The Little Green Book',
+  title: 'Landscaping jobs and recruitment UK | The Little Green Book',
   description: 'Landscaping and external works vacancies, free to browse, and landscapers, grounds maintenance staff, groundworkers and machine operators looking for work.',
 };
 
@@ -84,7 +84,7 @@ export default async function RecruitmentPage({ searchParams }: { searchParams: 
   return (
     <div>
       <div className="wk-hero">
-        <h1>Recruitment</h1>
+        <h1>Landscaping jobs and recruitment</h1>
         <p>Jobs in landscaping and external works, and the people looking for them.</p>
       </div>
 

@@ -3,7 +3,7 @@ import '../../resources.css';
 import FaqList from '@/app/FaqList';
 
 export const metadata = {
-  title: 'What a PQQ asks for: a guide for landscape subcontractors | The Little Green Book',
+  title: 'PQQ help for landscapers: what a PQQ asks for | The Little Green Book',
   description: 'What a pre-qualification questionnaire (PQQ) asks for, section by section, what evidence to have ready, and how to answer without losing marks.',
   alternates: { canonical: '/guides/what-a-pqq-asks-for' },
 };

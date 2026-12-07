@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Tenders | The Little Green Book',
+  title: 'Landscaping tenders for subcontractors | The Little Green Book',
   description: 'Two ways to find landscaping and external works: Public Tenders we gather every morning, and TLGB Tenders posted straight to us by main contractors.',
 };
 
@@ -9,7 +9,7 @@ export const metadata = {
 export default function TendersPage() {
   return (
     <div>
-      <h1>Tenders</h1>
+      <h1>Landscaping tenders for subcontractors</h1>
       <p className="lead">There are two ways to find work on The Little Green Book. Public Tenders are opportunities we go out and find for you. TLGB Tenders are packages main contractors post straight to us because they want a subcontractor.</p>
 
       <div className="tenders-grid">

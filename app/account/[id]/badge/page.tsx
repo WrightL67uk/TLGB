@@ -1,40 +1,37 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { ownedBusiness } from '@/lib/account';
 import { isPaid } from '@/lib/membership';
-import { badgeCode, BADGE_PATH, BADGE_JPG_PATH, BADGE_W, BADGE_H } from '@/lib/badge';
-import CopyCode from './CopyCode';
+import CopyBox from './CopyBox';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Your verified badge | TLGB' };
+export const metadata = { title: 'Your website badge | The Little Green Book' };
 
-/** The verified member badge and the code to put it on the member's own website. */
 export default async function BadgePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const own = await ownedBusiness(id);
-  if (!own.ok) redirect(`/login?next=/account/${id}/badge`);
+  if (!own.ok) {
+    if (own.status === 401) redirect(`/login?next=/account/${id}/badge`);
+    notFound();
+  }
   const b = own.business;
-  const ok = b.status === 'approved' && isPaid(b);
+  if (b.status !== 'approved') redirect(`/account/${b.id}`);
+  const verified = isPaid(b);
+  const file = verified ? 'verified.svg' : 'listed.svg';
+  const alt = verified ? 'Verified member of The Little Green Book' : 'Listed on The Little Green Book';
+  const page = `https://www.tlgb.co.uk/b/${b.id}`;
+  const html = `<a href="${page}" target="_blank" rel="noopener"><img src="https://www.tlgb.co.uk/badge/${file}" alt="${alt}" width="220" height="60"></a>`;
   return (
     <div className="narrow">
+      <h1>Your website badge</h1>
+      <p className="lead">Add this to your own website, email signature or tender submissions. It links to your {verified ? 'verified ' : ''}listing, so people can see you have been checked.</p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <p><img src={`/badge/${file}`} alt={alt} width={220} height={60} /></p>
+      <h2>Paste this into your website</h2>
+      <CopyBox text={html} />
+      <p className="muted small">Using a website builder such as Wix or Squarespace? Add an HTML or embed block and paste the code in. Or add a plain text link to {page}.</p>
+      {!verified && <p>Verified members get the Verified badge. <Link href={`/account/${b.id}/plan`}>See membership</Link>.</p>}
       <p className="small"><Link href={`/account/${b.id}`}>Back to my listing</Link></p>
-      <h1>Your verified member badge</h1>
-      {!ok ? (
-        <p className="warn">The badge is for verified members. <Link href={`/account/${b.id}/plan`}>Go verified</Link> to use it.</p>
-      ) : (
-        <>
-          <p className="lead">Show customers and contractors that {b.trading_name} has been checked. Put the badge on your website, quotes and email signature.</p>
-          <p><img src={BADGE_PATH} alt="Verified member of The Little Green Book" width={BADGE_W} height={BADGE_H} /></p>
-          <p style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <a href={BADGE_PATH} download="tlgb-verified-member.png" className="sq">Download PNG</a>
-            <a href={BADGE_JPG_PATH} download="tlgb-verified-member.jpg" className="sq">Download JPG</a>
-          </p>
-          <h2>Add it to your website</h2>
-          <p>Paste this code where you want the badge to show, or send it to whoever looks after your website. It shows the badge and links it to your TLGB listing, so visitors can see your checks for themselves.</p>
-          <CopyCode code={badgeCode(b.id)} />
-          <p className="muted small" style={{ marginTop: 12 }}>Please only show the badge while you are a verified member.</p>
-        </>
-      )}
     </div>
   );
 }
