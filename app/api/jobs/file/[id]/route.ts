@@ -26,7 +26,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   }
   if (!allowed) return NextResponse.redirect(new URL(`/jobs/${job.id}`, req.url), 303);
 
-  const { data } = await db().storage.from('contractor-jobs').createSignedUrl(f.storage_path, 120, { download: f.file_name });
+  const { data } = await db().storage.from('contractor-jobs').createSignedUrl(f.storage_path, 120, req.nextUrl.searchParams.get('inline') === '1' ? undefined : { download: f.file_name });
   if (!data?.signedUrl) return new NextResponse('Could not open the file', { status: 500 });
   return NextResponse.redirect(data.signedUrl, 303);
 }

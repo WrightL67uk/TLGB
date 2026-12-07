@@ -6,6 +6,7 @@ import { isPaid } from '@/lib/membership';
 import { sectorLabel, contractorByEmail, isUuid, memberAccess, meetsJob, jobIsOpen, type Candidate, type Job } from '@/lib/contractors';
 import { tradeLabel, accreditationLabel, gbp } from '@/lib/config';
 import { valueBandLabel } from '@/lib/contractorPlans';
+import JobGallery from './JobGallery';
 import '../../contractor.css';
 import '../../resources.css';
 
@@ -43,7 +44,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
     const { data: b } = await db().from('businesses').select(CANDIDATE_COLS).eq('id', replyAs.id).maybeSingle();
     if (b) { meets = meetsJob(b as Candidate, job); packable = isPaid(b as Candidate); }
   }
-  const { data: files } = canSee ? await db().from('contractor_job_files').select('id, file_name, size_bytes').eq('job_id', job.id).order('created_at') : { data: [] as never[] };
+  const { data: files } = canSee ? await db().from('contractor_job_files').select('id, file_name, size_bytes, mime_type').eq('job_id', job.id).order('created_at') : { data: [] as never[] };
 
   return (
     <div className="ct-page" style={{ maxWidth: 820 }}>
@@ -77,7 +78,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
             {!!files?.length && (
               <>
                 <h3>Drawings and documents</h3>
-                <ul className="ct-files">{files.map((f) => <li key={f.id}><a href={`/api/jobs/file/${f.id}`}>{f.file_name}</a></li>)}</ul>
+                <JobGallery files={files.map((f) => ({ id: f.id, name: f.file_name, mime: (f as { mime_type?: string | null }).mime_type ?? null }))} />
               </>
             )}
             <p className="muted small">Contact: {job.contact_name}, <a href={`mailto:${job.contact_email}`}>{job.contact_email}</a>{company.website ? <> &middot; <a href={company.website} target="_blank" rel="noopener nofollow">{company.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></> : null}</p>
