@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/supabase';
 import { safeNext, sameOrigin } from '@/lib/session';
-import { getContractor, ownJob, isUuid, matchingMembers, jobIsOpen, type Me, type Job } from '@/lib/contractors';
+import { getContractor, ownJob, isUuid, matchingMembers, recordJobRecipients, jobIsOpen, type Me, type Job } from '@/lib/contractors';
 import { tradeLabel } from '@/lib/config';
 import { valueBandLabel } from '@/lib/contractorPlans';
 import { emailJobAlert, emailAdminNewJob, emailContractorUserAdded, type JobAlert } from '@/lib/email';
@@ -115,6 +115,7 @@ const ACTIONS: Record<string, (me: Me, fd: Fd) => Promise<Result>> = {
     const alert = alertFor({ ...job, status: 'open' }, me.company.name);
     for (const b of matches.slice(0, 1000)) await emailJobAlert(b.email, b.contact_name, b.trading_name, alert, false);
     await db().from('contractor_jobs').update({ notified_count: matches.length }).eq('id', job.id);
+    await recordJobRecipients(job.id, matches.slice(0, 1000).map((b) => b.id));
     await emailAdminNewJob({ id: job.id, title: job.title, company: me.company.name, matched: matches.length });
     return null;
   },

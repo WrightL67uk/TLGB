@@ -49,7 +49,7 @@ export default async function AdminTenders() {
       ))}
       <h2>Live and closed ({rest.length})</h2>
       {rest.map((j) => (
-        <p key={j.id}><Link href={`/jobs/${j.id}`}>{j.title}</Link> <span className="muted small">{name(j.company_id)} &middot; {sectorLabel(j.sector)} &middot; {j.status}{j.published_at ? ` · sent ${ukDate(j.published_at)} to ${j.notified_count}` : ''}</span>
+        <p key={j.id}><Link href={`/jobs/${j.id}`}>{j.title}</Link> <span className="muted small">{name(j.company_id)} &middot; {sectorLabel(j.sector)} &middot; {j.status}{j.published_at ? ` · sent ${ukDate(j.published_at)} to ` : ''}</span>{j.published_at && <Link href={`/admin/tenders/${j.id}`} className="small">{j.notified_count} (see who)</Link>}
           {j.status === 'open' && (
             <form method="post" action="/api/admin/contractors" style={{ display: 'inline', marginLeft: 8 }}>
               <input type="hidden" name="id" value={j.id} /><input type="hidden" name="action" value="job-remove" /><button type="submit">Take down</button>

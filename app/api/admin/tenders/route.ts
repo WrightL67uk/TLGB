@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/supabase';
-import { isUuid, matchingMembers, companyEmails, type Job } from '@/lib/contractors';
+import { isUuid, matchingMembers, recordJobRecipients, companyEmails, type Job } from '@/lib/contractors';
 import { tradeLabel } from '@/lib/config';
 import { valueBandLabel } from '@/lib/contractorPlans';
 import { emailJobAlert, emailTenderDecision } from '@/lib/email';
@@ -33,6 +33,7 @@ export async function POST(req: NextRequest) {
     };
     for (const b of matches.slice(0, 1000)) await emailJobAlert(b.email, b.contact_name, b.trading_name, alert, false);
     await db().from('contractor_jobs').update({ notified_count: matches.length }).eq('id', id);
+    await recordJobRecipients(id, matches.slice(0, 1000).map((b) => b.id));
     const to = poster?.email ?? (await companyEmails(job.company_id))[0];
     if (to && co?.business_id) await emailTenderDecision(to, poster?.contact_name ?? 'there', { id, title: job.title, businessId: co.business_id }, true, matches.length, null);
   } else if (action === 'reject') {

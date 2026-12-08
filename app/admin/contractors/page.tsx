@@ -88,7 +88,7 @@ export default async function AdminContractors({ searchParams }: { searchParams:
               <td>{name(j.company_id)}</td>
               <td><Link href={`/jobs/${j.id}`}>{j.title}</Link></td>
               <td>{j.status}</td>
-              <td>{j.notified_count}</td>
+              <td><Link href={`/admin/tenders/${j.id}`}>{j.notified_count}</Link></td>
               <td>{j.status === 'removed' ? <Act id={j.id} action="job-restore" label="Restore (closed)" /> : <Act id={j.id} action="job-remove" label="Take down" />}</td>
             </tr>
           ))}

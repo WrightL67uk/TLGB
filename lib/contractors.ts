@@ -124,6 +124,15 @@ export async function matchingMembers(j: Pick<Job, 'trades' | 'lat' | 'lng' | 'm
   return ((data ?? []) as Candidate[]).filter((b) => isPaid(b) && meetsJob(b, j));
 }
 
+/** Remember who a tender alert went to, for admin. Never stops the send if it fails (for example before the table exists). */
+export async function recordJobRecipients(jobId: string, businessIds: string[]) {
+  if (!businessIds.length) return;
+  try {
+    const { error } = await db().from('contractor_job_recipients').upsert(businessIds.map((id) => ({ job_id: jobId, business_id: id })), { onConflict: 'job_id,business_id', ignoreDuplicates: true });
+    if (error) console.error('record job recipients failed', error.message);
+  } catch (e) { console.error('record job recipients failed', e); }
+}
+
 /** Can this trade (by login email) see the full job and reply? Paying members, or anyone invited. */
 export async function memberAccess(email: string | null, jobId: string) {
   if (!email) return { paidListing: null, invitedListing: null };
