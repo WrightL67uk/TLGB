@@ -11,7 +11,6 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'The Little Green Book (TLGB) | Landscaping Trades, Tenders and Suppliers',
   description: 'Find vetted landscaping and external works trades, public tenders and suppliers. The Little Green Book (TLGB) checks every business by hand.',
-  icons: { icon: LOGO_SRC },
   metadataBase: new URL('https://www.tlgb.co.uk'),
   openGraph: {
     title: 'The Little Green Book (TLGB) | Landscaping Trades, Tenders and Suppliers',
