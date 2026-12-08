@@ -286,7 +286,7 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
         {sp.followup && <> Saved.</>}
       </section>
       <section className="small" style={{ margin: '0 0 12px' }}>
-        <strong>Demo accounts:</strong> <strong>{demo.on ? 'ON' : 'OFF'}</strong>
+        <strong>Demo accounts:</strong> <strong>{demo.on ? 'ON' : 'OFF'}</strong> <Link href="/admin/demo">info</Link>
         <form method="post" action="/api/admin/demo" style={{ display: 'inline', marginLeft: 10 }}>
           <input type="hidden" name="on" value={demo.on ? '0' : '1'} />
           <button type="submit" className="link">{demo.on ? 'Switch off' : 'Switch on'}</button>
