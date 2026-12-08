@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { db } from '@/lib/supabase';
+import { demoState, DEMO_TRADE, DEMO_SUPPLIER, DEMO_MAX_HOURS } from '@/lib/demoAccounts';
 import { expiryItems, daysUntil, fmtDate, type Expiries } from '@/lib/expiries';
 import type { LeadStatus } from '@/lib/leads';
 import { getTakings, getForecast, VAT_THRESHOLD, VAT_REVIEW_AT, VAT_WARN_AT, type Takings, type Payment, type Forecast } from '@/lib/takings';
@@ -131,7 +132,7 @@ function memberLabel(r: { founding_member: boolean; subscription_status: string;
   return <span className="muted">Not chosen yet</span>;
 }
 
-export default async function AdminQueue({ searchParams }: { searchParams: Promise<{ status?: string; leads?: string; deleted?: string; delete_error?: string; linked?: string; link_error?: string; followup?: string }> }) {
+export default async function AdminQueue({ searchParams }: { searchParams: Promise<{ status?: string; leads?: string; deleted?: string; delete_error?: string; linked?: string; link_error?: string; followup?: string; demo?: string; demo_error?: string }> }) {
   const sp = await searchParams;
   const { status: s, leads: leadsMsg } = sp;
   const status = TABS.some((t) => t.key === s) ? s! : 'pending_review';
@@ -256,6 +257,7 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
   const evCount = (k: string) => (ev ?? []).filter((e) => e.event === k).length;
   const { data: fu } = await db().from('site_settings').select('value').eq('key', 'free_followup').maybeSingle();
   const followupOn = fu?.value === 'on';
+  const demo = await demoState().catch(() => ({ on: false, since: null as string | null }));
 
   // Emails that failed even after retrying (last 7 days). Ignored if the table is not there yet.
   const { data: failed } = await db().from('email_failures').select('created_at, to_email, subject, error').gte('created_at', new Date(Date.now() - 7 * 86_400_000).toISOString()).order('created_at', { ascending: false }).limit(10);
@@ -282,6 +284,20 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
           Free follow-up email is <strong>{followupOn ? 'ON' : 'OFF'}</strong>. <button type="submit" className="link">{followupOn ? 'Switch off' : 'Switch on'}</button>
         </form>
         {sp.followup && <> Saved.</>}
+      </section>
+      <section className="small" style={{ margin: '0 0 12px' }}>
+        <strong>Demo accounts:</strong> <strong>{demo.on ? 'ON' : 'OFF'}</strong>
+        <form method="post" action="/api/admin/demo" style={{ display: 'inline', marginLeft: 10 }}>
+          <input type="hidden" name="on" value={demo.on ? '0' : '1'} />
+          <button type="submit" className="link">{demo.on ? 'Switch off' : 'Switch on'}</button>
+        </form>
+        {demo.on ? (
+          <> Trade: {DEMO_TRADE.email} / {DEMO_TRADE.password}. Supplier: {DEMO_SUPPLIER.email} / {DEMO_SUPPLIER.password}. They show in searches while on, and switch off by themselves after {DEMO_MAX_HOURS} hours.</>
+        ) : (
+          <> Off: hidden from search and cannot log in. Switching on creates them the first time.</>
+        )}
+        {sp.demo && <> Saved.</>}
+        {sp.demo_error && <span className="err"> Could not switch: {sp.demo_error}</span>}
       </section>
       {(failed ?? []).length > 0 && (
         <details open className="err-box" style={{ margin: '0 0 12px' }}>

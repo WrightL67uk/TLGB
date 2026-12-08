@@ -14,6 +14,7 @@ import { runQuoteJob } from '@/lib/quoteJob';
 import { db } from '@/lib/supabase';
 import { runSignupNudges } from '@/lib/nudgeJob';
 import { runFreeFollowups } from '@/lib/freeFollowupJob';
+import { demoAutoOff } from '@/lib/demoAccounts';
 import { emailAdminJobFailures, emailAdminRiskChanges } from '@/lib/email';
 import { runRiskRechecks } from '@/lib/riskCheck';
 
@@ -63,6 +64,7 @@ export async function GET(req: NextRequest) {
   await run('seekers', 'Job seeker housekeeping', runSeekerHousekeeping);
   await run('recruit', 'Recruitment match emails', runRecruitAlerts);
   await run('freeFollowups', 'Free listing follow-up email', runFreeFollowups);
+  await run('demoAutoOff', 'Switch off demo accounts', demoAutoOff);
   await run('signupNudges', 'Unfinished sign-up reminders', runSignupNudges);
   await run('siteEnquiriesDeleted', 'Clearing old enquiries', async () => {
     const { count, error } = await db().from('site_enquiries').delete({ count: 'exact' }).lt('created_at', new Date(Date.now() - 730 * 86_400_000).toISOString());
