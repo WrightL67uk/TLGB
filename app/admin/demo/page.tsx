@@ -43,6 +43,10 @@ export default function DemoHelp() {
       <h2>4. Fill the listings in once</h2>
       <p>Add a logo, a description and a few photos to each account. They are kept, so you only do this once. Check each listing looks right in search.</p>
 
+      <h2>Demo pack</h2>
+      <p>Switching on also fills both listings with fake insurance, accreditations, documents, photos and profile text. Every document is stamped DEMONSTRATION PURPOSES ONLY. One accreditation is set to expire in about 25 days, to show the reminder. Dates are reset each time you switch on, so nothing looks out of date.</p>
+      <p><a href="/api/admin/demo/pack">Download the demo pack (zip)</a>: the same fake documents and photos, if you want to upload files live on the call.</p>
+
       <h2>5. Switch off straight after the demo</h2>
       <p>Click "Switch off". Both accounts disappear from search, the passwords are deleted and any open logins end. Your logo and text are kept for next time. If you forget, the daily job switches them off after {DEMO_MAX_HOURS} hours.</p>
       <div style={box}>

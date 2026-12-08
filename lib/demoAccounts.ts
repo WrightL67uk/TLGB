@@ -3,6 +3,7 @@ import { revalidateTag } from 'next/cache';
 import { db } from './supabase';
 import { setPassword } from './passwords';
 import { freeSlug } from './supplierAccount';
+import { fillDemoPack } from './demoPack';
 
 // Two fake accounts for screen-share demos. Off by default: while off they are hidden from search and cannot log in.
 export const DEMO_TRADE = { email: 'tradetest@example.com', password: 'trade test' };
@@ -83,6 +84,10 @@ export async function setDemo(on: boolean): Promise<void> {
       });
       if (error) throw error;
     }
+    // Fake paperwork, photos and profile text (each document says DEMONSTRATION PURPOSES ONLY)
+    const { data: t2 } = await db().from('businesses').select('id').eq('email', DEMO_TRADE.email).maybeSingle();
+    const { data: s2 } = await db().from('suppliers').select('id').eq('email', DEMO_SUPPLIER.email).maybeSingle();
+    if (t2 && s2) await fillDemoPack(t2.id as string, s2.id as string);
     await setPassword(DEMO_TRADE.email, DEMO_TRADE.password);
     await setPassword(DEMO_SUPPLIER.email, DEMO_SUPPLIER.password);
   } else {
