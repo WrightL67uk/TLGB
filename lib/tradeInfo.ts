@@ -201,6 +201,12 @@ export const TRADE_INFO: Record<string, TradeInfo> = {
     checks: ['Environment Agency waste carrier registration', 'Waste transfer notes issued for every load', 'Licensed disposal sites', 'Public liability insurance'],
     ask: 'Are you a registered waste carrier, and will I get a waste transfer note for each load?',
   },
+  'biohazard-cleaning': {
+    does: 'Specialist cleaning and biohazard contractors remove needles, sharps and contaminated waste so that grounds and landscaping work can go ahead safely.',
+    jobs: ['Needle and sharps sweeps before vegetation clearance', 'Removal of contaminated bedding and waste', 'Cleaning of bodily fluids', 'Decontamination and hoarding or void clearance'],
+    checks: ['Waste carrier registration for removal', 'Training in handling sharps and biohazard waste', 'Public liability and employers liability insurance', 'Waste transfer notes for hazardous waste'],
+    ask: 'Are you a registered waste carrier, and how do you dispose of sharps and contaminated waste?',
+  },
   'pest-control': {
     does: 'Pest controllers deal with rodents, insects and other pests in gardens, buildings and commercial sites.',
     jobs: ['Rat and mouse control', 'Insect treatments', 'Mole and rabbit control', 'Proofing and prevention'],

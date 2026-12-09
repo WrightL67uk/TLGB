@@ -146,6 +146,7 @@ export const TRADES: { slug: string; label: string }[] = [
   { slug: 'rail-highways', label: 'Rail and Highways Vegetation Management' },
   { slug: 'waste-muckaway', label: 'Waste, Skips and Muckaway' },
   { slug: 'pest-control', label: 'Pest Controller' },
+  { slug: 'biohazard-cleaning', label: 'Specialist Cleaning and Biohazard (needle sweeps, decontamination)' },
   { slug: 'consultancy', label: 'Consultant / Advisory Services' },
   { slug: 'inspections', label: 'Inspection and Audit Services' },
 ];

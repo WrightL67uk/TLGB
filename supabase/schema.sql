@@ -47,7 +47,8 @@ insert into trade_categories (slug, label, sort_order) values
   ('invasive-species', 'Invasive Weed Control', 45),
   ('rail-highways', 'Rail and Highways Vegetation Management', 112),
   ('waste-muckaway', 'Waste, Skips and Muckaway', 145),
-  ('pest-control', 'Pest Controller', 147)
+  ('pest-control', 'Pest Controller', 147),
+  ('biohazard-cleaning', 'Specialist Cleaning and Biohazard (needle sweeps, decontamination)', 148)
 on conflict (slug) do nothing;
 
 -- ---------------------------------------------------------------
