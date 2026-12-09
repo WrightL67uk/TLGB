@@ -110,7 +110,7 @@ export default async function BusinessPage({ params, searchParams }: { params: P
         <p>{b.contact_name}<br />
           <a href={`tel:${b.phone}`}>{b.phone}</a><br />
           <a href={`mailto:${b.email}`}>{b.email}</a>
-          {b.website && <><br /><a href={b.website} rel="nofollow noopener" target="_blank">{b.website}</a></>}
+          {b.website && <><br /><a href={b.website} rel="noopener" target="_blank">{b.website}</a></>}
         </p>
         <ReportButton kind="trade" id={b.id} name={b.trading_name} />
       </div>
