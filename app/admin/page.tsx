@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { db } from '@/lib/supabase';
-import { demoState, DEMO_TRADE, DEMO_SUPPLIER, DEMO_MAX_HOURS } from '@/lib/demoAccounts';
+import { demoState, DEMO_TRADE, DEMO_SUPPLIER, DEMO_RECRUITER, DEMO_MAX_HOURS } from '@/lib/demoAccounts';
 import { expiryItems, daysUntil, fmtDate, type Expiries } from '@/lib/expiries';
 import type { LeadStatus } from '@/lib/leads';
 import { getTakings, getForecast, VAT_THRESHOLD, VAT_REVIEW_AT, VAT_WARN_AT, type Takings, type Payment, type Forecast } from '@/lib/takings';
@@ -292,7 +292,7 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
           <button type="submit" className="link">{demo.on ? 'Switch off' : 'Switch on'}</button>
         </form>
         {demo.on ? (
-          <> Trade: {DEMO_TRADE.email} / {DEMO_TRADE.password}. Supplier: {DEMO_SUPPLIER.email} / {DEMO_SUPPLIER.password}. They show in searches while on, and switch off by themselves after {DEMO_MAX_HOURS} hours.</>
+          <> Trade: {DEMO_TRADE.email} / {DEMO_TRADE.password}. Supplier: {DEMO_SUPPLIER.email} / {DEMO_SUPPLIER.password}. Recruiter: {DEMO_RECRUITER.email} / {DEMO_RECRUITER.password}. They show in searches while on, and switch off by themselves after {DEMO_MAX_HOURS} hours.</>
         ) : (
           <> Off: hidden from search and cannot log in. Switching on creates them the first time.</>
         )}
