@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GuideLd from '@/app/GuideLd';
 import { notFound } from 'next/navigation';
 import { HOW_TOS, GROUPS, howTo } from '@/lib/howTo';
 import '../../resources.css';
@@ -32,6 +33,7 @@ export default async function HowToPage({ params }: { params: Promise<{ slug: st
   const related = HOW_TOS.filter((x) => x.group === h.group && x.slug !== h.slug);
   return (
     <article className="guide">
+      <GuideLd slug={h.slug} title={h.title} description={h.summary} />
       <p className="small muted"><Link href="/guides">Guides</Link> · {group?.title}</p>
       <h1>{h.title}</h1>
       <p className="lead">{h.intro}</p>

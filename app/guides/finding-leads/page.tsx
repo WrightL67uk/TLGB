@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GuideLd from '@/app/GuideLd';
 import '../../resources.css';
 
 export const metadata = {
@@ -10,6 +11,7 @@ export const metadata = {
 export default function FindingLeadsGuide() {
   return (
     <article className="guide">
+      <GuideLd slug="finding-leads" title="Finding leads worth chasing" description="Which leads turn into work for landscaping, fencing, tree and external works trades, and how to work each type." />
       <h1>Finding leads worth chasing</h1>
       <p className="lead">
         The leads page pulls in thousands of opportunities every morning. Most trades do not have time to chase all of them,

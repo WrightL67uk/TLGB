@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GuideLd from '@/app/GuideLd';
 import '../../resources.css';
 
 export const metadata = {
@@ -10,6 +11,7 @@ export const metadata = {
 export default function WinningTendersGuide() {
   return (
     <article className="guide">
+      <GuideLd slug="winning-tenders" title="Winning tenders and getting through PQQs" description="How landscaping and external works trades get onto approved lists, pass prequalification and win public and private tenders." />
       <h1>Winning tenders and getting through PQQs</h1>
       <p className="lead">
         Most of the work in this industry goes to firms who are already on someone&rsquo;s list. This guide covers how to get on

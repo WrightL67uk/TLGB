@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GuideLd from '@/app/GuideLd';
 import { getMembership } from '@/lib/membership';
 import { RETENTION_CHECKED, RETENTION_STEPS, RETENTION_SOURCES, RETENTION_BANDS, RETENTION_WANTS } from '@/lib/retentionBan';
 import '../../resources.css';
@@ -16,6 +17,7 @@ export default async function RetentionBanGuide({ searchParams }: { searchParams
 
   return (
     <article className="guide">
+      <GuideLd slug="retention-ban" title="The retention ban: what it means for subcontractors" description="Cash retentions in construction contracts are being banned. Where the Commercial Payments Bill has got to, when it could start, and what landscaping and external works subcontractors should do now." />
       <h1>The retention ban: what it means for you</h1>
       <p className="lead">
         The government is banning cash retentions in construction contracts. It is the biggest change to subcontract payment
