@@ -9,6 +9,7 @@ import { HELP_KINDS, helpKindLabel, miles } from '@/lib/resources';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
+  alternates: { canonical: '/help-hub' },
   title: 'Help Hub | The Little Green Book',
   description: 'Landscaping and external works trades asking each other for a hand: extra labour, subcontract packages, machines and cover.',
 };

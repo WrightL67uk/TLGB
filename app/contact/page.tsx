@@ -3,6 +3,7 @@ import { CONTACT_ROLES } from '@/lib/contact';
 import '../resources.css';
 
 export const metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact us | The Little Green Book',
   description: 'Get in touch with The Little Green Book. Job seekers, trades, suppliers, agencies and main contractors all welcome.',
 };

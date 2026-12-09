@@ -3,6 +3,7 @@ import { HOW_TOS, GROUPS } from '@/lib/howTo';
 import '../resources.css';
 
 export const metadata = {
+  alternates: { canonical: '/guides' },
   title: 'Guides | The Little Green Book',
   description: 'How to use every part of The Little Green Book, plus practical guides on finding leads, winning tenders and the retention ban.',
 };

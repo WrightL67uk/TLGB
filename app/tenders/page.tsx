@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: '/tenders' },
   title: 'Landscaping tenders for subcontractors | The Little Green Book',
   description: 'Two ways to find landscaping and external works: Public Tenders we gather every morning, and TLGB Tenders posted straight to us by main contractors.',
 };

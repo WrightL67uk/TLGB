@@ -4,6 +4,7 @@ import '../workers.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
+  alternates: { canonical: '/looking-for-work' },
   title: 'Looking for landscaping work? Post a free profile | The Little Green Book',
   description: 'Free job seeker profiles for landscapers, grounds maintenance staff, groundworkers, tree surgeons and supervisors. Seen by checked landscaping firms and main contractors.',
 };

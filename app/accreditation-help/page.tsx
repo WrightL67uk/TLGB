@@ -2,6 +2,7 @@ import Link from 'next/link';
 import '../resources.css';
 
 export const metadata = {
+  alternates: { canonical: '/accreditation-help' },
   title: 'Help with Constructionline, CHAS and SSIP applications | The Little Green Book',
   description: 'We prepare and submit your Constructionline, CHAS, SMAS and other SSIP accreditation applications, so you can get on with the work.',
 };

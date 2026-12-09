@@ -4,6 +4,7 @@ import '../contractor.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
+  alternates: { canonical: '/contractors' },
   title: 'For main contractors | The Little Green Book',
   description: 'Free for main contractors: keep a shortlist of checked landscaping and external works subcontractors, and post work packages straight to the trades that match.',
 };

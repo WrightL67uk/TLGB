@@ -10,7 +10,7 @@ export const generateStaticParams = () => LEGAL_PAGES.map((p) => ({ slug: p.slug
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = LEGAL_PAGES.find((x) => x.slug === slug);
-  return { title: p ? `${p.title} | The Little Green Book` : 'The Little Green Book', description: p?.summary };
+  return { title: p ? `${p.title} | The Little Green Book` : 'The Little Green Book', description: p?.summary, alternates: p ? { canonical: `/legal/${p.slug}` } : undefined };
 }
 
 export default async function LegalDoc({ params }: { params: Promise<{ slug: string }> }) {

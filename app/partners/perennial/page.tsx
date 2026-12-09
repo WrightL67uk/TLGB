@@ -3,6 +3,7 @@ import '../../plans.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
+  alternates: { canonical: '/partners/perennial' },
   title: 'For Perennial supporters | The Little Green Book',
   description: 'A charity we admire, and a way for people in horticulture and landscaping to list their business on The Little Green Book.',
 };

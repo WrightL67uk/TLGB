@@ -6,6 +6,7 @@ import { shortUrl } from '@/lib/resources';
 import { getMembership } from '@/lib/membership';
 
 export const metadata = {
+  alternates: { canonical: '/supply-chains' },
   title: 'Supply chain finder | The Little Green Book',
   description: 'Where to register with main contractors, housebuilders, tender portals and frameworks to get onto their approved supplier lists.',
 };

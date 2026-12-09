@@ -9,7 +9,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const h = howTo((await params).slug);
-  return h ? { title: `${h.title} | The Little Green Book`, description: h.summary } : {};
+  return h ? { title: `${h.title} | The Little Green Book`, description: h.summary, alternates: { canonical: `/guides/${h.slug}` } } : {};
 }
 
 /** Turns [words](/path) into links; everything else stays plain text. */

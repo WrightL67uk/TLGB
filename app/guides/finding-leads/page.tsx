@@ -2,6 +2,7 @@ import Link from 'next/link';
 import '../../resources.css';
 
 export const metadata = {
+  alternates: { canonical: '/guides/finding-leads' },
   title: 'Finding leads worth chasing | The Little Green Book',
   description: 'Which leads turn into work for landscaping, fencing, tree and external works trades, and how to work each type.',
 };

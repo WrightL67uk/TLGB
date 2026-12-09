@@ -11,7 +11,7 @@ import { stripeEnabled } from '@/lib/stripe';
 import { findPartnerByCode, PARTNER_COOKIE } from '@/lib/partners';
 import '../plans.css';
 
-export const metadata = { title: 'List your business | TLGB' };
+export const metadata = { alternates: { canonical: '/join' }, title: 'List your landscaping business | The Little Green Book', description: 'Add your landscaping, groundworks or external works business to The Little Green Book. Free and paid listings, checked by a person before they go live.' };
 export const dynamic = 'force-dynamic';
 
 const pounds = (n: number) => `£${Number.isInteger(n) ? n : n.toFixed(2)}`;

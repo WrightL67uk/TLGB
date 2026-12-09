@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { LEGAL_PAGES } from './pages';
 import '../resources.css';
 
-export const metadata = { title: 'Legal and policies | The Little Green Book' };
+export const metadata = { alternates: { canonical: '/legal' }, title: 'Legal and policies | The Little Green Book', description: 'Website terms, member and contractor terms, privacy notice, cookie policy, acceptable use and complaints for The Little Green Book.' };
 
 export default function LegalIndex() {
   return (

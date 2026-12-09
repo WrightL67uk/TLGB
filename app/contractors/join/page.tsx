@@ -5,7 +5,7 @@ import '../../resources.css';
 import '../../contractor.css';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Create a contractor account | The Little Green Book' };
+export const metadata = { alternates: { canonical: '/contractors/join' }, title: 'Create a contractor account | The Little Green Book', description: 'Free accounts for main contractors: find landscaping and external works subcontractors, save a shortlist and post jobs.' };
 
 export default async function ContractorJoin({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   if (await getContractor()) redirect('/contractor');

@@ -11,10 +11,12 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
   return !(await searchParams).preview && (await comingSoon())
     ? {
+        alternates: { canonical: '/' },
         title: 'The Little Green Book | Coming soon',
         description: 'A new home for landscaping and external works trades, coming soon. Join the waiting list for a launch discount and early membership.',
       }
     : {
+        alternates: { canonical: '/' },
         title: 'The Little Green Book (TLGB) | Landscaping Trades, Tenders and Suppliers',
         description:
           'Find vetted landscapers, arborists, groundworkers and other external works trades, public tenders and suppliers. Every business is checked by hand: Companies House, insurance and accreditations.',

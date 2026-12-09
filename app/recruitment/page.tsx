@@ -16,6 +16,7 @@ import '../workers.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
+  alternates: { canonical: '/recruitment' },
   title: 'Landscaping jobs and recruitment UK | The Little Green Book',
   description: 'Landscaping and external works vacancies, free to browse, and landscapers, grounds maintenance staff, groundworkers and machine operators looking for work.',
 };

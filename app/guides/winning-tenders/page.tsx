@@ -2,6 +2,7 @@ import Link from 'next/link';
 import '../../resources.css';
 
 export const metadata = {
+  alternates: { canonical: '/guides/winning-tenders' },
   title: 'Winning tenders and getting through PQQs | The Little Green Book',
   description: 'How landscaping and external works trades get onto approved lists, pass prequalification and win public and private tenders.',
 };
