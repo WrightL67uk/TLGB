@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { DEMO_TRADE, DEMO_SUPPLIER, DEMO_RECRUITER, DEMO_MAX_HOURS } from '@/lib/demoAccounts';
+import { DEMO_TRADE, DEMO_SUPPLIER, DEMO_RECRUITER, DEMO_RECRUITER_EMAILS, DEMO_MAX_HOURS } from '@/lib/demoAccounts';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,7 +28,7 @@ export default function DemoHelp() {
       <p>Click "Switch on". The first time, it creates both accounts and approves them. After that it just turns them back on. The trade is a free member. The supplier is on the Match plan with no payment taken, so you can show paid features.</p>
       <div style={box}>
         <strong>Demo accounts:</strong> <span style={on}>ON</span> <span style={btn}>Switch off</span> Saved.
-        <div className="small">Trade: {DEMO_TRADE.email} / {DEMO_TRADE.password}. Supplier: {DEMO_SUPPLIER.email} / {DEMO_SUPPLIER.password}. Recruiter: {DEMO_RECRUITER.email} / {DEMO_RECRUITER.password}. They show in searches while on, and switch off by themselves after {DEMO_MAX_HOURS} hours.</div>
+        <div className="small">Trade: {DEMO_TRADE.email} / {DEMO_TRADE.password}. Supplier: {DEMO_SUPPLIER.email} / {DEMO_SUPPLIER.password}. Recruiters: {DEMO_RECRUITER_EMAILS.join(', ')} / {DEMO_RECRUITER.password}. They show in searches while on, and switch off by themselves after {DEMO_MAX_HOURS} hours.</div>
       </div>
 
       <h2>3. Log in as the trade or supplier</h2>
