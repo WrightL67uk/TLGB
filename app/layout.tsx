@@ -6,6 +6,7 @@ import { LOGO_SRC } from '@/lib/logo';
 import { currentRole } from '@/lib/roles';
 import SupportWidget from './SupportWidget';
 import Analytics from './Analytics';
+import UsageBeacon from './UsageBeacon';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en-GB">
       <body>
+        {loggedIn && <UsageBeacon />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'The Little Green Book', alternateName: ['TLGB', 'The Little Green Book (TLGB)'], url: 'https://www.tlgb.co.uk' }) }} />
         <div className="util">
           <div className="util-in">
