@@ -25,7 +25,7 @@
 .hub-note { font-size: .82rem; line-height: 1.4; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .hub-go { position: absolute; right: 14px; bottom: 8px; font-weight: 800; font-size: 1.1rem; transition: transform .15s; }
 .hub-card:hover .hub-go { transform: translateX(4px); }
-.hub-tag { position: absolute; top: 10px; right: 10px; font-size: .65rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 10px; }
+.hub-tag { order: -1; align-self: flex-start; font-size: .65rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 10px; }
 .hub-more { margin-top: 18px; background: transparent; border: 2px solid currentColor; color: inherit; font-weight: 700; padding: 10px 22px; border-radius: 2px; cursor: pointer; }
 .hub-more:hover { background: currentColor; }
 .hub-more:hover { color: #fff; }
