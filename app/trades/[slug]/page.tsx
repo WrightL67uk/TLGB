@@ -6,6 +6,7 @@ import { TRADE_INFO } from '@/lib/tradeInfo';
 import { tradePlural, tradePluralCap } from '@/lib/seo';
 import { tradeFaqs } from '@/lib/faqs';
 import FaqList from '@/app/FaqList';
+import { pageTitle, pageDescription, tradeShort } from '@/lib/seoText';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => TRADES.filter((t) => TRADE_INFO[t.slug]).map((t) => ({ slug: t.slug }));
@@ -14,9 +15,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const info = TRADE_INFO[slug];
   if (!info) return { title: 'Not found | The Little Green Book', robots: { index: false } };
+  const full = tradePluralCap(slug);
   return {
-    title: `${tradePluralCap(slug)}: what they do and what to check | The Little Green Book`,
-    description: `${info.does} What to ask for, which accreditations matter, and how to find a vetted one.`,
+    title: pageTitle(`${full}: what they do and what to check`, `${full}: what to check`, `${tradeShort(slug, full)}: what to check`),
+    description: pageDescription(info.does, 'What to ask for, which accreditations matter, and how to find a vetted one.', 'What to check before you hire.'),
     alternates: { canonical: `/trades/${slug}` },
   };
 }

@@ -5,6 +5,7 @@ import { publicListings, knownTrade, tradePlural, tradePluralCap, areaName } fro
 import { tradeLabel } from '@/lib/config';
 import { tradeFaqs } from '@/lib/faqs';
 import FaqList from '@/app/FaqList';
+import { pageTitle, pageDescription, tradeShort } from '@/lib/seoText';
 
 export const revalidate = 3600;
 
@@ -19,9 +20,14 @@ export async function generateMetadata({ params }: { params: Promise<{ trade: st
   const list = await load(trade);
   if (!list) return { title: 'Not found | The Little Green Book', robots: { index: false } };
   const plural = tradePlural(trade);
+  const full = tradePluralCap(trade);
+  const v = list.filter((l) => l.verified).length;
+  const members = `${v} verified member${v === 1 ? '' : 's'}`;
   return {
-    title: `${tradePluralCap(trade)} by area | The Little Green Book`,
-    description: `Find ${plural} across the UK by area. ${list.filter((l) => l.verified).length} verified member${list.filter((l) => l.verified).length === 1 ? '' : 's'}, each with insurance and accreditations shown on their profile.`,
+    title: pageTitle(`${full} by area`, `${tradeShort(trade, full)} by area`),
+    description: v
+      ? pageDescription(`Find ${plural} across the UK by area.`, `${members}, with insurance and accreditations shown on their profile.`, `${members}.`)
+      : pageDescription(`Find ${plural} across the UK by area.`, 'Each listing says whether we have checked it.'),
     alternates: { canonical: `/find/${trade}` },
   };
 }

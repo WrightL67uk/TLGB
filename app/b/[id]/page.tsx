@@ -10,6 +10,7 @@ import { liveAccreditations, fmtDate } from '@/lib/expiries';
 import Link from 'next/link';
 import { getContractor } from '@/lib/contractors';
 import ReportButton from '@/app/ReportButton';
+import { pageTitle, pageDescription, clip, DESC_MAX } from '@/lib/seoText';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,10 +21,18 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!b || b.status !== 'approved' || !(b.founding_member || b.free_listing || ['active', 'trialing', 'past_due', 'cancelled'].includes(b.subscription_status))) return { title: 'Not found | The Little Green Book', robots: { index: false } };
   const area = areaOf(b.base_postcode);
   const place = area ? ` in the ${areaName(area)} area` : '';
-  const trades = (b.trades as string[]).map(tradeLabel).join(', ');
+  const trades = (b.trades as string[]).map(tradeLabel);
+  const name = b.trading_name as string;
+  const own = (b.description as string | null)?.trim();
   return {
-    title: `${b.trading_name} | ${trades}${area ? `, ${areaName(area)}` : ''} | The Little Green Book`,
-    description: (b.description as string | null)?.slice(0, 155) || `${b.trading_name}: ${trades}${place}. See insurance, accreditations and how to get in touch on The Little Green Book.`,
+    title: pageTitle(
+      ...(area && trades[0] ? [`${name} | ${trades[0]}, ${areaName(area)}`] : []),
+      ...(area ? [`${name}, ${areaName(area)}`] : []),
+      name,
+    ),
+    description: own
+      ? clip(own, DESC_MAX)
+      : pageDescription(`${name}: ${trades.slice(0, 3).join(', ')}${trades.length > 3 ? ' and more' : ''}${place}.`, 'See trades covered and how to get in touch on The Little Green Book.', 'See how to get in touch.'),
     alternates: { canonical: `/b/${id}` },
   };
 }

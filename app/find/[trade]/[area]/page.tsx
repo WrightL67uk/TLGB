@@ -5,6 +5,7 @@ import { publicListings, knownTrade, tradePlural, tradePluralCap, areaName, area
 import { accreditationLabel, gbp, tradeLabel } from '@/lib/config';
 import { liveAccreditations } from '@/lib/expiries';
 import { siteUrl } from '@/lib/config';
+import { pageTitle, pageDescription, tradeShort } from '@/lib/seoText';
 
 export const revalidate = 3600;
 
@@ -20,10 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ trade: st
   const { trade, area } = await params;
   const d = await load(trade, area);
   if (!d) return { title: 'Not found | The Little Green Book', robots: { index: false } };
+  const n = d.list.length;
   const v = d.list.filter((l) => l.verified).length;
+  const place = areaName(d.code)!;
+  const full = tradePluralCap(trade);
+  const names = n <= 2 ? d.list.map((l) => l.trading_name).join(' and ') : `${d.list[0].trading_name} and ${n - 1} others`;
+  const checked = v === n ? 'Verified by us.' : v ? `${v} of ${n} verified by us.` : 'Not yet verified by us.';
   return {
-    title: `${tradePluralCap(trade)} in ${areaPhrase(d.code).replace(/^the /, '')} (${d.code}) | The Little Green Book`,
-    description: `${d.list.length} ${d.list.length === 1 ? 'business' : 'businesses'} listed as ${tradePlural(trade)}, based in ${areaPhrase(d.code)}${v ? `, ${v} with insurance and accreditations checked by us` : ''}. See cover levels, accreditations and how to get in touch.`,
+    title: pageTitle(`${full} in ${place} (${d.code})`, `${full} in ${place}`, `${tradeShort(trade, full)} in ${place}`),
+    description: pageDescription(`${full} based in the ${place} area: ${names}.`, `${checked} See trades covered and how to get in touch.`, checked),
     alternates: { canonical: `/find/${trade}/${area.toLowerCase()}` },
   };
 }
