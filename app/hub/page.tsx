@@ -142,8 +142,6 @@ export default async function HubPage() {
   ];
   return (
     <div className="hub-page">
-      <h1>Everything on TLGB</h1>
-      <p className="lead">Every page, tool and guide as a card. Tap a card to open it.</p>
       <HubGrid sections={sections} paid={m.paid} />
     </div>
   );

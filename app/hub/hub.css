@@ -1,14 +1,37 @@
-.hub-page { max-width: 1200px; margin: 0 auto; padding: 24px 16px 60px; }
-.hub-search input { width: 100%; max-width: 520px; padding: 12px 14px; font-size: 1rem; border: 2px solid var(--line); border-radius: 8px; margin-bottom: 20px; }
-.hub-band { border-radius: 14px; padding: 18px 18px 22px; margin-bottom: 18px; }
-.hub-band h2 { margin: 0 0 4px; font-size: 1.25rem; color: var(--forest); }
-.hub-intro { margin: 0 0 10px; color: var(--muted); font-size: .9rem; }
-.hub-b0 { background: #e3f0d8; } .hub-b1 { background: #d3e8c2; } .hub-b2 { background: #eaf3df; }
-.hub-b3 { background: #c8e0b4; } .hub-b4 { background: #dcecd0; }
-.hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
-.hub-card { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 108px; padding: 12px; background: #fff; border: 1px solid #b9d3a3; border-radius: 10px; text-decoration: none; color: var(--ink); box-shadow: 0 1px 2px rgba(18,54,31,.08); transition: transform .12s, box-shadow .12s, border-color .12s; }
-.hub-card:hover { transform: translateY(-2px); border-color: var(--green); box-shadow: 0 4px 10px rgba(18,54,31,.16); }
-.hub-name { font-weight: 700; color: var(--forest); line-height: 1.25; }
-.hub-note { font-size: .78rem; color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.hub-tag { position: absolute; top: 8px; right: 8px; font-size: .65rem; background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 8px; font-weight: 700; }
-.hub-none { color: var(--muted); }
+.hub-page { margin: 0; }
+.hub-hero { color: #fff; background:
+  radial-gradient(1000px 420px at 85% 10%, rgba(123,179,66,.35), transparent 60%),
+  radial-gradient(800px 400px at 5% 100%, rgba(29,85,96,.6), transparent 60%),
+  linear-gradient(135deg, var(--forest), #1f4a26 60%, #2f6b2a); }
+.hub-hero-in { padding: 56px 16px 44px; }
+.hub-hero h1 { font-size: 2.8rem; line-height: 1.1; margin: 0 0 22px; max-width: 700px; }
+.hub-search input { width: 100%; max-width: 640px; height: 52px; padding: 0 16px; font-size: 1.05rem; border: 0; border-radius: 2px; }
+.hub-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.hub-chips a { color: #fff; text-decoration: none; font-weight: 600; font-size: .9rem; padding: 6px 14px; border: 1px solid rgba(255,255,255,.55); border-radius: 20px; }
+.hub-chips a:hover { background: var(--leaf); border-color: var(--leaf); }
+
+.hub-band { background: #fff; }
+.hub-alt { background: var(--sand); }
+.hub-in { padding-top: 44px; padding-bottom: 44px; }
+.hub-head { display: flex; gap: 16px; align-items: center; margin-bottom: 22px; }
+.hub-icon svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hub-head h2 { margin: 0; font-size: 2rem; line-height: 1.1; color: var(--forest); }
+.hub-intro { margin: 4px 0 0; color: var(--muted); }
+
+.hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.hub-card { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 130px; padding: 16px 16px 30px; background: #fff; border: 1px solid var(--line); border-top: 4px solid currentColor; border-radius: 2px; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.hub-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(18,54,31,.16); }
+.hub-name { font-weight: 800; font-size: 1.05rem; line-height: 1.2; color: var(--forest); }
+.hub-note { font-size: .82rem; line-height: 1.4; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hub-go { position: absolute; right: 14px; bottom: 8px; font-weight: 800; font-size: 1.1rem; transition: transform .15s; }
+.hub-card:hover .hub-go { transform: translateX(4px); }
+.hub-tag { position: absolute; top: 10px; right: 10px; font-size: .65rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 10px; }
+.hub-more { margin-top: 18px; background: transparent; border: 2px solid currentColor; color: inherit; font-weight: 700; padding: 10px 22px; border-radius: 2px; cursor: pointer; }
+.hub-more:hover { background: currentColor; }
+.hub-more:hover { color: #fff; }
+.hub-none { max-width: 1180px; margin: 30px auto; padding: 0 16px; color: var(--muted); }
+@media (max-width: 720px) {
+  .hub-hero h1 { font-size: 2rem; }
+  .hub-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .hub-head h2 { font-size: 1.6rem; }
+}
