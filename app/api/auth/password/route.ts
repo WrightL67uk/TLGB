@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
   const { role, missing } = await pickRole(email.data, body?.as, requested);
   if (missing) return NextResponse.json({ ok: false, error: `That email is not registered as a ${roleShort(missing)}. Choose a different option above, or check the email address.` }, { status: 401 });
   // Default destination is the chosen role's own home
-  const target = role && (requested === '/account' || (roleFromPath(requested) && roleFromPath(requested) !== role)) ? await homeFor(role, email.data) : requested;
+  const target = role === 'trade' && requested === '/account' ? '/menu' : role && (requested === '/account' || (roleFromPath(requested) && roleFromPath(requested) !== role)) ? await homeFor(role, email.data) : requested;
   const sess = await startSession(req, email.data, role);
   return sess.apply(NextResponse.json({ ok: true, next: target }));
 }

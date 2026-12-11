@@ -2,8 +2,9 @@ import { db } from '@/lib/supabase';
 import { getMembership } from '@/lib/membership';
 import { TEMPLATES } from '@/lib/templates';
 import { HOW_TOS } from '@/lib/howTo';
-import MenuList, { type MenuSection } from './MenuList';
-import '../menu.css';
+import HubGrid from './HubGrid';
+import type { MenuSection } from './MenuList';
+import './hub.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
@@ -11,7 +12,7 @@ export const metadata = {
   description: 'Every page, tool, guide, template and download on The Little Green Book in one place.',
 };
 
-export default async function MenuPage() {
+export default async function HubPage() {
   const m = await getMembership();
 
   // With one listing, member links go straight to it; otherwise via the listing picker
@@ -138,15 +139,9 @@ export default async function MenuPage() {
           ],
     },
   ];
-
   return (
-    <div className="menu-page">
-      <h1>Everything on TLGB</h1>
-      <p className="lead">Every page, tool, guide, template and download in one place. Type below to find what you are after.</p>
-      {!m.paid && (
-        <p className="menu-key"><span className="menu-tag">Members</span> Included with membership. {m.loggedIn ? 'Open your listing to start or renew it.' : 'Log in, or list your business to join.'}</p>
-      )}
-      <MenuList sections={sections} loggedIn={m.loggedIn} />
+    <div className="hub-page">
+      <HubGrid sections={sections} paid={m.paid} />
     </div>
   );
 }

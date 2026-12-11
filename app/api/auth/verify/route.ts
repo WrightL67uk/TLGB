@@ -16,5 +16,7 @@ export async function POST(req: NextRequest) {
   const next = safeNext(fd?.get('next'));
   const { role } = await pickRole(email, null, next);
   const sess = await startSession(req, email, role);
-  return sess.apply(NextResponse.redirect(new URL(next, req.url), 303));
+  // Trades land on the card view of everything they can use
+  const dest = role === 'trade' && next === '/account' ? '/menu' : next;
+  return sess.apply(NextResponse.redirect(new URL(dest, req.url), 303));
 }
