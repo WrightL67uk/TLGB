@@ -2,6 +2,7 @@ import Link from 'next/link';
 import GuideLd from '@/app/GuideLd';
 import { getMembership } from '@/lib/membership';
 import { RETENTION_CHECKED, RETENTION_STEPS, RETENTION_SOURCES, RETENTION_BANDS, RETENTION_WANTS } from '@/lib/retentionBan';
+import GroupInvite from '@/app/GroupInvite';
 import '../../resources.css';
 
 export const dynamic = 'force-dynamic';
@@ -111,6 +112,7 @@ export default async function RetentionBanGuide({ searchParams }: { searchParams
         <Link href="/tools/payment-dates" className="sq sq-rust">Payment dates calculator</Link>
         <Link href="/guides" className="sq" style={{ background: 'var(--forest)' }}>All guides</Link>
       </div>
+      <GroupInvite />
     </article>
   );
 }

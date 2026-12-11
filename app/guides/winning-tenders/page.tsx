@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import GuideLd from '@/app/GuideLd';
+import GroupInvite from '@/app/GroupInvite';
 import '../../resources.css';
 
 export const metadata = {
@@ -99,6 +100,7 @@ export default function WinningTendersGuide() {
         <Link href="/accreditation-help" className="sq" style={{ background: 'var(--forest)' }}>accreditation help</Link>
         <Link href="/leads" className="sq" style={{ background: 'var(--teal)' }}>leads</Link>
       </div>
+      <GroupInvite />
     </article>
   );
 }

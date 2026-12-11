@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GroupInvite from '@/app/GroupInvite';
 import '../../resources.css';
 import FaqList from '@/app/FaqList';
 
@@ -120,6 +121,7 @@ export default function PqqGuide() {
         <Link href="/guides/chas-smas-constructionline" className="sq" style={{ background: 'var(--forest)' }}>CHAS vs SMAS vs Constructionline</Link>
         <Link href="/accreditation-help" className="sq" style={{ background: 'var(--teal)' }}>accreditation help</Link>
       </div>
+      <GroupInvite />
     </article>
   );
 }

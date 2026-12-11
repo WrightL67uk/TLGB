@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GroupInvite from '@/app/GroupInvite';
 import '../../resources.css';
 import FaqList from '@/app/FaqList';
 
@@ -96,6 +97,7 @@ export default function ChasGuide() {
         <Link href="/guides/winning-tenders" className="sq" style={{ background: 'var(--forest)' }}>winning tenders</Link>
         <Link href="/accreditation-help" className="sq" style={{ background: 'var(--teal)' }}>accreditation help</Link>
       </div>
+      <GroupInvite />
     </article>
   );
 }

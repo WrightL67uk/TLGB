@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GroupInvite from '@/app/GroupInvite';
 import '../../resources.css';
 import FaqList from '@/app/FaqList';
 import { SUPPLY_CHAINS } from '@/lib/supplyChains';
@@ -107,6 +108,7 @@ export default function Tier1Guide() {
         <Link href="/supply-chains" className="sq" style={{ background: 'var(--forest)' }}>supply chain finder</Link>
         <Link href="/join" className="sq" style={{ background: 'var(--teal)' }}>list your business</Link>
       </div>
+      <GroupInvite />
     </article>
   );
 }

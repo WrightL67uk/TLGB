@@ -2,6 +2,7 @@ import Link from 'next/link';
 import GuideLd from '@/app/GuideLd';
 import { notFound } from 'next/navigation';
 import { HOW_TOS, GROUPS, howTo } from '@/lib/howTo';
+import GroupInvite from '@/app/GroupInvite';
 import '../../resources.css';
 
 export function generateStaticParams() {
@@ -60,6 +61,7 @@ export default async function HowToPage({ params }: { params: Promise<{ slug: st
         </>
       )}
       <p style={{ marginTop: 32 }}><Link href="/guides">All guides</Link></p>
+      <GroupInvite />
     </article>
   );
 }
