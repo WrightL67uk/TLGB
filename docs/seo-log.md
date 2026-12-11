@@ -2,6 +2,13 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-11
+- The /landscaping-subcontractors and /groundworks-subcontractors pages had no links to them from any page in the sitemap. Added both, plus the /trades guide index, to the site footer, and added a short line linking to both at the foot of /trades.
+- Measure (live crawl of all 337 sitemap pages, before and after): pages linking to /landscaping-subcontractors 0 to 337; to /groundworks-subcontractors 0 to 337; to /trades 37 to 337. All 337 pages returned 200 after the deploy. Not a ranking or traffic claim.
+- No Search Console data available to this run (not connected).
+- Commit 3edb431.
+- Ideas for later: 23 sitemap pages have titles over 60 characters (homepage 72) and 13 have descriptions over 160 (homepage 194); 335 pages share the homepage's og:title; one vacancy page has no canonical tag; many /find and /b pages have only one internal link.
+
 ## 2026-12-10
 - Rewrote the title and description rules for trade area pages (/find), business profiles (/b) and trade guides (/trades) so they are short enough to show in full, with a shared helper in lib/seoText.ts. Fixed "in Stevenage area" wording in area page titles. Area page descriptions now name the businesses listed.
 - Measure (live site, 274 directory pages in the sitemap): title of 60 characters or fewer AND description of 160 or fewer, 13 (5%) to 274 (100%). Titles alone 26 to 274; descriptions alone 105 to 274; longest title 710 to 60 characters. No duplicate titles or descriptions. Not a ranking or traffic claim.
