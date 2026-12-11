@@ -19,6 +19,7 @@ export default function TradesIndex() {
           <li key={t.slug}><Link href={`/trades/${t.slug}`}>{tradePluralCap(t.slug)}</Link></li>
         ))}
       </ul>
+      <p>Looking for a subcontractor, or for subcontract work? See the <Link href="/landscaping-subcontractors">landscaping subcontractor directory</Link> or our page on <Link href="/groundworks-subcontractors">groundworks subcontractor work</Link>.</p>
     </div>
   );
 }

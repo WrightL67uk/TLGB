@@ -87,6 +87,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <div>
                 <h3>Find</h3>
                 <Link href="/search">Find a trade</Link>
+                <Link href="/landscaping-subcontractors">Landscaping subcontractors</Link>
+                <Link href="/groundworks-subcontractors">Groundworks subcontractors</Link>
+                <Link href="/trades">Trade guides</Link>
                 <Link href="/suppliers">Suppliers</Link>
                 <Link href="/tenders">Tenders</Link>
                 <Link href="/recruitment">Recruitment</Link>
