@@ -5,7 +5,7 @@ import '../../resources.css';
 
 export const metadata = {
   alternates: { canonical: '/guides/winning-tenders' },
-  title: 'Winning tenders and getting through PQQs | The Little Green Book',
+  title: 'Winning tenders and getting through PQQs | TLGB',
   description: 'How landscaping and external works trades get onto approved lists, pass prequalification and win public and private tenders.',
 };
 

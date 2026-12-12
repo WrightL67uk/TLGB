@@ -1,3 +1,5 @@
+import Crumbs from '@/app/Crumbs';
+import { pageTitle, clip, DESC_MAX } from '@/lib/seoText';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -23,7 +25,7 @@ async function load(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = await load((await params).slug);
   if (!s) return { title: 'Supplier not found | The Little Green Book' };
-  return { title: `${s.name} | Landscape supplier | The Little Green Book`, description: s.description ?? undefined, alternates: { canonical: `/suppliers/${s.slug}` } };
+  return { title: pageTitle(`${s.name} | Landscape supplier`, s.name), description: s.description ? clip(s.description, DESC_MAX) : undefined, alternates: { canonical: `/suppliers/${s.slug}` } };
 }
 
 /** A paying supplier's company profile: pictures, company information and contact details. */
@@ -62,6 +64,7 @@ export default async function SupplierProfile({ params }: { params: Promise<{ sl
 
   return (
     <div className="sup-profile">
+      <Crumbs trail={[['Suppliers', '/suppliers'], [s.name, `/suppliers/${s.slug}`]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <p className="small"><Link href="/suppliers">&larr; All suppliers</Link></p>
       <div className="sup-head">

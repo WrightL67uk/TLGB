@@ -5,8 +5,8 @@ import { tradeLabel } from '@/lib/config';
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
-  title: 'Find landscape trades by trade and area | The Little Green Book',
-  description: 'Browse landscapers, groundworkers, tree surgeons and other external works trades by area. Each listing shows whether insurance and accreditations have been checked.',
+  title: 'Find landscaping trades by trade and area | TLGB',
+  description: 'Browse landscapers, groundworkers, tree surgeons and other external works trades by area. Listings show whether insurance has been checked.',
   alternates: { canonical: '/find' },
 };
 

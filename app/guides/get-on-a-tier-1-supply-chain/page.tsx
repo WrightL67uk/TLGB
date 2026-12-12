@@ -5,8 +5,8 @@ import FaqList from '@/app/FaqList';
 import { SUPPLY_CHAINS } from '@/lib/supplyChains';
 
 export const metadata = {
-  title: 'How to get onto main contractor supply chains (tier 1) | The Little Green Book',
-  description: 'A step by step guide for landscaping and groundworks subcontractors: what tier 1 contractors ask for, how to register, who to contact and why invitations dry up.',
+  title: 'How to get onto tier 1 contractor supply chains | TLGB',
+  description: 'A guide for landscaping and groundworks subcontractors: what tier 1 contractors ask for, how to register, who to contact and why invitations dry up.',
   alternates: { canonical: '/guides/get-on-a-tier-1-supply-chain' },
 };
 

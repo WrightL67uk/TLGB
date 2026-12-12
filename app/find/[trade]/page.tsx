@@ -1,3 +1,4 @@
+import Crumbs from '@/app/Crumbs';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -41,6 +42,7 @@ export default async function TradePage({ params }: { params: Promise<{ trade: s
   const sorted = [...areas.entries()].sort((a, b) => (areaName(a[0]) ?? '').localeCompare(areaName(b[0]) ?? ''));
   return (
     <div className="narrow">
+      <Crumbs trail={[['Find a trade', '/find'], [tradePluralCap(trade), `/find/${trade}`]]} />
       <p><Link href="/find">&larr; All trades</Link></p>
       <h1>{tradePluralCap(trade)} by area</h1>
       <p className="lead">Choose an area to see the {tradePlural(trade)} based there, with their insurance and accreditations.</p>

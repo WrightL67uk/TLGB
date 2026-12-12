@@ -3,7 +3,7 @@ import Link from 'next/link';
 import './christmas-tree-carbon.css';
 
 export const metadata: Metadata = {
-  title: 'Is a real Christmas tree carbon neutral? | The Little Green Book',
+  title: 'Is a real Christmas tree carbon neutral? | TLGB',
   description: 'A real Christmas tree is not strictly carbon neutral, but it is one of the lower-carbon choices if it is chipped or composted rather than sent to landfill.',
   alternates: { canonical: '/christmas-tree-carbon' },
   openGraph: {

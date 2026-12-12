@@ -1,8 +1,8 @@
 import SeoLanding from '../SeoLanding';
 
 export const metadata = {
-  title: 'Groundworks subcontractor work and tenders UK | The Little Green Book',
-  description: 'Find groundworks subcontractors, or find groundworks work: public tenders, packages from main contractors and supply chains to join. Every business is checked by hand.',
+  title: 'Groundworks subcontractors, work and tenders UK | TLGB',
+  description: 'Find groundworks subcontractors, or find groundworks work: public tenders, packages from main contractors and supply chains to join.',
   alternates: { canonical: '/groundworks-subcontractors' },
 };
 

@@ -46,6 +46,8 @@ export default function GuidesPage() {
         </div>
       </section>
 
+      <p className="muted">Also: <Link href="/christmas-tree-carbon">is a real Christmas tree carbon neutral?</Link> and <Link href="/partners/perennial">Perennial, our charity partner</Link>.</p>
+
       <p className="muted">Looking for a calculator, template or finder? See the <Link href="/toolkit">Toolkit</Link>.</p>
     </div>
   );

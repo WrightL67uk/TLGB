@@ -1,3 +1,4 @@
+import { pageTitle, clip, DESC_MAX } from '@/lib/seoText';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/supabase';
@@ -21,7 +22,7 @@ async function load(vid: string) {
 export async function generateMetadata({ params }: { params: Promise<{ vid: string }> }) {
   const v = await load((await params).vid);
   return v
-    ? { title: `${v.title}${v.area ? `, ${v.area}` : ''} | Recruitment | The Little Green Book`, description: v.description.slice(0, 160) }
+    ? { title: pageTitle(`${v.title}${v.area ? `, ${v.area}` : ''}`, v.title), description: clip(v.description, DESC_MAX), alternates: { canonical: `/recruitment/vacancies/${v.id}` } }
     : { title: 'Vacancy | The Little Green Book' };
 }
 

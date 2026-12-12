@@ -10,13 +10,10 @@ import UsageBeacon from './UsageBeacon';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'The Little Green Book (TLGB) | Landscaping Trades, Tenders and Suppliers',
-  description: 'Find vetted landscaping and external works trades, public tenders and suppliers. The Little Green Book (TLGB) checks every business by hand.',
+  title: 'The Little Green Book | Landscaping trades and tenders',
+  description: 'Find landscaping and external works trades, public tenders and suppliers on The Little Green Book (TLGB).',
   metadataBase: new URL('https://www.tlgb.co.uk'),
   openGraph: {
-    title: 'The Little Green Book (TLGB) | Landscaping Trades, Tenders and Suppliers',
-    description: 'Find vetted landscaping and external works trades, public tenders and suppliers. The Little Green Book (TLGB) checks every business by hand.',
-    url: 'https://www.tlgb.co.uk',
     siteName: 'The Little Green Book',
     type: 'website',
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'The Little Green Book' }],
@@ -41,7 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en-GB">
       <body>
         {loggedIn && <UsageBeacon />}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'The Little Green Book', alternateName: ['TLGB', 'The Little Green Book (TLGB)'], url: 'https://www.tlgb.co.uk' }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://www.tlgb.co.uk/#site', name: 'The Little Green Book', alternateName: ['TLGB', 'The Little Green Book (TLGB)'], url: 'https://www.tlgb.co.uk' }) }} />
         <div className="util">
           <div className="util-in">
             {loggedIn
@@ -102,6 +99,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/guides">Guides</Link>
                 <Link href="/supply-chains">Supply chain finder</Link>
                 <Link href="/accreditation-help">Accreditation help</Link>
+                <Link href="/tour">See how it works</Link>
+                <Link href="/newsletter">Newsletter</Link>
               </div>
               <div>
                 <h3>Join</h3>

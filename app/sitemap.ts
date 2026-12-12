@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const now = new Date();
   const out: MetadataRoute.Sitemap = [
-    ...STATIC.map((p) => ({ url: `${base}${p === '/' ? '' : p}`, lastModified: now })),
+    ...STATIC.map((p) => ({ url: `${base}${p === '/' ? '' : p}` })),
     ...TRADES.filter((t) => TRADE_INFO[t.slug]).map((t) => ({ url: `${base}/trades/${t.slug}` })),
     ...ADVICE.map((a) => ({ url: `${base}/advice/${a.slug}` })),
     ...HOW_TOS.map((h) => ({ url: `${base}/guides/${h.slug}` })),

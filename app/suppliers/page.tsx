@@ -12,9 +12,9 @@ import './supplier.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Landscape suppliers directory UK | The Little Green Book',
+  title: 'Landscaping suppliers directory UK | The Little Green Book',
   alternates: { canonical: '/suppliers' },
-  description: 'Landscaping suppliers: topsoil, turf, trees and hedging, fencing, paving, tree pits, artificial grass, plus virtual assistants and business development support. Free to search.',
+  description: 'UK landscaping suppliers: topsoil, turf, trees, fencing, paving, drainage and more, plus business support services. Free to search.',
 };
 
 type Supplier = {

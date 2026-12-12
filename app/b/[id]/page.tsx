@@ -1,3 +1,4 @@
+import Crumbs from '@/app/Crumbs';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { siteUrl } from '@/lib/config';
@@ -75,6 +76,7 @@ export default async function BusinessPage({ params, searchParams }: { params: P
 
   return (
     <div className="narrow">
+      <Crumbs trail={[['Find a trade', '/find'], [b.trading_name, `/b/${b.id}`]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       {logo && <img src={photoUrl(logo)} alt={`${b.trading_name} logo`} className="listing-logo" />}
       <h1>{b.trading_name}</h1>

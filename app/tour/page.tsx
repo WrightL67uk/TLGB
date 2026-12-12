@@ -3,7 +3,7 @@ import Link from 'next/link';
 export const metadata = {
   alternates: { canonical: '/tour' },
   title: 'See how it works | The Little Green Book',
-  description: 'A walkthrough of The Little Green Book for horticulture and landscaping trades: getting found, the compliance pack, team cards, PQQs, payments, estimate requests, your free website and leads.',
+  description: 'A walkthrough for landscaping trades: getting found, compliance pack, team cards, PQQs, payments, estimate requests, your free website and leads.',
   openGraph: {
     title: 'See how The Little Green Book works',
     description: 'An 8-minute walkthrough for horticulture and landscaping trades.',

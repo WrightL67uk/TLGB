@@ -7,8 +7,8 @@ import '../../pay.css';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   alternates: { canonical: '/tools/payment-dates' },
-  title: 'Construction Act payment dates calculator | The Little Green Book',
-  description: 'Work out the due date, payment notice deadline, pay less notice deadline and final date for payment on a construction application, under the Scheme or your own subcontract terms. Free.',
+  title: 'Construction Act payment dates calculator | TLGB',
+  description: 'Work out the due date, payment and pay less notice deadlines and final date for payment, under the Scheme or your subcontract terms. Free.',
 };
 
 export default async function PaymentDatesPage() {

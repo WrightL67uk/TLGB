@@ -4,8 +4,8 @@ import { TRADE_INFO } from '@/lib/tradeInfo';
 import { tradePluralCap } from '@/lib/seo';
 
 export const metadata = {
-  title: 'Landscaping subcontractor directory UK | The Little Green Book',
-  description: 'Find landscaping and external works subcontractors across the UK. Every business is checked by hand: Companies House, insurance and accreditations. Free to search.',
+  title: 'Landscaping subcontractor directory UK | TLGB',
+  description: 'Find landscaping and external works subcontractors across the UK. Listings show whether insurance and accreditations have been checked. Free to search.',
   alternates: { canonical: '/landscaping-subcontractors' },
 };
 

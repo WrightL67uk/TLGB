@@ -5,8 +5,8 @@ import '../workers.css';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   alternates: { canonical: '/looking-for-work' },
-  title: 'Looking for landscaping work? Post a free profile | The Little Green Book',
-  description: 'Free job seeker profiles for landscapers, grounds maintenance staff, groundworkers, tree surgeons and supervisors. Seen by checked landscaping firms and main contractors.',
+  title: 'Looking for landscaping work? Free profile | TLGB',
+  description: 'Free job seeker profiles for landscapers, grounds staff, groundworkers, tree surgeons and supervisors. Seen by landscaping firms and main contractors.',
 };
 
 export default async function LookingForWork({ searchParams }: { searchParams: Promise<{ sent?: string; error?: string; deleted?: string; next?: string }> }) {

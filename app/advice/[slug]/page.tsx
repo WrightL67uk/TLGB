@@ -1,3 +1,5 @@
+import Crumbs from '@/app/Crumbs';
+import { pageTitle, pageDescription } from '@/lib/seoText';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -12,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = advice((await params).slug);
   if (!a) return { title: 'Not found | The Little Green Book', robots: { index: false } };
-  return { title: `${a.title} | The Little Green Book`, description: a.summary, alternates: { canonical: `/advice/${a.slug}` } };
+  return { title: pageTitle(a.title), description: pageDescription(a.summary), alternates: { canonical: `/advice/${a.slug}` } };
 }
 
 /** Turns [words](/path) into links and **words** into bold; everything else stays plain text. */
@@ -45,6 +47,7 @@ export default async function AdvicePage({ params }: { params: Promise<{ slug: s
   const others = ADVICE.filter((x) => x.slug !== a.slug);
   return (
     <article className="narrow">
+      <Crumbs trail={[['Advice', '/advice'], [a.title, `/advice/${a.slug}`]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <p><Link href="/advice">&larr; All advice</Link></p>
       <h1>{a.title}</h1>

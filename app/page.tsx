@@ -18,9 +18,9 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
       }
     : {
         alternates: { canonical: '/' },
-        title: 'The Little Green Book (TLGB) | Landscaping Trades, Tenders and Suppliers',
+        title: 'The Little Green Book | Landscaping trades and tenders',
         description:
-          'Find vetted landscapers, arborists, groundworkers and other external works trades, public tenders and suppliers. Every business is checked by hand: Companies House, insurance and accreditations.',
+          'Find landscapers, tree surgeons, groundworkers and other external works trades, plus public tenders and suppliers. Listings show what we have checked.',
       };
 }
 
@@ -78,6 +78,9 @@ async function Home() {
         name: 'The Little Green Book',
         url: 'https://www.tlgb.co.uk',
         description: 'A directory of vetted landscaping and external works trades, with tenders, supply chain routes and guides for subcontractors.',
+        alternateName: ['TLGB', 'Little Green Book'],
+        logo: 'https://www.tlgb.co.uk/logo.png',
+        email: 'admin@tlgb.co.uk',
         sameAs: ['https://www.facebook.com/groups/tlgbtrades'],
       },
       { '@type': 'WebSite', '@id': 'https://www.tlgb.co.uk/#site', url: 'https://www.tlgb.co.uk', name: 'The Little Green Book', publisher: { '@id': 'https://www.tlgb.co.uk/#org' } },
@@ -88,7 +91,7 @@ async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd).replace(/</g, '\\u003c') }} />
       <section className="band hero-band">
         <div className="band-in">
-          <h1>Find a trade you can rely on</h1>
+          <h1>Find a landscaping trade you can rely on</h1>
           <p className="hero-tag">Landscaping and external works trades, checked before they are listed</p>
           <form action="/search" method="get" className="hero-search">
             <label>Job postcode

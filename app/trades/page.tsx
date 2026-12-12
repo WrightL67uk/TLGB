@@ -4,7 +4,7 @@ import { TRADE_INFO } from '@/lib/tradeInfo';
 import { tradePluralCap } from '@/lib/seo';
 
 export const metadata = {
-  title: 'Trades in landscaping and external works | The Little Green Book',
+  title: 'Landscaping and external works trades | TLGB',
   description: 'What each landscaping, groundworks and external works trade does, which accreditations to ask for, and how to find a vetted business.',
   alternates: { canonical: '/trades' },
 };

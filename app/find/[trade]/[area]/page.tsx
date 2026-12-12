@@ -1,3 +1,4 @@
+import Crumbs from '@/app/Crumbs';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -46,6 +47,7 @@ export default async function AreaPage({ params }: { params: Promise<{ trade: st
   };
   return (
     <div className="narrow">
+      <Crumbs trail={[['Find a trade', '/find'], [tradePluralCap(trade), `/find/${trade}`], [areaName(d.code)!, `/find/${trade}/${area.toLowerCase()}`]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <p><Link href={`/find/${trade}`}>&larr; {tradePluralCap(trade)} by area</Link></p>
       <h1>{tradePluralCap(trade)} in {areaPhrase(d.code)} ({d.code} postcodes)</h1>

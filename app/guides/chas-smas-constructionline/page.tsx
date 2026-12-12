@@ -4,7 +4,7 @@ import '../../resources.css';
 import FaqList from '@/app/FaqList';
 
 export const metadata = {
-  title: 'CHAS vs SMAS vs Constructionline: which do you need? | The Little Green Book',
+  title: 'CHAS vs SMAS vs Constructionline: which do you need?',
   description: 'The difference between CHAS, SMAS Worksafe and Constructionline for landscapers and subcontractors, what each one checks, and which to get first.',
   alternates: { canonical: '/guides/chas-smas-constructionline' },
 };

@@ -8,8 +8,8 @@ import '../../resources.css';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   alternates: { canonical: '/guides/retention-ban' },
-  title: 'The retention ban: what it means for subcontractors | The Little Green Book',
-  description: 'Cash retentions in construction contracts are being banned. Where the Commercial Payments Bill has got to, when it could start, and what landscaping and external works subcontractors should do now.',
+  title: 'The retention ban: what it means for subcontractors | TLGB',
+  description: 'Cash retentions in construction are being banned. Where the Commercial Payments Bill has got to, when it could start and what subcontractors should do now.',
 };
 
 export default async function RetentionBanGuide({ searchParams }: { searchParams: Promise<{ sent?: string; error?: string }> }) {

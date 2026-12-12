@@ -1,3 +1,5 @@
+import Crumbs from '@/app/Crumbs';
+import { pageTitle, pageDescription } from '@/lib/seoText';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -28,8 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ region: s
   const d = await load((await params).region);
   if (!d) return { title: 'Not found | The Little Green Book', robots: { index: false } };
   return {
-    title: `Landscaping tenders in ${d.r.phrase} | The Little Green Book`,
-    description: `${d.total} live landscaping and external works leads in ${d.r.phrase}: public tenders, contractor wins and new planning applications, gathered every morning.`,
+    title: pageTitle(`Landscaping tenders in ${d.r.phrase}`),
+    description: pageDescription(`${d.total} live landscaping and external works leads in ${d.r.phrase}.`, 'Public tenders, contractor wins and planning applications, updated every morning.', 'Updated every morning.'),
     alternates: { canonical: `/tenders/in/${d.r.slug}` },
     robots: d.total ? undefined : { index: false, follow: true },
   };
@@ -42,6 +44,7 @@ export default async function RegionTenders({ params }: { params: Promise<{ regi
   const when = (s: string) => new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   return (
     <div className="narrow">
+      <Crumbs trail={[['Tenders', '/tenders'], [r.phrase.replace(/^the /, 'The '), `/tenders/in/${r.slug}`]]} />
       <h1>Landscaping and external works tenders in {r.phrase}</h1>
       <p className="lead">
         {total.toLocaleString('en-GB')} live leads in {r.phrase} for landscapers, groundworkers and other external works trades. We gather them every morning
