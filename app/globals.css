@@ -401,3 +401,5 @@ body:has(.qr-only) main { padding: 0 !important; max-width: none !important; mar
 
 /* Long web addresses in listing text must wrap, or phones scroll sideways */
 .narrow p, .narrow .contact a { overflow-wrap: anywhere; }
+.callout.group-invite { background: var(--accent-soft); border-left: 4px solid var(--leaf); padding: 14px 18px; }
+.callout.group-invite p { margin: 0; }

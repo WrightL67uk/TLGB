@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import FaqList from './FaqList';
+import GroupInvite from './GroupInvite';
 import type { Faq } from '@/lib/faqs';
 
 export type LandingSection = { h: string; p?: string[]; list?: { href?: string; text: string }[] };
@@ -23,6 +24,7 @@ export default function SeoLanding({ h1, lead, sections, faqs, cta }: { h1: stri
       <p style={{ marginTop: 28, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         {cta.map((c, i) => <Link key={c.href} href={c.href} className={i === 0 ? 'sq sq-rust' : 'sq'}>{c.label}</Link>)}
       </p>
+      <GroupInvite />
     </div>
   );
 }

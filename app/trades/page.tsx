@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GroupInvite from '@/app/GroupInvite';
 import { TRADES } from '@/lib/config';
 import { TRADE_INFO } from '@/lib/tradeInfo';
 import { tradePluralCap } from '@/lib/seo';
@@ -20,6 +21,7 @@ export default function TradesIndex() {
         ))}
       </ul>
       <p>Looking for a subcontractor, or for subcontract work? See the <Link href="/landscaping-subcontractors">landscaping subcontractor directory</Link> or our page on <Link href="/groundworks-subcontractors">groundworks subcontractor work</Link>.</p>
+      <GroupInvite />
     </div>
   );
 }

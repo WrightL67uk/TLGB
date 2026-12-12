@@ -6,6 +6,7 @@ import { TRADE_INFO } from '@/lib/tradeInfo';
 import { tradePlural, tradePluralCap, publicListings } from '@/lib/seo';
 import { tradeFaqs } from '@/lib/faqs';
 import FaqList from '@/app/FaqList';
+import GroupInvite from '@/app/GroupInvite';
 import { pageTitle, pageDescription, tradeShort } from '@/lib/seoText';
 
 // Picks up new listings for the link to the area pages
@@ -85,6 +86,7 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
 
       <FaqList faqs={faqs} />
       <p><Link href="/advice">More advice on hiring a trade</Link> &middot; <Link href="/join">Are you a {tradeLabel(slug).toLowerCase()}? List your business</Link></p>
+      <GroupInvite />
     </div>
   );
 }
