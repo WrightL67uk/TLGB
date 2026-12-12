@@ -2,6 +2,16 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-12 (second run, asked for by Ed: do everything worth doing before results need measuring)
+- Titles and descriptions: every sitemap page now fits (60 and 160 characters). Each page now shares its own title and description on social and chat links, not the homepage's. Vacancy pages have a canonical tag. Homepage title, description and H1 now name landscaping.
+- Data: breadcrumbs on find, business, tender region, supplier profile and advice pages; logo (public/logo.png), email and alternate names on the Organization data; sitemap no longer claims the fixed pages changed every hour.
+- Links: trade guides, area listings and supplier product pages now link to each other; footer links to /tour and /newsletter; /guides links to the Christmas tree and Perennial pages. Long web addresses no longer cause sideways scrolling on phones.
+- Measure (live crawl of 357 sitemap pages, before and after): titles over 60, 31 to 0; descriptions over 160, 14 to 0; missing canonical, 1 to 0; pages sharing the homepage's og:title, 348 to 0 (2 pages set their own on purpose); /find pages with only one in-text link to them, 174 to 6 (of 208); all pages returned 200, no broken internal links. Not a ranking or traffic claim.
+- Commits 78a038b, bb6b16a, f7c2195.
+- STOP POINT: nothing else clearly worthwhile without measured results. Review Search Console around early to mid January 2027: pages indexed (some were still unknown to Google on 12 Dec), "little green book" position, and supplier product page impressions. Then decide about the /find area pages that list a single business (154 of 174); kept for now because some already get impressions.
+- Do not add filler pages in the meantime. A daily run with nothing to fix should say so.
+- For Ed: homepage and landing page copy says trades are checked before listing, but free listings are shown as not checked. The GitHub repo is public.
+
 ## 2026-12-12
 - Added 8 product pages to the supplier directory at /suppliers/type/[type] (topsoil and aggregates, turf and seed, trees and plants, paving and stone, fencing and gates, drainage and tree pits, merchants, compost and growing media). Each lists the live suppliers in that category, gives practical points to check before ordering, and has title, description, canonical and ItemList and breadcrumb data. Linked from /suppliers ("Browse by product") and from each other. A page only shows, and is only in the sitemap, with 4 or more suppliers (lib/supplierTypes.ts).
 - Why: /suppliers had 21 of the site's 51 Search Console impressions, for searches such as turf and landscaping supplies by town, at average position 59, and had no page for any single product.
