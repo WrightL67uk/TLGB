@@ -1,3 +1,4 @@
+import { TRADE_INFO } from '@/lib/tradeInfo';
 import Crumbs from '@/app/Crumbs';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -50,6 +51,7 @@ export default async function TradePage({ params }: { params: Promise<{ trade: s
         {sorted.map(([code, n]) => <li key={code}><Link href={`/find/${trade}/${code.toLowerCase()}`}>{areaName(code)} ({code} postcodes)</Link> <span className="muted">({n})</span></li>)}
       </ul>
       <p>Not in the list? <Link href={`/search?trade=${trade}`}>Search by postcode and distance</Link>, since many trades cover a wide area around where they are based.</p>
+      {TRADE_INFO[trade] && <p><Link href={`/trades/${trade}`}>What to check before you hire {tradePlural(trade)}</Link></p>}
       <FaqList faqs={tradeFaqs(trade)} />
       <p><Link href="/advice">More advice on hiring a trade</Link></p>
     </div>

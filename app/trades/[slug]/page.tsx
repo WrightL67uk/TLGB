@@ -3,12 +3,28 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { TRADES, tradeLabel, siteUrl } from '@/lib/config';
 import { TRADE_INFO } from '@/lib/tradeInfo';
-import { tradePlural, tradePluralCap } from '@/lib/seo';
+import { tradePlural, tradePluralCap, publicListings } from '@/lib/seo';
 import { tradeFaqs } from '@/lib/faqs';
 import FaqList from '@/app/FaqList';
 import { pageTitle, pageDescription, tradeShort } from '@/lib/seoText';
 
+// Picks up new listings for the link to the area pages
+export const revalidate = 3600;
 export const dynamicParams = false;
+
+/** Supplier directory pages that matter to a trade. */
+const SUPPLIES: Record<string, [string, string][]> = {
+  landscaper: [['topsoil-and-aggregates', 'Topsoil and aggregate suppliers'], ['turf-and-grass-seed', 'Turf and grass seed suppliers'], ['paving-and-stone', 'Paving and stone suppliers']],
+  'landscape-designer': [['trees-shrubs-and-plants', 'Tree and plant suppliers'], ['paving-and-stone', 'Paving and stone suppliers']],
+  turfing: [['turf-and-grass-seed', 'Turf and grass seed suppliers'], ['topsoil-and-aggregates', 'Topsoil suppliers']],
+  'hard-landscaping': [['paving-and-stone', 'Paving and stone suppliers'], ['builders-and-landscape-merchants', 'Builders and landscape merchants']],
+  fencing: [['fencing-and-gates', 'Fencing and gate suppliers']],
+  drainage: [['drainage-and-tree-pits', 'Drainage product suppliers']],
+  arborist: [['trees-shrubs-and-plants', 'Tree and plant suppliers']],
+  'grounds-maintenance': [['turf-and-grass-seed', 'Turf and grass seed suppliers'], ['compost-and-growing-media', 'Compost and growing media suppliers']],
+  gardener: [['compost-and-growing-media', 'Compost and growing media suppliers']],
+  groundworks: [['topsoil-and-aggregates', 'Aggregate suppliers'], ['drainage-and-tree-pits', 'Drainage product suppliers']],
+};
 export const generateStaticParams = () => TRADES.filter((t) => TRADE_INFO[t.slug]).map((t) => ({ slug: t.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -29,6 +45,7 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
   if (!info) notFound();
   const plural = tradePlural(slug);
   const base = siteUrl();
+  const listed = await publicListings().then((all) => all.some((l) => l.trades.includes(slug))).catch(() => false);
   const crumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -60,6 +77,11 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
       <h2>How The Little Green Book vets {plural}</h2>
       <p>Businesses marked <strong>Verified</strong> have had their company details, public liability insurance and accreditations checked by us before they were listed. The badge drops off if insurance runs out. Listings we have not checked say so on the page.</p>
       <p><Link href={`/search?trade=${slug}`} className="sq sq-rust">Find {plural} near you</Link></p>
+
+      {listed && <p><Link href={`/find/${slug}`}>{tradePluralCap(slug)} listed by area</Link></p>}
+      {SUPPLIES[slug] && (
+        <p>Buying materials? See {SUPPLIES[slug].map(([to, name], i) => <span key={to}>{i > 0 && ', '}<Link href={`/suppliers/type/${to}`}>{name.toLowerCase()}</Link></span>)}.</p>
+      )}
 
       <FaqList faqs={faqs} />
       <p><Link href="/advice">More advice on hiring a trade</Link> &middot; <Link href="/join">Are you a {tradeLabel(slug).toLowerCase()}? List your business</Link></p>

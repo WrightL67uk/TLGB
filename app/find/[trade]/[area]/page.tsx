@@ -1,3 +1,4 @@
+import { TRADE_INFO } from '@/lib/tradeInfo';
 import Crumbs from '@/app/Crumbs';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -15,7 +16,10 @@ async function load(trade: string, area: string) {
   if (!knownTrade(trade) || !areaName(code)) return null;
   const list = (await publicListings()).filter((l) => l.area === code && l.trades.includes(trade));
   if (!list.length) return null;
-  return { code, list: [...list.filter((l) => l.verified), ...list.filter((l) => !l.verified)] };
+  const others = [...new Set((await publicListings()).filter((l) => l.area === code).flatMap((l) => l.trades))]
+    .filter((t) => t !== trade && knownTrade(t))
+    .sort((a, b) => tradePlural(a).localeCompare(tradePlural(b)));
+  return { code, others, list: [...list.filter((l) => l.verified), ...list.filter((l) => !l.verified)] };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ trade: string; area: string }> }): Promise<Metadata> {
@@ -68,6 +72,13 @@ export default async function AreaPage({ params }: { params: Promise<{ trade: st
         </div>
       ))}
       <p>Need someone who covers {areaPhrase(d.code)} from further away? <Link href={`/search?trade=${trade}`}>Search by postcode and distance</Link>.</p>
+      {TRADE_INFO[trade] && <p><Link href={`/trades/${trade}`}>What to check before you hire {tradePlural(trade)}</Link></p>}
+      {d.others.length > 0 && (
+        <>
+          <h2>Other trades based in {areaPhrase(d.code)}</h2>
+          <ul>{d.others.map((t) => <li key={t}><Link href={`/find/${t}/${area.toLowerCase()}`}>{tradePluralCap(t)}</Link></li>)}</ul>
+        </>
+      )}
     </div>
   );
 }
