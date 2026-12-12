@@ -174,7 +174,7 @@ function badgeBlock(businessId: string) {
   const code = badgeCode(businessId);
   return `<h3 style="margin:24px 0 6px">Your verified member badge</h3>
 <p>Show customers you have been checked. Add this badge to your website, quotes and email signature.</p>
-<p><img src="${siteUrl()}${BADGE_PATH}" alt="Verified member of The Little Green Book" width="${BADGE_W}" height="${BADGE_H}" style="border:0"></p>
+<p><img src="${siteUrl()}${BADGE_PATH}" alt="Verified landscaping and external works trade, member of The Little Green Book (TLGB)" width="${BADGE_W}" height="${BADGE_H}" style="border:0"></p>
 <p><strong>To add it to your website</strong>, paste this code where you want the badge to show, or forward this email to whoever looks after your site. It shows the badge and links it to your TLGB listing.</p>
 <p style="font-family:monospace;font-size:12px;background:#f3f1ea;border:1px solid #ddd8cc;border-radius:6px;padding:10px;word-break:break-all">${esc(code)}</p>
 <p>You can copy the code and download the badge at any time from <a href="${siteUrl()}/account/${businessId}/badge">your badge page</a>.</p>`;

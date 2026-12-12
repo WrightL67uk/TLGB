@@ -35,3 +35,12 @@
   .hub-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .hub-head h2 { font-size: 1.6rem; }
 }
+
+.hub-bar { height: 10px; background: #dfe8d6; border-radius: 5px; margin: 0 0 18px; overflow: hidden; max-width: 520px; }
+.hub-bar span { display: block; height: 100%; background: var(--leaf); border-radius: 5px; }
+.hub-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 620px; }
+.hub-steps a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--leaf); text-decoration: none; color: var(--forest); font-weight: 700; }
+.hub-steps a:hover { box-shadow: 0 6px 14px rgba(18,54,31,.14); }
+.hub-tick { flex: none; width: 24px; height: 24px; border: 2px solid var(--leaf); border-radius: 50%; display: grid; place-items: center; font-size: .8rem; color: #fff; }
+.hub-steps .done a { color: var(--muted); font-weight: 600; text-decoration: line-through; border-left-color: #cfd8c6; }
+.hub-steps .done .hub-tick { background: var(--leaf); }

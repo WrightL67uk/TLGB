@@ -5,6 +5,7 @@ import { SUPPLY_CHAINS } from '@/lib/supplyChains';
 import { db } from '@/lib/supabase';
 import { comingSoon } from '@/lib/launch';
 import ComingSoon from './ComingSoon';
+import HubTour from './HubTour';
 
 export const dynamic = 'force-dynamic';
 
@@ -136,6 +137,8 @@ async function Home() {
           </div>
         ))}
       </section>
+
+      <HubTour />
 
       <section className="band rust-band" id="checks">
         <div className="band-in narrow-in">

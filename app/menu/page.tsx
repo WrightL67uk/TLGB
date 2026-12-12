@@ -24,6 +24,27 @@ export default async function HubPage() {
   const mine = (path: string, fallback: string) => (myId ? `/account/${myId}${path}` : fallback);
   const memberTag = m.paid ? undefined : 'Members';
 
+  // Set-up checklist for a trade with one listing: what is done and what is left
+  type Step = { label: string; href: string; done: boolean };
+  let steps: Step[] = [];
+  if (myId) {
+    const [{ data: b }, { data: al, error: alErr }, { count: photos }, { count: docs }, { count: used, error: usedErr }] = await Promise.all([
+      db().from('businesses').select('pl_expiry, accreditations').eq('id', myId).maybeSingle(),
+      db().from('businesses').select('lead_alerts').eq('id', myId).maybeSingle(),
+      db().from('business_photos').select('id', { count: 'exact', head: true }).eq('business_id', myId),
+      db().from('compliance_docs').select('id', { count: 'exact', head: true }).eq('business_id', myId).is('archived_at', null),
+      db().from('tool_usage').select('tool', { count: 'exact', head: true }).eq('business_id', myId),
+    ]);
+    steps = [
+      { label: 'Add your public liability insurance', href: `/account/${myId}/details`, done: !!b?.pl_expiry },
+      { label: 'Add your accreditations', href: `/account/${myId}/details`, done: (b?.accreditations?.length ?? 0) > 0 },
+      { label: 'Add photos of your work', href: `/account/${myId}`, done: (photos ?? 0) > 0 },
+      { label: 'Upload a certificate to your compliance pack', href: `/account/${myId}/compliance`, done: (docs ?? 0) > 0 },
+      ...(m.paid && !alErr ? [{ label: 'Switch on email alerts for new public tenders', href: '/leads', done: !!al?.lead_alerts }] : []),
+      ...(!usedErr ? [{ label: 'Try a tool, such as the PQQ answer bank', href: `/account/${myId}/pqq`, done: (used ?? 0) > 0 }] : []),
+    ];
+  }
+
   const sections: MenuSection[] = [
     {
       title: 'Find trades and suppliers',
@@ -86,6 +107,7 @@ export default async function HubPage() {
         { label: 'Estimates', href: m.loggedIn ? mine('/quotes', '/account/quotes') : '/login?next=/account/quotes', note: 'Send one plant or materials list to several suppliers and compare their prices side by side.', k: 'quote quotes price prices plants trees hedging topsoil turf materials suppliers nursery compare order buy rfq', tag: memberTag },
         { label: 'Payment tracker', href: m.loggedIn ? mine('/payments', '/account/payments') : '/login?next=/account/payments', note: 'Every application, deadline and retention, with alerts and ready-made notices.', k: 'payment notice pay less final date retention suspend interest late payment construction act application valuation', tag: memberTag },
         { label: 'Sign documents', href: m.loggedIn ? '/sign' : '/login?next=/sign', note: 'Upload your own contract as a PDF, and everyone signs from an emailed link. You all get the signed copy with a certificate.', k: 'esign electronic signature docusign contract agreement sign pdf', tag: m.loggedIn ? undefined : 'Log in' },
+        { label: 'Your website badge', href: m.loggedIn ? mine('/badge', '/account') : '/login?next=/account', note: 'Paste a TLGB badge onto your own website or email signature. It links to your listing and helps people find you on Google.', k: 'badge backlink logo verified website embed signature' },
         { label: 'Project references', href: m.loggedIn ? `${mine('/pqq', '/account/pqq')}#sec-projects` : '/login?next=/account/pqq', note: 'Your library of past jobs and client references for tenders.', k: 'case studies experience similar contracts referees', tag: memberTag },
       ],
     },
@@ -141,7 +163,7 @@ export default async function HubPage() {
   ];
   return (
     <div className="hub-page">
-      <HubGrid sections={sections} paid={m.paid} />
+      <HubGrid sections={sections} paid={m.paid} steps={steps} />
     </div>
   );
 }

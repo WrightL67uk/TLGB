@@ -27,7 +27,9 @@ const ICONS: Record<string, React.ReactNode> = {
   'Legal and policies': I('M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6zM9 12l2 2 4-4'),
 };
 
-export default function HubGrid({ sections, paid }: { sections: MenuSection[]; paid: boolean }) {
+export type Step = { label: string; href: string; done: boolean };
+
+export default function HubGrid({ sections, paid, steps = [] }: { sections: MenuSection[]; paid: boolean; steps?: Step[] }) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -66,6 +68,28 @@ export default function HubGrid({ sections, paid }: { sections: MenuSection[]; p
           <p className="hero-note">{total} pages, tools and guides in {sections.length} groups.</p>
         </div>
       </div>
+
+      {!q && steps.length > 0 && steps.some((s) => !s.done) && (
+        <section className="band hub-band">
+          <div className="band-in hub-in tone-green">
+            <div className="hub-head">
+              <span className="hub-icon">{I('M5 12l4 4 10-10')}</span>
+              <div>
+                <h2>get set up</h2>
+                <p className="hub-intro">{steps.filter((s) => s.done).length} of {steps.length} done. Members who finish these get the most out of TLGB.</p>
+              </div>
+            </div>
+            <div className="hub-bar"><span style={{ width: `${(steps.filter((s) => s.done).length / steps.length) * 100}%` }} /></div>
+            <ul className="hub-steps">
+              {steps.map((s) => (
+                <li key={s.label} className={s.done ? 'done' : ''}>
+                  <Link href={s.href}><span className="hub-tick" aria-hidden>{s.done ? '✓' : ''}</span>{s.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {shown.length === 0 && <p className="hub-none">Nothing matches &ldquo;{q}&rdquo;.</p>}
 

@@ -8,5 +8,5 @@ export const BADGE_H = 67;
 
 export function badgeCode(businessId: string) {
   const site = siteUrl();
-  return `<a href="${site}/b/${businessId}" title="Verified member of The Little Green Book"><img src="${site}${BADGE_PATH}" alt="Verified member of The Little Green Book, the directory of checked landscaping trades" width="${BADGE_W}" height="${BADGE_H}" style="border:0"></a>`;
+  return `<a href="${site}/b/${businessId}" title="Verified member of The Little Green Book (TLGB)"><img src="${site}${BADGE_PATH}" alt="Verified member of The Little Green Book, the directory of checked landscaping trades" width="${BADGE_W}" height="${BADGE_H}" style="border:0"></a>`;
 }

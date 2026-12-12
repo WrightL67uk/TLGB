@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LEAD_REGIONS } from '@/lib/regions';
 
 export const metadata = {
   alternates: { canonical: '/tenders' },
@@ -41,6 +42,10 @@ export default function TendersPage() {
         </section>
       </div>
 
+      <p className="muted small">
+        Tenders by region:{' '}
+        {LEAD_REGIONS.map((r, i) => <span key={r.slug}>{i ? ' · ' : ''}<Link href={`/tenders/in/${r.slug}`}>{r.name}</Link></span>)}
+      </p>
       <p className="muted">Full details of Public Tenders and TLGB Tenders are for verified members. <Link href="/join">List your business</Link> to get them.</p>
       <p className="muted">Main contractor with a package to let? <Link href="/contractors/join">Post a tender for free</Link>.</p>
     </div>

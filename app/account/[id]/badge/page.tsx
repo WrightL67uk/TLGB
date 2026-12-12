@@ -18,7 +18,7 @@ export default async function BadgePage({ params }: { params: Promise<{ id: stri
   if (b.status !== 'approved') redirect(`/account/${b.id}`);
   const verified = isPaid(b);
   const file = verified ? 'verified.svg' : 'listed.svg';
-  const alt = verified ? 'Verified member of The Little Green Book' : 'Listed on The Little Green Book';
+  const alt = verified ? 'Verified landscaping and external works trade, member of The Little Green Book (TLGB)' : 'Landscaping and external works trade listed on The Little Green Book (TLGB)';
   const page = `https://www.tlgb.co.uk/b/${b.id}`;
   const html = `<a href="${page}" target="_blank" rel="noopener"><img src="https://www.tlgb.co.uk/badge/${file}" alt="${alt}" width="220" height="60"></a>`;
   return (
