@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import VerifiedToggle from './VerifiedToggle';
 import { TRADES } from '@/lib/config';
+import { FOUNDING_OFFER, getPricing } from '@/lib/pricing';
 import { SUPPLY_CHAINS } from '@/lib/supplyChains';
 import { db } from '@/lib/supabase';
 import { comingSoon } from '@/lib/launch';
@@ -68,6 +69,9 @@ const CHECKS = [
 ];
 
 async function Home() {
+  const pricing = await getPricing();
+  const founding = pricing.membership.monthly;
+  const showOffer = founding < FOUNDING_OFFER.monthlyWas;
   const { count: openTenders } = await db().from('leads').select('id', { count: 'exact', head: true }).eq('kind', 'tender').or(`deadline.is.null,deadline.gte.${new Date().toISOString()}`);
   const orgLd = {
     '@context': 'https://schema.org',
@@ -91,9 +95,19 @@ async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd).replace(/</g, '\\u003c') }} />
       <section className="band hero-band">
         <div className="band-in">
-          <h1>Find a landscaping trade you can rely on</h1>
+          <h1>Get checked. Get found. Get on more tender lists.</h1>
           <p className="hero-tag">Landscaping and external works trades, checked before they are listed</p>
-          <form action="/search" method="get" className="hero-search">
+          <p className="hero-offer">
+            {pricing.membership.trial_days} days free.{' '}
+            {showOffer
+              ? <>£{founding} a month founding price, ends {FOUNDING_OFFER.ends.replace(/ 20\d\d$/, '')}. Rises to £{FOUNDING_OFFER.monthlyWas} a month on 1 January.</>
+              : <>Then £{founding} a month. Cancel any time.</>}
+          </p>
+          <p className="hero-cta">
+            <Link href="/join" className="sq sq-rust">Start my free trial</Link>
+            <a href="#find" className="hero-link">or find a trade</a>
+          </p>
+          <form action="/search" method="get" className="hero-search" id="find">
             <label>Job postcode
               <input name="postcode" required placeholder="e.g. SG1 1AA" autoComplete="postal-code" />
             </label>
@@ -106,7 +120,7 @@ async function Home() {
             <VerifiedToggle />
             <button type="submit" className="sq sq-rust">find trades</button>
           </form>
-          <p className="hero-note">Free to search. No account needed.</p>
+          <p className="hero-note">Looking to hire? Searching is free and needs no account.</p>
         </div>
       </section>
 

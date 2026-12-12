@@ -51,7 +51,7 @@ export default async function SupplierJoin({ searchParams }: { searchParams: Pro
           </section>
           {SUPPLIER_TIERS.map((k) => (
             <section key={k} className={`plan ${k === 'match' ? 'plan-best' : 'plan-mid'}`}>
-              {k === 'match' && <span className="plan-badge">Most orders</span>}
+              {k === 'match' && <span className="plan-badge">Most popular</span>}
               <h2>{TIER_INFO[k].label}</h2>
               <p className="muted small" style={{ margin: '2px 0 0' }}>{TIER_INFO[k].tagline}</p>
               <p className={`plan-price ${k === 'match' ? 'plan-price-big' : ''}`}>{pounds(prices[k])} <span>a year</span></p>

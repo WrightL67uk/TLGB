@@ -49,19 +49,26 @@ export default async function Search({ searchParams }: { searchParams: SP }) {
   const logos = new Map<string, string>();
   const domestic = new Set<string>();
   let searchError: string | null = null;
+  let fellBack = false;
 
   if (postcode) {
     const pc = await lookupPostcode(postcode);
     if (!pc.ok) searchError = pc.reason;
     else {
-      const { data, error } = await db().rpc('search_businesses', {
+      const runSearch = (verified: boolean) => db().rpc('search_businesses', {
         job_lat: pc.lat,
         job_lng: pc.lng,
         trade_slug: trade || null,
         required_accreds: accreds,
         min_pl_cover: minPl ? Number(minPl) : null,
-        verified_only: verifiedOnly,
+        verified_only: verified,
       });
+      let { data, error } = await runSearch(verifiedOnly);
+      // Nothing verified nearby: show everyone listed, each one labelled, rather than an empty page
+      if (!error && verifiedOnly && !(data as Result[] | null)?.length) {
+        const wider = await runSearch(false);
+        if (!wider.error && (wider.data as Result[] | null)?.length) { data = wider.data; fellBack = true; }
+      }
       if (error) {
         console.error(error);
         searchError = 'Search failed. Please try again.';
@@ -101,6 +108,11 @@ export default async function Search({ searchParams }: { searchParams: SP }) {
       </section>
 
       {searchError && <p className="err big">{searchError}</p>}
+      {results && fellBack && (
+        <p className="verified-warning" role="alert">
+          <strong>No verified members cover this search yet, so these are listed businesses that are not currently verified.</strong> Each one is labelled. Ask for current insurance certificates before you hire.
+        </p>
+      )}
       {results && !verifiedOnly && (
         <p className="verified-warning" role="alert">
           <strong>You are seeing unverified businesses too.</strong> Their membership has lapsed or their insurance has expired, so we

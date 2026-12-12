@@ -403,3 +403,7 @@ body:has(.qr-only) main { padding: 0 !important; max-width: none !important; mar
 .narrow p, .narrow .contact a { overflow-wrap: anywhere; }
 .callout.group-invite { background: var(--accent-soft); border-left: 4px solid var(--leaf); padding: 14px 18px; }
 .callout.group-invite p { margin: 0; }
+
+.hero-offer { margin: 0 0 20px; font-size: 1.1rem; font-weight: 600; max-width: 640px; }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin: 0 0 36px; }
+.hero-link { color: #fff; text-decoration: underline; opacity: .9; }
