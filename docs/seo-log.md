@@ -2,6 +2,14 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-12
+- Added 8 product pages to the supplier directory at /suppliers/type/[type] (topsoil and aggregates, turf and seed, trees and plants, paving and stone, fencing and gates, drainage and tree pits, merchants, compost and growing media). Each lists the live suppliers in that category, gives practical points to check before ordering, and has title, description, canonical and ItemList and breadcrumb data. Linked from /suppliers ("Browse by product") and from each other. A page only shows, and is only in the sitemap, with 4 or more suppliers (lib/supplierTypes.ts).
+- Why: /suppliers had 21 of the site's 51 Search Console impressions, for searches such as turf and landscaping supplies by town, at average position 59, and had no page for any single product.
+- Measure (live sitemap and pages): sitemap pages 337 to 345; supplier product pages 0 to 8, listing 4 to 10 suppliers each; all 8 returned 200. Not a ranking or traffic claim.
+- Search Console is now connected (Composio, property https://www.tlgb.co.uk/). Baseline 1 Sep to 12 Dec 2026: 1 click, 51 impressions, average position 37.4. Sitemap last read 11 Dec with 337 URLs. /landscaping-subcontractors was still unknown to Google on 12 Dec; the homepage and /suppliers are indexed.
+- Commit 8278283.
+- Ideas for later: "little green book" showed /contact at position 22, not the homepage (check again in a week); homepage title 72 characters and H1 names no service; Google still lists old referring URLs such as /caf/ (check they do not 404 badly); inspect more sitemap pages for indexing.
+
 ## 2026-12-11
 - The /landscaping-subcontractors and /groundworks-subcontractors pages had no links to them from any page in the sitemap. Added both, plus the /trades guide index, to the site footer, and added a short line linking to both at the foot of /trades.
 - Measure (live crawl of all 337 sitemap pages, before and after): pages linking to /landscaping-subcontractors 0 to 337; to /groundworks-subcontractors 0 to 337; to /trades 37 to 337. All 337 pages returned 200 after the deploy. Not a ranking or traffic claim.
