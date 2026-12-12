@@ -7,6 +7,7 @@ import { reaches } from '@/lib/deliveryRadius';
 import { SUPPLIER_CATEGORIES, supplierCategoryLabel, miles, shortUrl } from '@/lib/resources';
 import { takesRequests, ratingsFor } from '@/lib/quotes';
 import { isLive, hasProfile, standardLabel } from '@/lib/supplierAccount';
+import { liveSuppliers, openTypes } from '@/lib/supplierTypes';
 import './supplier.css';
 
 export const dynamic = 'force-dynamic';
@@ -101,6 +102,8 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
     }
   }
   const tierName = (s: { tier?: 'appear' | 'match' | null }) => (s.tier === 'match' ? 'Match supplier' : 'Supplier member');
+  // Links to the product pages. Left out if the list cannot be read.
+  const types = await liveSuppliers().then(openTypes).catch(() => []);
   const estimateHref = me.loggedIn ? '/account/quotes' : '/login?next=/account/quotes';
 
   return (
@@ -114,6 +117,13 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
           ? <>Open <Link href="/account"><strong>Estimates</strong></Link> on your listing.</>
           : <><Link href="/login?next=/account">Log in</Link> and open <strong>Estimates</strong> on your listing.</>}
       </p>
+
+      {types.length > 0 && (
+        <p>
+          <strong>Browse by product:</strong>{' '}
+          {types.map((t, i) => <span key={t.slug}>{i > 0 && ' · '}<Link href={`/suppliers/type/${t.slug}`}>{t.name}</Link></span>)}
+        </p>
+      )}
 
       <form className="res-filters" method="get" action="/suppliers">
         <label>What do you need?

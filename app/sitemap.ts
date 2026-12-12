@@ -7,6 +7,7 @@ import { publicListings } from '@/lib/seo';
 import { ADVICE } from '@/lib/advice';
 import { TRADES } from '@/lib/config';
 import { TRADE_INFO } from '@/lib/tradeInfo';
+import { liveSuppliers, openTypes } from '@/lib/supplierTypes';
 
 export const revalidate = 3600;
 
@@ -40,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const t of trades) out.push({ url: `${base}/find/${t}` });
     for (const c of combos) out.push({ url: `${base}/find/${c}` });
     for (const x of sups ?? []) out.push({ url: `${base}/suppliers/${x.slug}` });
+    for (const t of openTypes(await liveSuppliers())) out.push({ url: `${base}/suppliers/type/${t.slug}` });
     for (const v of vacs ?? []) out.push({ url: `${base}/recruitment/vacancies/${v.id}`, lastModified: new Date(v.updated_at) });
   } catch {
     // The fixed pages are still listed if the database is unreachable
