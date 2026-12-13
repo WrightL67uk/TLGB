@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getSeeker } from '@/lib/seekers';
+import GroupInvite from '@/app/GroupInvite';
 import '../workers.css';
 
 export const dynamic = 'force-dynamic';
@@ -60,6 +61,7 @@ export default async function LookingForWork({ searchParams }: { searchParams: P
           </form>
         )}
         <p className="muted small" style={{ marginTop: 16 }}>Hiring? <Link href="/recruitment">See people looking for work</Link>. Questions? <Link href="/contact?who=job-seeker">Contact us</Link>.</p>
+        <GroupInvite lead="Self-employed or running a gang?" />
       </div>
     </div>
   );

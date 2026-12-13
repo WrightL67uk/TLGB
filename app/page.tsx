@@ -7,6 +7,7 @@ import { db } from '@/lib/supabase';
 import { comingSoon } from '@/lib/launch';
 import ComingSoon from './ComingSoon';
 import HubTour from './HubTour';
+import GroupInvite from './GroupInvite';
 
 export const dynamic = 'force-dynamic';
 
@@ -191,6 +192,10 @@ async function Home() {
           <Link href="/join" className="sq sq-rust">list your business</Link>
         </div>
       </section>
+
+      <div className="home-invite">
+        <GroupInvite lead="Not ready to list yet?" />
+      </div>
     </div>
   );
 }

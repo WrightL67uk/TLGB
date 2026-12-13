@@ -2,6 +2,12 @@
 
 Newest first. One entry per run.
 
+## 2026-12-13
+- Added the group invite to the homepage (below "How listing works", opening "Not ready to list yet?") and to the looking-for-work page (opening "Self-employed or running a gang?").
+- Why: neither page had an invite in the page itself, only the footer link. The homepage is where new visitors arrive, and someone not ready to list can still join the free group.
+- Pages: https://www.tlgb.co.uk/ and https://www.tlgb.co.uk/looking-for-work
+- Not yet used: the contractor and supplier thanks pages; a pinned post, welcome message, poll and weekly thread for Ed.
+
 ## 2026-12-12
 - Added the free Facebook group invite (app/GroupInvite.tsx) to the foot of /trades, every /trades/[slug] guide, /landscaping-subcontractors and /groundworks-subcontractors. It was only on the guides, the thanks page and the footer link.
 - Why: these pages are where people in the trade land, and they had no invite in the page itself.
