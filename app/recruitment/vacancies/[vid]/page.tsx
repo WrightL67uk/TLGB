@@ -1,3 +1,4 @@
+import { businessPath } from '@/lib/businessUrl';
 import { pageTitle, clip, DESC_MAX } from '@/lib/seoText';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -47,7 +48,7 @@ export default async function VacancyPage({ params }: { params: Promise<{ vid: s
           <section>
             <h1 style={{ margin: '0 0 6px' }}>{v.title}</h1>
             <div className="wk-meta">
-              <b>{!signedIn ? 'Employer shown when you sign in' : biz && biz.status === 'approved' ? <Link href={`/b/${biz.id}`}>{biz.trading_name}</Link> : biz?.trading_name ?? (v.agencies ? `${v.agencies.name} (recruitment agency)` : 'TLGB member')}</b>
+              <b>{!signedIn ? 'Employer shown when you sign in' : biz && biz.status === 'approved' ? <Link href={businessPath(biz.id, biz.trading_name)}>{biz.trading_name}</Link> : biz?.trading_name ?? (v.agencies ? `${v.agencies.name} (recruitment agency)` : 'TLGB member')}</b>
               <span>{v.area}</span>
               {pay && <span>{pay}</span>}
               <span>{v.start_date && v.start_date > new Date().toISOString().slice(0, 10) ? `Starts ${ukDate(v.start_date)}` : 'Start as soon as possible'}</span>

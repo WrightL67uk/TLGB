@@ -1,5 +1,6 @@
+import { businessPath, idRange } from '@/lib/businessUrl';
 import Crumbs from '@/app/Crumbs';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { siteUrl } from '@/lib/config';
 import { areaOf, areaName } from '@/lib/seo';
@@ -15,9 +16,18 @@ import { pageTitle, clip, plainAbout, tradesSentence, DESC_MAX } from '@/lib/seo
 
 export const dynamic = 'force-dynamic';
 
+/** The id of the business a profile address points at, from either the readable or the old form. */
+async function businessId(param: string) {
+  const range = idRange(param);
+  if (!range) return null;
+  const { data } = await db().from('businesses').select('id, trading_name').gte('id', range[0]).lte('id', range[1]).limit(5);
+  const hit = data?.find((b) => businessPath(b.id, b.trading_name) === `/b/${param}`) ?? data?.[0];
+  return (hit?.id as string | undefined) ?? null;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const { id } = await params;
-  if (!/^[0-9a-f-]{36}$/i.test(id)) return { title: 'Not found | The Little Green Book', robots: { index: false } };
+  const id = await businessId((await params).id);
+  if (!id) return { title: 'Not found | The Little Green Book', robots: { index: false } };
   const { data: b } = await db().from('businesses').select('trading_name, trades, description, base_postcode, status, founding_member, subscription_status, free_listing').eq('id', id).maybeSingle();
   if (!b || b.status !== 'approved' || !(b.founding_member || b.free_listing || ['active', 'trialing', 'past_due', 'cancelled'].includes(b.subscription_status))) return { title: 'Not found | The Little Green Book', robots: { index: false } };
   const area = areaOf(b.base_postcode);
@@ -35,14 +45,16 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     description: own
       ? clip(own, DESC_MAX)
       : `${tradesSentence(name, place, trades, DESC_MAX - contact.length - 1)} ${contact}`,
-    alternates: { canonical: `/b/${id}` },
+    alternates: { canonical: businessPath(id, name) },
   };
 }
 
-export default async function BusinessPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string }> }) {
-  const { id } = await params;
-  const { error } = await searchParams;
-  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+export default async function BusinessPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { id: param } = await params;
+  const query = await searchParams;
+  const error = typeof query.error === 'string' ? query.error : undefined;
+  const id = await businessId(param);
+  if (!id) notFound();
 
   const { data: b } = await db()
     .from('businesses')
@@ -53,6 +65,12 @@ export default async function BusinessPage({ params, searchParams }: { params: P
   // Lapsed members and paid members with lapsed insurance keep a public page, marked
   // unverified, as do free listings; listings that never paid or chose free have none
   if (!b || b.status !== 'approved' || !(b.founding_member || b.free_listing || ['active', 'trialing', 'past_due', 'cancelled'].includes(b.subscription_status))) notFound();
+  // Old and out of date addresses move permanently to the current one, keeping anything after the ?
+  const path = businessPath(b.id, b.trading_name);
+  if (`/b/${param}` !== path) {
+    const qs = new URLSearchParams(Object.entries(query).flatMap(([k, v]) => [v ?? []].flat().map((x) => [k, x]))).toString();
+    permanentRedirect(qs ? `${path}?${qs}` : path);
+  }
   const reason = unverifiedReason(b);
   const verified = !reason;
 
@@ -68,7 +86,7 @@ export default async function BusinessPage({ params, searchParams }: { params: P
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: b.trading_name,
-    url: `${siteUrl()}/b/${b.id}`,
+    url: `${siteUrl()}${path}`,
     ...(plainAbout(b.description) ? { description: plainAbout(b.description) } : {}),
     ...(logo ? { image: photoUrl(logo) } : {}),
     ...(area ? { areaServed: `${areaName(area)} area, UK` } : {}),
@@ -77,7 +95,7 @@ export default async function BusinessPage({ params, searchParams }: { params: P
 
   return (
     <div className="narrow">
-      <Crumbs trail={[['Find a trade', '/find'], [b.trading_name, `/b/${b.id}`]]} />
+      <Crumbs trail={[['Find a trade', '/find'], [b.trading_name, path]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       {logo && <img src={photoUrl(logo)} alt={`${b.trading_name} logo`} className="listing-logo" />}
       <h1>{b.trading_name}</h1>
@@ -88,7 +106,7 @@ export default async function BusinessPage({ params, searchParams }: { params: P
           {saved ? <span><strong>On your shortlist.</strong> <Link href="/contractor/shortlist">Open shortlist</Link></span> : <span>Main contractor tools:</span>}
           <form method="post" action="/api/contractor/action">
             <input type="hidden" name="action" value={saved ? 'fav-remove' : 'fav-add'} />
-            <input type="hidden" name="back" value={`/b/${b.id}`} />
+            <input type="hidden" name="back" value={path} />
             <input type="hidden" name="business_id" value={b.id} />
             <button type="submit" className={saved ? '' : 'primary'}>{saved ? 'Remove from shortlist' : 'Save to shortlist'}</button>
           </form>

@@ -1,3 +1,4 @@
+import { businessPath } from '@/lib/businessUrl';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { openPack, logPackEvent, type PackDoc } from '@/lib/compliance';
@@ -74,7 +75,7 @@ export default async function PackPage({ params }: { params: Promise<{ token: st
           </p>
         </div>
         {verified
-          ? <Link href={`/b/${b.id}`} className="pk-verified">Verified member</Link>
+          ? <Link href={businessPath(b.id, b.trading_name)} className="pk-verified">Verified member</Link>
           : <span className="pk-unverified">Unverified</span>}
       </header>
 

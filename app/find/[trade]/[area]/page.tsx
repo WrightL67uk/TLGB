@@ -1,3 +1,4 @@
+import { businessPath } from '@/lib/businessUrl';
 import { TRADE_INFO } from '@/lib/tradeInfo';
 import Crumbs from '@/app/Crumbs';
 import Link from 'next/link';
@@ -47,7 +48,7 @@ export default async function AreaPage({ params }: { params: Promise<{ trade: st
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `${tradePluralCap(trade)} in ${areaPhrase(d.code)}`,
-    itemListElement: d.list.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteUrl()}/b/${l.id}`, name: l.trading_name })),
+    itemListElement: d.list.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteUrl()}${businessPath(l.id, l.trading_name)}`, name: l.trading_name })),
   };
   return (
     <div className="narrow">
@@ -58,7 +59,7 @@ export default async function AreaPage({ params }: { params: Promise<{ trade: st
       <p className="lead">{d.list.length} {d.list.length === 1 ? 'business' : 'businesses'} based in {areaPhrase(d.code)}. &ldquo;Verified&rdquo; means we have checked the company details, current public liability insurance and any accreditations shown. Others are listed without those checks, and say so.</p>
       {d.list.map((l) => (
         <div className="panel" key={l.id}>
-          <h2 style={{ marginTop: 0 }}><Link href={`/b/${l.id}`}>{l.trading_name}</Link></h2>
+          <h2 style={{ marginTop: 0 }}><Link href={businessPath(l.id, l.trading_name)}>{l.trading_name}</Link></h2>
           <p className="muted" style={{ margin: '0 0 6px' }}>{l.trades.map(tradeLabel).join(', ')}</p>
           {l.verified ? (
             <p className="badges">
@@ -68,7 +69,7 @@ export default async function AreaPage({ params }: { params: Promise<{ trade: st
             </p>
           ) : <p className="muted small">Not verified: we have not checked this business&rsquo;s insurance or accreditations.</p>}
           {l.description && <p>{l.description.length > 220 ? `${l.description.slice(0, 217)}...` : l.description}</p>}
-          <p><Link href={`/b/${l.id}`}>View profile</Link></p>
+          <p><Link href={businessPath(l.id, l.trading_name)}>View profile</Link></p>
         </div>
       ))}
       <p>Need someone who covers {areaPhrase(d.code)} from further away? <Link href={`/search?trade=${trade}`}>Search by postcode and distance</Link>.</p>

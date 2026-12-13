@@ -1,3 +1,4 @@
+import { businessPath } from '@/lib/businessUrl';
 import type { MetadataRoute } from 'next';
 import { db } from '@/lib/supabase';
 import { siteUrl } from '@/lib/config';
@@ -32,11 +33,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   try {
     const [{ data: biz }, { data: vacs }, { data: sups }] = await Promise.all([
-      db().from('businesses').select('id').eq('status', 'approved').limit(5000),
+      db().from('businesses').select('id, trading_name').eq('status', 'approved').limit(5000),
       db().from('vacancies').select('id, updated_at').eq('status', 'live').gt('expires_at', now.toISOString()).limit(2000),
       db().from('suppliers').select('slug').eq('status', 'approved').not('tier', 'is', null).in('subscription_status', ['active', 'trialing', 'past_due']).not('slug', 'is', null).limit(2000),
     ]);
-    for (const b of biz ?? []) out.push({ url: `${base}/b/${b.id}` });
+    for (const b of biz ?? []) out.push({ url: `${base}${businessPath(b.id, b.trading_name)}` });
     const listings = await publicListings();
     const trades = new Set<string>(), combos = new Set<string>();
     for (const l of listings) for (const t of new Set(l.trades)) { trades.add(t); combos.add(`${t}/${l.area.toLowerCase()}`); }

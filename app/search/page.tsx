@@ -1,3 +1,4 @@
+import { businessPath } from '@/lib/businessUrl';
 import Link from 'next/link';
 import { db, photoUrl } from '@/lib/supabase';
 import { UNVERIFIED_TEXT } from '@/lib/membership';
@@ -135,7 +136,7 @@ export default async function Search({ searchParams }: { searchParams: SP }) {
           {results.length === 0 && <p className="muted">Nobody matches yet. Try removing a filter.</p>}
           <div className="results">
             {results.map((r) => (
-              <Link href={`/b/${r.id}`} key={r.id} className="card">
+              <Link href={businessPath(r.id, r.trading_name)} key={r.id} className="card">
                 {thumbs.get(r.id) ? <img src={thumbs.get(r.id)} alt={`${r.trading_name} work photo`} /> : <div className="noimg" />}
                 <div className="card-body">
                   <h3>{logos.get(r.id) && <img src={logos.get(r.id)} alt={`${r.trading_name} logo`} className="card-logo" />}{r.trading_name}</h3>

@@ -1,4 +1,5 @@
 'use client';
+import { businessPath } from '@/lib/businessUrl';
 import { useEffect, useRef, useState } from 'react';
 import polygonClipping from 'polygon-clipping';
 import UK from '@/lib/uk-outline.json';
@@ -53,7 +54,7 @@ export default function CoverageMap() {
       }
       for (const m of members) {
         L.circleMarker([m.lat, m.lng], { radius: 6, color: '#fff', weight: 1.5, fillColor: '#163f27', fillOpacity: 1 })
-          .bindPopup(`<strong><a href="/b/${m.id}">${m.name}</a></strong><br>${m.miles ? m.miles + ' mile radius' : 'Nationwide'}<br><small>${m.trades.join(', ')}</small>`)
+          .bindPopup(`<strong><a href="${businessPath(m.id, m.name)}">${m.name}</a></strong><br>${m.miles ? m.miles + ' mile radius' : 'Nationwide'}<br><small>${m.trades.join(', ')}</small>`)
           .addTo(map);
       }
     };
