@@ -2,6 +2,14 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-13
+- The Google description for one business profile was nothing but its website and LinkedIn addresses. It was the profile with the most Search Console impressions (19 of 113). Descriptions for search now leave web and email addresses out, and fall back to the business name, area and trades. The fallback also names as many trades as fit. What visitors see on the page is unchanged.
+- Measure (live crawl of the 33 /b pages): descriptions made of bare web addresses, 1 to 0; five profiles use the new fallback wording. Full crawl of 357 sitemap pages after the deploy: no failures on status, title, description, canonical, H1 or structured data, and no broken internal links. Not a ranking or traffic claim.
+- Search Console, 1 Sep to 13 Dec (includes fresh data): 1 click, 113 impressions, average position 33.7. Sitemap read by Google on 12 Dec with 357 URLs, so no resubmission needed. /landscaping-subcontractors and /suppliers/type/turf-and-seed still unknown to Google.
+- "little green book": 1 impression, /contact at position 22. "littlegreenbook": homepage at position 4.
+- Commit a4658fe.
+- The stop point from 12 December still stands: review in early to mid January.
+
 ## 2026-12-12 (second run, asked for by Ed: do everything worth doing before results need measuring)
 - Titles and descriptions: every sitemap page now fits (60 and 160 characters). Each page now shares its own title and description on social and chat links, not the homepage's. Vacancy pages have a canonical tag. Homepage title, description and H1 now name landscaping.
 - Data: breadcrumbs on find, business, tender region, supplier profile and advice pages; logo (public/logo.png), email and alternate names on the Organization data; sitemap no longer claims the fixed pages changed every hour.
