@@ -11,6 +11,23 @@ export function clip(text: string, max: number) {
   return `${(space > 0 ? cut.slice(0, space) : cut).replace(/[\s,;:.&(-]+$/, '')}...`;
 }
 
+/** A business's own words with web and email addresses, and the labels in front of them, taken out. Empty if little is left. */
+export function plainAbout(text: string | null | undefined) {
+  const t = String(text ?? '')
+    .replace(/(?:\b(?:website|web|linkedin|facebook|instagram|email)\s*:\s*)?(?:https?:\/\/\S+|www\.\S+|\S+@\S+\.\S+)/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return t.length >= 40 ? t : '';
+}
+
+/** "Name in the X area: a, b, c and more." with as many trades as fit in the length given. */
+export function tradesSentence(name: string, place: string, trades: string[], max = DESC_MAX) {
+  const write = (n: number) => `${name}${place}: ${trades.slice(0, n).join(', ')}${n < trades.length ? ' and more' : ''}.`;
+  let n = trades.length;
+  while (n > 1 && write(n).length > max) n -= 1;
+  return clip(write(n), max);
+}
+
 /** Takes the wordings in order of preference and uses the first that fits, with as much of the brand name as there is room for. */
 export function pageTitle(...options: string[]) {
   for (const o of options) {

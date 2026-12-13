@@ -11,7 +11,7 @@ import { liveAccreditations, fmtDate } from '@/lib/expiries';
 import Link from 'next/link';
 import { getContractor } from '@/lib/contractors';
 import ReportButton from '@/app/ReportButton';
-import { pageTitle, pageDescription, clip, DESC_MAX } from '@/lib/seoText';
+import { pageTitle, clip, plainAbout, tradesSentence, DESC_MAX } from '@/lib/seoText';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const place = area ? ` in the ${areaName(area)} area` : '';
   const trades = (b.trades as string[]).map(tradeLabel);
   const name = b.trading_name as string;
-  const own = (b.description as string | null)?.trim();
+  const own = plainAbout(b.description as string | null);
+  const contact = 'See how to get in touch.';
   return {
     title: pageTitle(
       ...(area && trades[0] ? [`${name} | ${trades[0]}, ${areaName(area)}`] : []),
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     ),
     description: own
       ? clip(own, DESC_MAX)
-      : pageDescription(`${name}: ${trades.slice(0, 3).join(', ')}${trades.length > 3 ? ' and more' : ''}${place}.`, 'See trades covered and how to get in touch on The Little Green Book.', 'See how to get in touch.'),
+      : `${tradesSentence(name, place, trades, DESC_MAX - contact.length - 1)} ${contact}`,
     alternates: { canonical: `/b/${id}` },
   };
 }
@@ -68,7 +69,7 @@ export default async function BusinessPage({ params, searchParams }: { params: P
     '@type': 'LocalBusiness',
     name: b.trading_name,
     url: `${siteUrl()}/b/${b.id}`,
-    ...(b.description ? { description: b.description } : {}),
+    ...(plainAbout(b.description) ? { description: plainAbout(b.description) } : {}),
     ...(logo ? { image: photoUrl(logo) } : {}),
     ...(area ? { areaServed: `${areaName(area)} area, UK` } : {}),
     knowsAbout: b.trades.map(tradeLabel),
