@@ -2,6 +2,13 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-13 (second change, asked for by Ed: friendlier addresses)
+- Business profiles moved from /b/<long id> to /b/<business-name>-<first 8 of the id>. No database change (lib/businessUrl.ts). Old addresses, and addresses with an out of date name, redirect permanently (308), keeping anything after the ?. Badge code, emails and signed-in pages still use the old form and redirect.
+- Measure (live crawl): profiles in the sitemap with a readable address, 0 to 33 of 33; links to old addresses on sitemap pages, to 0; all 357 pages 200, no broken internal links. Not a ranking or traffic claim.
+- Expect Google to take some weeks to swap the old addresses for the new ones. Allow for that in the January review.
+- Commit 2bc0f01.
+- Still code-style addresses: vacancy pages (/recruitment/vacancies/<id>).
+
 ## 2026-12-13
 - The Google description for one business profile was nothing but its website and LinkedIn addresses. It was the profile with the most Search Console impressions (19 of 113). Descriptions for search now leave web and email addresses out, and fall back to the business name, area and trades. The fallback also names as many trades as fit. What visitors see on the page is unchanged.
 - Measure (live crawl of the 33 /b pages): descriptions made of bare web addresses, 1 to 0; five profiles use the new fallback wording. Full crawl of 357 sitemap pages after the deploy: no failures on status, title, description, canonical, H1 or structured data, and no broken internal links. Not a ranking or traffic claim.
