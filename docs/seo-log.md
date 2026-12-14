@@ -2,6 +2,14 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-14
+- The homepage linked every trade to the search page (which counts to Google as the single page /search) and had no link to /find or any of the trade by area pages. Added a "Browse listed businesses by area" list under the trade buttons, with a link to /find. The buttons still go to search. Only trades with a listed business are shown.
+- Measure (live homepage): links to trade by area pages, 0 of 34 to 34 of 34; link to /find, 0 to 1. All 35 pages return 200; no sideways scrolling on a 390px phone. Not a ranking or traffic claim.
+- Health check before the change (live crawl of 357 sitemap pages): all 200, one H1 each, no duplicate titles or descriptions, no missing canonical or structured data. Only finding: three /legal pages have short descriptions.
+- Search Console, 1 Sep to 14 Dec (includes fresh data): 2 clicks, 150 impressions, average position 32.9 (13 Dec run: 1, 113, 33.7; fresh data moves, so not a trend). Sitemap read by Google on 13 Dec, 357 URLs. "little green book": /contact, 3 impressions, average position 13.7.
+- Commit a96bb62.
+- The review in early to mid January still stands. No filler pages in the meantime.
+
 ## 2026-12-13 (second change, asked for by Ed: friendlier addresses)
 - Business profiles moved from /b/<long id> to /b/<business-name>-<first 8 of the id>. No database change (lib/businessUrl.ts). Old addresses, and addresses with an out of date name, redirect permanently (308), keeping anything after the ?. Badge code, emails and signed-in pages still use the old form and redirect.
 - Measure (live crawl): profiles in the sitemap with a readable address, 0 to 33 of 33; links to old addresses on sitemap pages, to 0; all 357 pages 200, no broken internal links. Not a ranking or traffic claim.
