@@ -2,6 +2,12 @@
 
 Newest first. One entry per run.
 
+## 2026-12-14
+- Added a free day rate calculator for subcontractors at /tools/day-rate: pay wanted, yearly costs and paid days in, lowest day rate and rate with a margin out. It ends with the group invite ("How do you price your days?") and is linked from the toolkit, the all pages menu and the sitemap.
+- Why: pricing a day is something subcontractors search for and like to talk about, so it gives a reason to visit and join. The filled-in figures are labelled as examples, not market rates.
+- Page: https://www.tlgb.co.uk/tools/day-rate
+- Not yet used: the contractor thanks page; a pinned post, welcome message, poll and weekly thread for Ed.
+
 ## 2026-12-13
 - Added the group invite to the homepage (below "How listing works", opening "Not ready to list yet?") and to the looking-for-work page (opening "Self-employed or running a gang?").
 - Why: neither page had an invite in the page itself, only the footer link. The homepage is where new visitors arrive, and someone not ready to list can still join the free group.

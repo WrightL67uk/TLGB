@@ -93,6 +93,7 @@ export default async function HubPage() {
       title: 'Toolkit',
       items: [
         { label: 'Toolkit', href: '/toolkit', note: 'Every tool, finder and template in one list.' },
+        { label: 'Day rate calculator', href: '/tools/day-rate', note: 'What to charge a day, from your own pay, costs and working days. Free.', k: 'day rate price pricing charge subcontractor cis hourly' },
         { label: 'Payment dates calculator', href: '/tools/payment-dates', note: 'Due date, payment notice, pay less notice and final date under the Construction Act. Free.', k: 'payment notice pay less final date scheme construction act late payment interest suspend' },
       ],
     },

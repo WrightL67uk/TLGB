@@ -10,6 +10,7 @@ export const metadata = {
 const TOOLS = [
   { href: '/account/quotes', title: 'Estimates', text: 'Send one plant or materials list to several suppliers and compare their prices side by side. For members.', tag: 'Members' },
   { href: '/tools/payment-dates', title: 'Payment dates calculator', text: 'Every Construction Act deadline for an application, with the notices to send. Free.' },
+  { href: '/tools/day-rate', title: 'Day rate calculator', text: 'Work out what to charge from your own pay, costs and working days. Free.' },
   { href: '/sign', title: 'Sign documents', text: 'Upload your own contract as a PDF and everyone signs from an emailed link. You all get the signed copy with a certificate.', tag: 'Log in' },
   { href: '/supply-chains', title: 'Supply chain finder', text: 'Where to register with main contractors, housebuilders, portals and frameworks.' },
   { href: '/accreditation-help', title: 'Help with Constructionline, CHAS and SSIP', text: 'Let us do the paperwork for your accreditation applications.' },
