@@ -101,7 +101,7 @@ async function Home() {
       <section className="band hero-band">
         <div className="band-in">
           <h1>Get checked. Get found. Get on more tender lists.</h1>
-          <p className="hero-tag">Landscaping and external works trades, checked before they are listed</p>
+          <p className="hero-tag">Landscaping and external works trades. Verified members are checked before they are listed</p>
           <p className="hero-offer">
             {pricing.membership.trial_days} days free.{' '}
             {showOffer

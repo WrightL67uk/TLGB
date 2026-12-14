@@ -102,7 +102,7 @@ export default async function Search({ searchParams }: { searchParams: SP }) {
     <div>
       <section className="hero">
         <h1>Find vetted trades for your job</h1>
-        <p className="lead">Landscapers, arborists, groundworkers and more. Insurance and accreditations checked before they are listed.</p>
+        <p className="lead">Landscapers, arborists, groundworkers and more. Verified members have their insurance and accreditations checked before they are listed.</p>
 
         <SearchForm postcode={postcode} trade={trade} minPl={minPl} accreds={accreds} verifiedOnly={verifiedOnly} homeOnly={homeOnly} />
         <p className="muted small" style={{ marginTop: 8 }}>Looking for someone to do your own garden? Tick <strong>Homeowner jobs</strong>, or see our <Link href="/homeowners">guide for homeowners</Link>.</p>
