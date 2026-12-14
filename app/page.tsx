@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import VerifiedToggle from './VerifiedToggle';
-import { TRADES } from '@/lib/config';
+import { TRADES, tradeLabel } from '@/lib/config';
+import { publicListings } from '@/lib/seo';
 import { FOUNDING_OFFER, getPricing } from '@/lib/pricing';
 import { SUPPLY_CHAINS } from '@/lib/supplyChains';
 import { db } from '@/lib/supabase';
@@ -70,6 +71,9 @@ const CHECKS = [
 ];
 
 async function Home() {
+  // Only trades with a listed business have a "by area" page to link to
+  const listed = new Set((await publicListings()).flatMap((l) => l.trades));
+  const areaTrades = TRADES.filter((t) => listed.has(t.slug));
   const pricing = await getPricing();
   const founding = pricing.membership.monthly;
   const showOffer = founding < FOUNDING_OFFER.monthlyWas;
@@ -179,6 +183,15 @@ async function Home() {
             <Link key={t.slug} href={`/search?trade=${t.slug}`} className="l-trade">{t.label}</Link>
           ))}
         </div>
+        {areaTrades.length > 0 && (
+          <div className="area-links">
+            <h3>Browse listed businesses by area</h3>
+            <ul>
+              {areaTrades.map((t) => <li key={t.slug}><Link href={`/find/${t.slug}`}>{tradeLabel(t.slug)} by area</Link></li>)}
+            </ul>
+            <p><Link href="/find">See every trade with listings</Link></p>
+          </div>
+        )}
       </section>
 
       <section className="band how-band" id="how">
