@@ -2,6 +2,12 @@
 
 Newest first. One entry per run.
 
+## 2026-12-15
+- Added the group invite to the foot of the free payment dates calculator at /tools/payment-dates, opening "Chasing a payment or unsure about a pay less notice?". It reuses app/GroupInvite.tsx.
+- Why: subcontractors search for Construction Act payment deadlines and it is the sort of topic they like to talk about, but the page had no invite, only the footer link.
+- Page: https://www.tlgb.co.uk/tools/payment-dates
+- Not yet used: the contractor thanks page (for main contractors, so a weaker fit); a pinned post, welcome message, poll and weekly thread for Ed.
+
 ## 2026-12-14
 - Added a free day rate calculator for subcontractors at /tools/day-rate: pay wanted, yearly costs and paid days in, lowest day rate and rate with a margin out. It ends with the group invite ("How do you price your days?") and is linked from the toolkit, the all pages menu and the sitemap.
 - Why: pricing a day is something subcontractors search for and like to talk about, so it gives a reason to visit and join. The filled-in figures are labelled as examples, not market rates.

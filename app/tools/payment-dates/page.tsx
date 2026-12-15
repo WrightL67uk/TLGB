@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Calculator from './Calculator';
+import GroupInvite from '../../GroupInvite';
 import { getMembership } from '@/lib/membership';
 import '../../resources.css';
 import '../../pay.css';
@@ -37,6 +38,7 @@ export default async function PaymentDatesPage() {
         <li><strong>Late payment interest:</strong> unless the contract gives a substantial remedy of its own, you can claim interest at 8% over the Bank of England reference rate, plus £40, £70 or £100 fixed compensation depending on the size of the debt.</li>
       </ul>
       <p className="muted small">This is general guidance on the law in England and Wales, not legal advice. Scotland has its own Scheme with similar rules. Always check your subcontract: its own payment terms apply if they meet the Act. Get advice before suspending work.</p>
+      <GroupInvite lead="Chasing a payment or unsure about a pay less notice?" />
     </article>
   );
 }
