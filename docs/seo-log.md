@@ -2,6 +2,13 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-15
+- No site change today. The 12 December stop point still stands and nothing new needs fixing, so no filler pages or edits.
+- Checked: new /tools/day-rate page (added 14 December) is live (200), has its own title, description, canonical and structured data, and is in the sitemap. Homepage 200.
+- Search Console, 1 Sep to 15 Dec (includes fresh data): 5 clicks, 186 impressions, average position 34.4 (14 Dec run: 2, 150, 32.9; fresh data moves, so not a trend). Clicks so far: /landscaping-subcontractors 2, homepage 1, /accreditation-help 1, /login 1. Most impressions: /suppliers 52 (position 58.6), /find/surfacing/e 34, one business profile 29. Query "tlgb": 1 click at position 2.
+- Still open for the January review: three /legal pages have short descriptions (left alone as legal pages); vacancy pages still use code-style addresses; /find pages listing one business.
+- Review Search Console in early to mid January 2027.
+
 ## 2026-12-14
 - The homepage linked every trade to the search page (which counts to Google as the single page /search) and had no link to /find or any of the trade by area pages. Added a "Browse listed businesses by area" list under the trade buttons, with a link to /find. The buttons still go to search. Only trades with a listed business are shown.
 - Measure (live homepage): links to trade by area pages, 0 of 34 to 34 of 34; link to /find, 0 to 1. All 35 pages return 200; no sideways scrolling on a 390px phone. Not a ranking or traffic claim.
