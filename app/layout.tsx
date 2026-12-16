@@ -96,6 +96,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <h3>Tools</h3>
                 <Link href="/account/quotes">Estimates</Link>
                 <Link href="/toolkit">Toolkit</Link>
+                <Link href="/tools/day-rate">Day rate calculator</Link>
+                <Link href="/tools/payment-dates">Payment dates calculator</Link>
                 <Link href="/guides">Guides</Link>
                 <Link href="/supply-chains">Supply chain finder</Link>
                 <Link href="/accreditation-help">Accreditation help</Link>
