@@ -2,6 +2,12 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-16
+- The two free calculators (/tools/day-rate and /tools/payment-dates) were only linked from /toolkit, /menu and a few guides. Added both to the Tools column of the site footer.
+- Measure (live crawl of all 364 sitemap pages, before and after): pages linking to /tools/day-rate, 0 to 364; to /tools/payment-dates, 4 to 364. Both calculators still return 200. Not a ranking or traffic claim.
+- Search Console not queried this run. The January review still stands. No filler pages.
+- Commit 1f75837.
+
 ## 2026-12-15
 - No site change today. The 12 December stop point still stands and nothing new needs fixing, so no filler pages or edits.
 - Checked: new /tools/day-rate page (added 14 December) is live (200), has its own title, description, canonical and structured data, and is in the sitemap. Homepage 200.
