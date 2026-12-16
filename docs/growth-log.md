@@ -2,6 +2,26 @@
 
 Newest first. One entry per run.
 
+## 2026-12-16
+- Wrote a pinned welcome post for Ed to paste into the group (no site change). Text below.
+- Why: the group is the place the site now points people to from the homepage, guides and both calculators, but a new member lands on a feed with nothing telling them who is there or what to do. A pinned post that asks for trade and area and ends on one easy question gives a first reason to comment, so the group looks active to the next visitor.
+- Use: post in the group as Ed, pin it to the top (Featured), and welcome each new member under it. Edit the house rules to taste.
+- Not yet used: a poll and a weekly thread idea for Ed; the contractor thanks page.
+
+Text:
+
+Welcome to the TLGB trades group.
+
+This is a free group for UK landscaping, groundworks, groundcare and construction subcontractors. Swap tips, ask what others would do, and hear about work.
+
+To start, say hello in the comments: your trade and the area you cover.
+
+Ask the questions you would ask a mate on site. Pricing, getting paid, kit, finding good gangs, awkward jobs. Keep it straight and civil, no hard selling, and please don't post other people's details without asking them first.
+
+First question: what is the one job you wish you had priced differently?
+
+The group is run by The Little Green Book, a UK directory of checked landscaping and external works trades, tenders and suppliers: tlgb.co.uk
+
 ## 2026-12-15
 - Added the group invite to the foot of the free payment dates calculator at /tools/payment-dates, opening "Chasing a payment or unsure about a pay less notice?". It reuses app/GroupInvite.tsx.
 - Why: subcontractors search for Construction Act payment deadlines and it is the sort of topic they like to talk about, but the page had no invite, only the footer link.
