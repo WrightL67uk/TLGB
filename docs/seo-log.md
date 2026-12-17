@@ -2,6 +2,12 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-17
+- No site change today. The 12 December stop point still stands and nothing new needs fixing, so no filler pages or edits.
+- Checked (live crawl of all 364 sitemap pages): all 200, one H1 each, no duplicate titles or descriptions, structured data on every page, no images without alt text. robots.txt fine, http redirects to https www, unknown addresses return a proper 404.
+- Search Console, 1 Sep to 17 Dec (includes fresh data): 10 clicks, 339 impressions, average position 38.4 (15 Dec run: 5, 186, 34.4; fresh data moves and impressions are growing as more pages are found, so the position is not a trend). "the little green book": 1 click, 3 impressions, average position 13.7. "tlgb": 1 click at position 2.
+- Review Search Console in early to mid January 2027 (see 12 December).
+
 ## 2026-12-16
 - The two free calculators (/tools/day-rate and /tools/payment-dates) were only linked from /toolkit, /menu and a few guides. Added both to the Tools column of the site footer.
 - Measure (live crawl of all 364 sitemap pages, before and after): pages linking to /tools/day-rate, 0 to 364; to /tools/payment-dates, 4 to 364. Both calculators still return 200. Not a ranking or traffic claim.
