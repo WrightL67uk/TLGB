@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { TEMPLATES } from '@/lib/templates';
+import GroupInvite from '../GroupInvite';
 import '../resources.css';
 
 export const metadata = {
@@ -56,6 +57,8 @@ export default function ToolkitPage() {
           {TEMPLATES.map((t) => <Link key={t.slug} href={`/api/templates/${t.slug}`}><h2>{t.title}</h2><p>{t.note}</p></Link>)}
         </div>
       </section>
+
+      <GroupInvite lead="Using the calculators and templates?" />
     </div>
   );
 }

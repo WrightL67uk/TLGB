@@ -2,6 +2,12 @@
 
 Newest first. One entry per run.
 
+## 2026-12-17
+- Added the group invite to the foot of the Toolkit (/toolkit, opening "Using the calculators and templates?") and the Guides index (/guides, opening "Got a question the guides do not answer?"). Both reuse app/GroupInvite.tsx.
+- Why: these are the two hub pages a subcontractor lands on after a calculator or guide, and neither had an invite in the page itself, only the footer link.
+- Pages: https://www.tlgb.co.uk/toolkit and https://www.tlgb.co.uk/guides
+- Not yet used: the contractor thanks page; a poll and weekly thread for Ed.
+
 ## 2026-12-16
 - Wrote a pinned welcome post for Ed to paste into the group (no site change). Text below.
 - Why: the group is the place the site now points people to from the homepage, guides and both calculators, but a new member lands on a feed with nothing telling them who is there or what to do. A pinned post that asks for trade and area and ends on one easy question gives a first reason to comment, so the group looks active to the next visitor.

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { HOW_TOS, GROUPS } from '@/lib/howTo';
+import GroupInvite from '../GroupInvite';
 import '../resources.css';
 
 export const metadata = {
@@ -22,6 +23,8 @@ export default function GuidesPage() {
     <div>
       <h1>Guides</h1>
       <p className="lead">How to use every part of the site, and straight answers on finding work, winning it and getting paid. Tools and templates are in the <Link href="/toolkit">Toolkit</Link>.</p>
+
+      <GroupInvite lead="Got a question the guides do not answer?" />
 
       {GROUPS.map((g) => (
         <section key={g.key} style={{ marginBottom: 28 }}>
