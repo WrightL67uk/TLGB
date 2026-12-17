@@ -3,10 +3,12 @@
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
 ## 2026-12-17
-- No site change today. The 12 December stop point still stands and nothing new needs fixing, so no filler pages or edits.
-- Checked (live crawl of all 364 sitemap pages): all 200, one H1 each, no duplicate titles or descriptions, structured data on every page, no images without alt text. robots.txt fine, http redirects to https www, unknown addresses return a proper 404.
-- Search Console, 1 Sep to 17 Dec (includes fresh data): 10 clicks, 339 impressions, average position 38.4 (15 Dec run: 5, 186, 34.4; fresh data moves and impressions are growing as more pages are found, so the position is not a trend). "the little green book": 1 click, 3 impressions, average position 13.7. "tlgb": 1 click at position 2.
-- Review Search Console in early to mid January 2027 (see 12 December).
+- Added a new guide, /guides/landscaping-insurance ("Insurance for landscapers: what cover you need"): public liability, employers liability, professional indemnity, tools and plant, what clients ask to see, six FAQs, Article and breadcrumb data. Why: Search Console shows insurance searches reaching us ("landscape architecture insurance" 13 impressions at position 17, "landscape architect insurance" 7, "ecologists insurance" 2, "landscape contractors insurance services" 7) and landing on trade guides that said little about insurance. Linked from /guides, from every trade guide (/trades/<trade>) and added to the sitemap. General guidance only, says it is not insurance advice, and the Verified claim matches the site's existing wording.
+- Measure (sitemap and code): sitemap pages 364 to 365; pages about insurance cover as a topic 0 to 1; internal links to the new guide, 0 to 1 + every trade guide + /guides. Not a ranking or traffic claim.
+- Health check before the change (live crawl of 364 pages): all 200, one H1 each, no duplicate titles or descriptions, structured data everywhere, no images missing alt text.
+- Search Console, 1 Sep to 17 Dec (includes fresh data): 10 clicks, 339 impressions, average position 38.4 (15 Dec run: 5, 186, 34.4; fresh data moves, so not a trend). "the little green book": 1 click, 3 impressions, position 13.7.
+- Ed asked for a change every run, so the "no filler" stop point is relaxed: each run should still add something genuinely useful, driven by Search Console queries.
+- Ideas for later: guides for other queries Google already shows us ("biodiversity consultants" at /trades/ecology, position 38; "find subcontractors online" at /supply-chains, position 52; "contractor guides" at /guides, position 65).
 
 ## 2026-12-16
 - The two free calculators (/tools/day-rate and /tools/payment-dates) were only linked from /toolkit, /menu and a few guides. Added both to the Tools column of the site footer.
