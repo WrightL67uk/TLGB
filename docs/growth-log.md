@@ -2,6 +2,25 @@
 
 Newest first. One entry per run.
 
+## 2026-12-18
+- Wrote a poll and a weekly thread idea for Ed to paste into the group (no site change). Text below.
+- Why: the site now has the invite on nearly every page a subcontractor lands on (homepage, trades, guides, toolkit, both calculators, looking for work, join thanks page), so more site placements would be filler. What the group lacks is things to answer. A one tap poll is the easiest first comment, and a repeating weekly thread gives members a reason to come back and gives the group a regular rhythm.
+- Use: post the poll as Ed this week (after the pinned welcome post from 16 December). Start the thread next Monday and repeat it each week, pinning the newest one. If a poll or thread is quiet, say what you would do yourself in the comments first.
+- Not yet used: a short invite line for an email signature; a post for the TLGB Facebook page or LinkedIn.
+
+Poll (ask as a Facebook poll in the group, people can add options):
+Payment on your last three jobs: how long did you wait after invoicing?
+- Paid inside 30 days
+- 30 to 45 days
+- 45 to 60 days
+- Over 60 days
+- Still waiting on something
+(Then in the comments: "If you were paid late, did you chase it, and what worked?")
+
+Weekly thread (Monday, same title each week so it is easy to find):
+Monday work check: who has gaps in the diary and who needs a hand?
+Reply with your trade, your area and what you have free, or what you need. Keep it to one reply each. Not an advert for your company, just what you can take on or what you are after. No personal phone numbers or addresses of other people, please.
+
 ## 2026-12-17
 - Added the group invite to the foot of the Toolkit (/toolkit, opening "Using the calculators and templates?") and the Guides index (/guides, opening "Got a question the guides do not answer?"). Both reuse app/GroupInvite.tsx.
 - Why: these are the two hub pages a subcontractor lands on after a calculator or guide, and neither had an invite in the page itself, only the footer link.
