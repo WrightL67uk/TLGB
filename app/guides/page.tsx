@@ -16,6 +16,7 @@ const KNOW_HOW = [
   { href: '/guides/what-a-pqq-asks-for', title: 'What a PQQ asks for', text: 'Section by section, and the evidence to have ready.' },
   { href: '/guides/winning-tenders', title: 'Winning tenders and PQQs', text: 'Prequalification, pricing to win and getting onto contractors’ approved lists.' },
   { href: '/guides/landscaping-insurance', title: 'Insurance for landscapers', text: 'Public liability, employers liability and professional indemnity, and what clients ask to see.' },
+  { href: '/guides/biodiversity-net-gain', title: 'Biodiversity net gain', text: 'What the 10% rule means in England, who does what, and what to ask an ecologist.' },
   { href: '/guides/retention-ban', title: 'The retention ban', text: 'Where the law has got to, when it could start and what to do now.' },
 ];
 
