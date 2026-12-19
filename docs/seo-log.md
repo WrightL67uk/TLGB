@@ -2,6 +2,12 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-19 (asked for by Ed: articles hub)
+- Built the articles hub: /articles and /articles/<slug>, with title, description, canonical, Article and breadcrumb data (author, published and updated dates). Articles live in lib/articles.ts (newest first). The hub, its sitemap entry and the footer link stay hidden until the first article is added, so Google never sees an empty page.
+- Addresses are flat and carry no date or category, so an article can be updated or re-filed without breaking its link.
+- Ed will supply the first two (his LinkedIn pieces). Do not write filler articles. When articles exist, link each one to the relevant guides and /find pages, and keep to the no filler rule.
+- Measure: not applicable yet (no articles live).
+
 ## 2026-12-19
 - Added a new guide, /guides/choosing-a-landscaping-subcontractor ("How to find and check a landscaping subcontractor"): scope, finding the right trade, evidence to ask for, comparing quotes, warning signs, six FAQs, Article and breadcrumb data. Why: Search Console shows hirer searches landing on pages not built for them ("find subcontractors online" 10 impressions at /supply-chains, position 52; "how to find good subcontractors" at /guides, position 89; "how to choose a landscaper" at a trade guide, position 12). General guidance only; the Verified wording matches the site's existing text.
 - Linked from /guides, every trade guide (/trades/<trade>), /supply-chains, /landscaping-subcontractors, and added to the sitemap.

@@ -7,6 +7,7 @@ import { currentRole } from '@/lib/roles';
 import SupportWidget from './SupportWidget';
 import Analytics from './Analytics';
 import UsageBeacon from './UsageBeacon';
+import { ARTICLES } from '@/lib/articles';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -99,6 +100,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/tools/day-rate">Day rate calculator</Link>
                 <Link href="/tools/payment-dates">Payment dates calculator</Link>
                 <Link href="/guides">Guides</Link>
+                {ARTICLES.length > 0 && <Link href="/articles">Articles</Link>}
                 <Link href="/supply-chains">Supply chain finder</Link>
                 <Link href="/accreditation-help">Accreditation help</Link>
                 <Link href="/tour">See how it works</Link>

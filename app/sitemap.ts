@@ -10,6 +10,7 @@ import { TRADES } from '@/lib/config';
 import { TRADE_INFO } from '@/lib/tradeInfo';
 import { LEAD_REGIONS } from '@/lib/regions';
 import { liveSuppliers, openTypes } from '@/lib/supplierTypes';
+import { ARTICLES } from '@/lib/articles';
 
 export const revalidate = 3600;
 
@@ -28,6 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...TRADES.filter((t) => TRADE_INFO[t.slug]).map((t) => ({ url: `${base}/trades/${t.slug}` })),
     ...ADVICE.map((a) => ({ url: `${base}/advice/${a.slug}` })),
     ...HOW_TOS.map((h) => ({ url: `${base}/guides/${h.slug}` })),
+    ...(ARTICLES.length > 0 ? [{ url: `${base}/articles` }] : []),
+    ...ARTICLES.map((a) => ({ url: `${base}/articles/${a.slug}`, lastModified: new Date(`${a.updated ?? a.published}T12:00:00Z`) })),
     ...LEAD_REGIONS.map((r) => ({ url: `${base}/tenders/in/${r.slug}` })),
     ...LEGAL_PAGES.map((l) => ({ url: `${base}/legal/${l.slug}` })),
   ];
