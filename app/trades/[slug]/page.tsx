@@ -78,6 +78,7 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
       <h2>How The Little Green Book vets {plural}</h2>
       <p>Businesses marked <strong>Verified</strong> have had their company details, public liability insurance and accreditations checked by us before they were listed. The badge drops off if insurance runs out. Listings we have not checked say so on the page.</p>
       <p>Not sure what cover to ask for? Read <Link href="/guides/landscaping-insurance">insurance for landscapers: what cover you need</Link>.</p>
+      <p>Hiring for a job? Read <Link href="/guides/choosing-a-landscaping-subcontractor">how to find and check a landscaping subcontractor</Link>.</p>
       {(slug === 'ecology' || slug === 'landscape-architect' || slug === 'landscaper' || slug === 'landscape-designer') && (
         <p>Working on a planning application? Read <Link href="/guides/biodiversity-net-gain">biodiversity net gain: a guide for landscapers</Link>.</p>
       )}

@@ -2,6 +2,13 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-19
+- Added a new guide, /guides/choosing-a-landscaping-subcontractor ("How to find and check a landscaping subcontractor"): scope, finding the right trade, evidence to ask for, comparing quotes, warning signs, six FAQs, Article and breadcrumb data. Why: Search Console shows hirer searches landing on pages not built for them ("find subcontractors online" 10 impressions at /supply-chains, position 52; "how to find good subcontractors" at /guides, position 89; "how to choose a landscaper" at a trade guide, position 12). General guidance only; the Verified wording matches the site's existing text.
+- Linked from /guides, every trade guide (/trades/<trade>), /supply-chains, /landscaping-subcontractors, and added to the sitemap.
+- Measure (sitemap and code): sitemap pages 366 to 367; pages about choosing and checking a subcontractor as a topic 0 to 1; internal links to the new guide 0 to 4 page types (guides index, all trade guides, /supply-chains, /landscaping-subcontractors). Not a ranking or traffic claim.
+- Search Console, 1 Sep to 19 Dec (includes fresh data): 11 clicks, 545 impressions, average position 40.6 (18 Dec run: 11, 444, 40.7; fresh data moves, so not a trend).
+- Ideas for later: pest control queries (/trades/pest-control); "hoggin suppliers" at /suppliers (position 37); "construction product sourcing service" at /supply-chains (position 94).
+
 ## 2026-12-18
 - Added a new guide, /guides/biodiversity-net-gain ("Biodiversity net gain: a guide for landscapers"): what the 10% gain rule means in England, step by step process, what landscapers are asked to deliver, when an ecologist is needed, what to check when hiring a consultant, six FAQs, Article and breadcrumb data. Why: Search Console shows "biodiversity consultants" reaching /trades/ecology at position 38.5, a page that said nothing about the rule. General guidance only, says it is not planning or legal advice, notes it is an English rule, and the Verified wording matches the site's existing text.
 - Linked from /guides, from the ecology, landscape architect, landscaper and landscape designer trade guides, and added to the sitemap.

@@ -44,7 +44,7 @@ export default function Page() {
         {
           h: 'For main contractors and housebuilders',
           p: ['Open a free contractor account to find and check subcontractors, and post packages of work for them to price.'],
-          list: [{ href: '/contractors/join', text: 'Open a free contractor account' }, { href: '/jobs', text: 'See the packages main contractors have posted' }],
+          list: [{ href: '/contractors/join', text: 'Open a free contractor account' }, { href: '/jobs', text: 'See the packages main contractors have posted' }, { href: '/guides/choosing-a-landscaping-subcontractor', text: 'How to find and check a subcontractor' }],
         },
         {
           h: 'For subcontractors',

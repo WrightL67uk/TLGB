@@ -118,7 +118,7 @@ function MembersOnly({ loggedIn, approved, unpaidId, upgradeId, pricing }: { log
           </section>
         );
       })}
-      <p>Free reading: <Link href="/guides/winning-tenders">winning tenders and PQQs</Link>.</p>
+      <p>Free reading: <Link href="/guides/winning-tenders">winning tenders and PQQs</Link>. Hiring instead? See <Link href="/guides/choosing-a-landscaping-subcontractor">how to find and check a subcontractor</Link>.</p>
     </div>
   );
 }
