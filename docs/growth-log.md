@@ -2,6 +2,24 @@
 
 Newest first. One entry per run.
 
+## 2026-12-19
+- Wrote a short email signature invite and a post for the TLGB Facebook page and LinkedIn for Ed to paste (no site change). Text below.
+- Why: the site already carries the invite on nearly every page a subcontractor lands on, and the group has a welcome post, a poll and a weekly thread. The remaining gap is reaching people who are not on the site yet. Ed already emails trades and contractors, so a one line signature invite costs nothing and reaches them every time. A page or LinkedIn post tells people who already follow TLGB that the group exists.
+- Use: add the signature line to Ed's email signature (swap the link text if his email app does not support links, the plain address works). Post the page or LinkedIn text once, pin it on the page, and repeat it in a month with a fresh question. Add a real, recent group question where it says so.
+- Not yet used: nothing else on the list is outstanding. Ideas for later: a monthly "best answer" post that names members who gave a useful reply (only with their say so), or a QR code on printed handouts if Ed has any.
+
+Email signature (one line):
+Free UK trades group for landscaping, groundworks and groundcare subcontractors: facebook.com/groups/tlgbtrades
+
+Facebook page or LinkedIn post:
+We run a free group for UK landscaping, groundworks, groundcare and construction subcontractors.
+
+No hard selling. It is a place to ask what others would do on an awkward job, how to price a day, how to get paid on time, and to hear about work.
+
+If you are on the tools or run a gang, you are welcome. Join here: https://www.facebook.com/groups/tlgbtrades
+
+The group is run by The Little Green Book, a UK directory of checked landscaping and external works trades, tenders and suppliers: tlgb.co.uk
+
 ## 2026-12-18
 - Wrote a poll and a weekly thread idea for Ed to paste into the group (no site change). Text below.
 - Why: the site now has the invite on nearly every page a subcontractor lands on (homepage, trades, guides, toolkit, both calculators, looking for work, join thanks page), so more site placements would be filler. What the group lacks is things to answer. A one tap poll is the easiest first comment, and a repeating weekly thread gives members a reason to come back and gives the group a regular rhythm.
