@@ -4,6 +4,7 @@ import GroupInvite from '../GroupInvite';
 import '../resources.css';
 
 export const metadata = {
+  alternates: { canonical: '/toolkit' },
   title: 'Toolkit | The Little Green Book',
   description: 'Tools for landscaping and external works businesses: get estimates from suppliers, payment date calculator, supply chain finder, document signing, accreditation help and Word templates.',
 };

@@ -17,7 +17,7 @@ export const revalidate = 3600;
 const STATIC = [
   '/', '/search', '/tenders', '/leads', '/jobs', '/recruitment', '/looking-for-work', '/suppliers', '/suppliers/join',
   '/help-hub', '/partners/perennial', '/landscaping-subcontractors', '/groundworks-subcontractors', '/guides', '/guides/finding-leads', '/guides/retention-ban', '/guides/winning-tenders', '/guides/get-on-a-tier-1-supply-chain', '/guides/chas-smas-constructionline', '/guides/what-a-pqq-asks-for', '/guides/landscaping-insurance', '/guides/biodiversity-net-gain', '/guides/choosing-a-landscaping-subcontractor', '/guides/hoggin', '/guides/pest-control', '/guides/choosing-a-landscaping-supplier', '/trades',
-  '/find', '/advice', '/newsletter', '/accreditation-help', '/contact', '/supply-chains', '/contractors', '/contractors/join', '/join', '/tour', '/tools/payment-dates', '/tools/day-rate', '/christmas-tree-carbon', '/legal',
+  '/find', '/homeowners', '/toolkit', '/advice', '/newsletter', '/accreditation-help', '/contact', '/supply-chains', '/contractors', '/contractors/join', '/join', '/tour', '/tools/payment-dates', '/tools/day-rate', '/christmas-tree-carbon', '/legal',
 ];
 
 /** Tells Google which pages exist: public pages, guides, approved listings and live vacancies. */

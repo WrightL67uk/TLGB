@@ -2,6 +2,12 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-20 (fourth run)
+- Technical fix: /homeowners (the page for people hiring a landscaper for their home) and /toolkit were public and indexable but missing from the sitemap and had no canonical tag. Added both to the sitemap and gave each a canonical.
+- Measure (sitemap and code): sitemap pages 370 to 372; public pages with metadata but no canonical among these 2, 2 to 0. Not a ranking or traffic claim.
+- Search Console not queried this run (no access from this session).
+- Left alone: /coverage (map page, thin), /menu, /stuck, /seeker. Review Search Console in January.
+
 ## 2026-12-20 (third run)
 - Added a new guide, /guides/choosing-a-landscaping-supplier ("How to choose a landscaping supplier: what to ask before you order"): working out what you need, finding suppliers that deliver to you, what to ask every supplier, comparing quotes like for like, delivery day checks, six FAQs, Article and breadcrumb data. Why: Search Console showed many local "landscaping suppliers <town>" queries reaching /suppliers (for example Rickmansworth, position 66), a directory page with no guidance for buyers. General guidance only, no prices or invented figures.
 - Linked from /guides, /suppliers, every supplier product page (/suppliers/type/<type>), the landscaper, hard landscaping, groundworks, landscape designer and grounds maintenance trade guides; added to the sitemap.

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import '../resources.css';
 
 export const metadata = {
+  alternates: { canonical: '/homeowners' },
   title: 'Find a landscaper or gardener for your home | The Little Green Book',
   description: 'Search checked landscapers, gardeners, groundworkers and suppliers that work for homeowners. Free to search.',
 };
