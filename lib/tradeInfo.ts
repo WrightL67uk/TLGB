@@ -6,6 +6,7 @@ export type TradeInfo = {
   jobs: string[];    // typical work
   checks: string[];  // qualifications, accreditations and licences worth asking for
   ask: string;       // the one question a buyer should ask before appointing
+  insurance?: string[]; // optional short paragraphs on the cover clients usually expect (general guidance only)
 };
 
 export const TRADE_INFO: Record<string, TradeInfo> = {
@@ -20,12 +21,14 @@ export const TRADE_INFO: Record<string, TradeInfo> = {
     jobs: ['Planning application landscape drawings', 'Planting and hard landscape design', 'Tender packages and specifications', 'Site inspections during construction'],
     checks: ['Chartered membership of the Landscape Institute (CMLI)', 'Professional indemnity insurance', 'Public liability insurance', 'Examples of built schemes of a similar scale'],
     ask: 'Are you a chartered member of the Landscape Institute, and what level of professional indemnity cover do you hold?',
+    insurance: ['Landscape architects give design advice that clients and contractors build from, so most appointments ask for professional indemnity insurance. It covers a claim that your advice, drawings or specification caused a loss. Public liability does not cover that, and it is usually asked for as well, for injury or damage caused on a site visit.', 'Clients often ask to see the certificate, the limit of cover and how long the cover continues after the work ends. Ask a broker to confirm the policy matches the type of work you do. This is general guidance, not insurance advice.'],
   },
   'landscape-designer': {
     does: 'Garden and landscape designers create garden designs and planting plans, mostly for homes and small commercial sites.',
     jobs: ['Garden design and layout plans', 'Planting plans', 'Design and build projects', 'Project management of the build'],
     checks: ['Society of Garden Designers membership or a recognised design qualification', 'Professional indemnity insurance', 'Public liability insurance', 'A portfolio of built gardens'],
     ask: 'Do you charge a fixed design fee, and does it include a planting plan and site visits during the build?',
+    insurance: ['Garden designers who produce plans, planting schemes or specifications are giving advice that others rely on, so clients often ask for professional indemnity insurance. It covers a claim that a design or specification caused a loss. Public liability does not cover that, and is usually asked for as well, particularly if you visit sites or manage the build.', 'Ask to see the certificate and check the limit of cover and the dates. A broker can confirm the policy suits the work you do. This is general guidance, not insurance advice.'],
   },
   arborist: {
     does: 'Arborists and tree surgeons climb, prune, fell and care for trees, and advise on tree health and safety.',
@@ -170,12 +173,14 @@ export const TRADE_INFO: Record<string, TradeInfo> = {
     jobs: ['Preliminary ecological appraisals', 'Protected species surveys', 'Biodiversity net gain assessments', 'Habitat management plans'],
     checks: ['Membership of CIEEM', 'Licences from Natural England for protected species work where needed', 'Professional indemnity insurance', 'Reports that planning authorities accept'],
     ask: 'Are the surveys carried out in the correct season, and will the report be accepted by the planning authority?',
+    insurance: ['Surveys and reports that clients and planning authorities rely on are advice, so professional indemnity insurance is the cover most clients ask an ecologist for, usually alongside public liability for work on site. Ask to see the certificate, the limit of cover and the dates.', 'A broker can confirm that the policy covers the kind of reports the consultant writes. This is general guidance, not insurance advice.'],
   },
   'arb-consultant': {
     does: 'Arboricultural consultants survey trees and write reports for planning, safety and development projects.',
     jobs: ['Tree surveys to BS 5837', 'Arboricultural impact assessments', 'Tree protection plans', 'Tree risk assessments'],
     checks: ['Membership of the Arboricultural Association or Institute of Chartered Foresters', 'Professional indemnity insurance', 'Competence with BS 5837 for development sites', 'Reports accepted by local authorities'],
     ask: 'Will the report follow BS 5837, and have you worked with this planning authority before?',
+    insurance: ['Tree reports are advice that clients and local authorities rely on, so professional indemnity insurance is the cover most clients ask an arboricultural consultant for, usually alongside public liability for site visits. Ask to see the certificate, the limit of cover and the dates.', 'A broker can confirm that the policy covers the reports being written. This is general guidance, not insurance advice.'],
   },
   surveying: {
     does: 'Land and topographical surveyors measure sites and produce accurate drawings and models for design and construction.',

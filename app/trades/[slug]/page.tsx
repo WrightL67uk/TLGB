@@ -28,14 +28,26 @@ const SUPPLIES: Record<string, [string, string][]> = {
 };
 export const generateStaticParams = () => TRADES.filter((t) => TRADE_INFO[t.slug]).map((t) => ({ slug: t.slug }));
 
+/** Pages Google already shows for insurance searches get wording that says so. Each title is 60 characters or fewer and each description 160 or fewer. */
+const INSURANCE_TITLE: Record<string, string> = {
+  'landscape-architect': 'Landscape architects: insurance and what to check | TLGB',
+  'landscape-designer': 'Garden designers: insurance and what to check | TLGB',
+  ecology: 'Ecologists: insurance and what to check | TLGB',
+};
+const INSURANCE_DESC: Record<string, string> = {
+  'landscape-architect': 'Landscape architect insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint.',
+  'landscape-designer': 'Garden designer insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint.',
+  ecology: 'Ecologist insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint an ecologist.',
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const info = TRADE_INFO[slug];
   if (!info) return { title: 'Not found | The Little Green Book', robots: { index: false } };
   const full = tradePluralCap(slug);
   return {
-    title: pageTitle(`${full}: what they do and what to check`, `${full}: what to check`, `${tradeShort(slug, full)}: what to check`),
-    description: pageDescription(info.does, 'What to ask for, which accreditations matter, and how to find a vetted one.', 'What to check before you hire.'),
+    title: INSURANCE_TITLE[slug] ?? pageTitle(`${full}: what they do and what to check`, `${full}: what to check`, `${tradeShort(slug, full)}: what to check`),
+    description: INSURANCE_DESC[slug] ?? pageDescription(info.does, 'What to ask for, which accreditations matter, and how to find a vetted one.', 'What to check before you hire.'),
     alternates: { canonical: `/trades/${slug}` },
   };
 }
@@ -74,6 +86,14 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
       <h2>What to check before you appoint</h2>
       <ul>{info.checks.map((c) => <li key={c}>{c}</li>)}</ul>
       <p><strong>One question to ask:</strong> {info.ask}</p>
+
+      {info.insurance && (
+        <>
+          <h2>Insurance for {plural}</h2>
+          {info.insurance.map((t) => <p key={t}>{t}</p>)}
+          <p>For the full picture, read <Link href="/guides/landscaping-insurance">insurance for landscapers: what cover you need</Link>.</p>
+        </>
+      )}
 
       <h2>How The Little Green Book vets {plural}</h2>
       <p>Businesses marked <strong>Verified</strong> have had their company details, public liability insurance and accreditations checked by us before they were listed. The badge drops off if insurance runs out. Listings we have not checked say so on the page.</p>
