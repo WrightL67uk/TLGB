@@ -2,6 +2,13 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-20 (second run)
+- Added a new guide, /guides/pest-control ("Pest control for grounds and building sites: how to choose a pest controller"): common pests, signs, why rodents matter on site, what to check and ask a pest controller, wildlife and the law, cutting the risk, six FAQs, Article and breadcrumb data. Why: Search Console showed "pest controller" queries reaching /trades/pest-control at positions 52 to 88, a page with only a short checklist. General guidance only, no prices or invented figures, says it is not legal or health advice.
+- Linked from /guides, and from the pest control, waste and muckaway, biohazard cleaning, grounds maintenance and groundworks trade guides; added to the sitemap.
+- Measure (sitemap and code): sitemap pages 368 to 369; pages about pest control as a topic beyond the trade checklist 0 to 1; internal links to the new guide 0 to 6 pages (guides index and five trade guides). Not a ranking or traffic claim.
+- Search Console not queried this run (no access from this session).
+- Ideas for later: "construction product sourcing service" at /supply-chains (position 94); local "landscaping suppliers <town>" queries at /suppliers.
+
 ## 2026-12-20
 - Added a new guide, /guides/hoggin ("Hoggin: what it is, where to use it and what to ask a supplier"): what hoggin is, where it is used, how it is laid in outline, limits, what to ask a supplier, six FAQs, Article and breadcrumb data. Why: Search Console showed "hoggin suppliers" reaching /suppliers at position 37 with no page about hoggin anywhere on the site. General guidance only, no prices or invented figures, and it tells readers to follow their specification and the supplier's advice.
 - Linked from /guides, the topsoil and aggregates supplier page, the landscaper, hard landscaping and groundworks trade guides, and added to the sitemap.
