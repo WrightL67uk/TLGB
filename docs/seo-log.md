@@ -2,6 +2,12 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-20 (fifth run)
+- Technical fix: /search?trade=<trade> pages were being shown by Google for queries such as "greenhouse consultants" (11 impressions, position 39), "garden consulting services" (10, position 71) and "horticulture consulting services" (5, position 77), but they are only a search form and each canonicalised to /search. They now canonicalise to the matching trade guide (/trades/<trade>), which has real content. Searches that include a postcode are now noindex (follow kept), so personal result pages stay out of Google.
+- Measure (code): search URLs with a trade that point to a trade guide, 0 to every trade with a guide (TRADE_INFO); postcode search pages indexable, yes to no. Not a ranking or traffic claim.
+- Search Console, 1 Sep to 20 Dec (queries with 3 or more impressions): top targets still open are "local landscaping supplier" (27, position 63) and "landscape contractors uk" (30 across two queries, positions 26 to 35, /landscaping-subcontractors).
+- Ideas for later: strengthen /landscaping-subcontractors for "landscape contractors uk"; "construction product sourcing service" at /supply-chains (position 92); January review.
+
 ## 2026-12-20 (fourth run)
 - Technical fix: /homeowners (the page for people hiring a landscaper for their home) and /toolkit were public and indexable but missing from the sitemap and had no canonical tag. Added both to the sitemap and gave each a canonical.
 - Measure (sitemap and code): sitemap pages 370 to 372; public pages with metadata but no canonical among these 2, 2 to 0. Not a ranking or traffic claim.

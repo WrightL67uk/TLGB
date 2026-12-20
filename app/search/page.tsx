@@ -1,5 +1,7 @@
 import { businessPath } from '@/lib/businessUrl';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { TRADE_INFO } from '@/lib/tradeInfo';
 import { db, photoUrl } from '@/lib/supabase';
 import { UNVERIFIED_TEXT } from '@/lib/membership';
 import { lookupPostcode } from '@/lib/postcodes';
@@ -16,7 +18,21 @@ type Result = {
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
-export const metadata = { title: 'Search trades | The Little Green Book', alternates: { canonical: '/search' } };
+/**
+ * A search for one trade is a filter, not a page of its own. Point Google at the trade guide for that trade
+ * (which has real content), and keep searches that include a postcode out of the index.
+ */
+export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
+  const sp = await searchParams;
+  const trade = typeof sp.trade === 'string' ? sp.trade : '';
+  const hasPostcode = typeof sp.postcode === 'string' && sp.postcode !== '';
+  const guide = trade && TRADE_INFO[trade] ? `/trades/${trade}` : '/search';
+  return {
+    title: 'Search trades | The Little Green Book',
+    alternates: { canonical: guide },
+    ...(hasPostcode ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 export default async function Search({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
