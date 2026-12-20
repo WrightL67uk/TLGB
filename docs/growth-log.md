@@ -2,6 +2,24 @@
 
 Newest first. One entry per run.
 
+## 2026-12-20
+- Wrote the group "About" description and three membership questions for Ed to paste into the group settings (no site change). Text below.
+- Why: the About box is the first thing a trade reads on the group page before deciding to join, and the membership questions are what stop spam and chancers while keeping real trades coming in. Nothing in the group copy so far covers either. It claims nothing about member numbers or activity.
+- Use: Facebook group, Settings, then "Description" for the About text and "Membership questions" for the three questions. Turn on "Require admins to approve" if it is not already on, and approve anyone who answers the questions sensibly.
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any.
+
+About text:
+A free group for UK landscaping, groundworks, groundcare and construction subcontractors and gangs.
+
+Ask what others would do on an awkward job, how to price a day, how to get paid on time, what kit is worth buying, and hear about work. Straight talk, no hard selling, and please do not post other people's details without asking them first.
+
+Run by The Little Green Book, a UK directory of checked landscaping and external works trades, tenders and suppliers: tlgb.co.uk
+
+Membership questions:
+1. What is your trade (for example groundworker, landscaper, paving, fencing, groundcare)?
+2. Which area of the UK do you mainly work in?
+3. Do you agree to keep it civil and not to post adverts without asking an admin first? (Yes or no)
+
 ## 2026-12-19
 - Wrote a short email signature invite and a post for the TLGB Facebook page and LinkedIn for Ed to paste (no site change). Text below.
 - Why: the site already carries the invite on nearly every page a subcontractor lands on, and the group has a welcome post, a poll and a weekly thread. The remaining gap is reaching people who are not on the site yet. Ed already emails trades and contractors, so a one line signature invite costs nothing and reaches them every time. A page or LinkedIn post tells people who already follow TLGB that the group exists.
