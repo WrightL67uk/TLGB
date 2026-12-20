@@ -81,6 +81,7 @@ export default async function SupplierTypePage({ params }: { params: Promise<{ t
       <h2>Before you order</h2>
       <ul>{t.ask.map((a) => <li key={a}>{a}</li>)}</ul>
       {t.slug === 'topsoil-and-aggregates' && <p>Ordering hoggin for a path or drive? Read <Link href="/guides/hoggin">what hoggin is and what to ask a supplier</Link>.</p>}
+      <p>Comparing suppliers? Read <Link href="/guides/choosing-a-landscaping-supplier">how to choose a landscaping supplier</Link>.</p>
       <p>To find suppliers that reach your site, <Link href="/suppliers">search the supplier directory by postcode</Link>.</p>
 
       <h2>Other products</h2>

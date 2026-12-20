@@ -125,6 +125,8 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
         </p>
       )}
 
+      <p className="small muted">Not sure what to ask? Read <Link href="/guides/choosing-a-landscaping-supplier">how to choose a landscaping supplier</Link>.</p>
+
       <form className="res-filters" method="get" action="/suppliers">
         <label>What do you need?
           <select name="category" defaultValue={category}>

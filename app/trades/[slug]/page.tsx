@@ -82,6 +82,9 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
       {(slug === 'ecology' || slug === 'landscape-architect' || slug === 'landscaper' || slug === 'landscape-designer') && (
         <p>Working on a planning application? Read <Link href="/guides/biodiversity-net-gain">biodiversity net gain: a guide for landscapers</Link>.</p>
       )}
+      {(slug === 'landscaper' || slug === 'hard-landscaping' || slug === 'groundworks' || slug === 'landscape-designer' || slug === 'grounds-maintenance') && (
+        <p>Buying materials or plants? Read <Link href="/guides/choosing-a-landscaping-supplier">how to choose a landscaping supplier</Link>.</p>
+      )}
       {(slug === 'landscaper' || slug === 'hard-landscaping' || slug === 'groundworks') && (
         <p>Laying a path or drive? Read <Link href="/guides/hoggin">hoggin: what it is and what to ask a supplier</Link>.</p>
       )}

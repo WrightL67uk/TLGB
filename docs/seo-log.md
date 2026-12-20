@@ -2,6 +2,13 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-20 (third run)
+- Added a new guide, /guides/choosing-a-landscaping-supplier ("How to choose a landscaping supplier: what to ask before you order"): working out what you need, finding suppliers that deliver to you, what to ask every supplier, comparing quotes like for like, delivery day checks, six FAQs, Article and breadcrumb data. Why: Search Console showed many local "landscaping suppliers <town>" queries reaching /suppliers (for example Rickmansworth, position 66), a directory page with no guidance for buyers. General guidance only, no prices or invented figures.
+- Linked from /guides, /suppliers, every supplier product page (/suppliers/type/<type>), the landscaper, hard landscaping, groundworks, landscape designer and grounds maintenance trade guides; added to the sitemap.
+- Measure (sitemap and code): sitemap pages 369 to 370; pages about choosing a supplier as a topic 0 to 1; internal links to the new guide 0 to 4 page types (guides index, /suppliers, all supplier product pages, five trade guides). Not a ranking or traffic claim.
+- Search Console not queried this run (no access from this session).
+- Ideas for later: "construction product sourcing service" at /supply-chains (position 94, members-only page); January review of Search Console.
+
 ## 2026-12-20 (second run)
 - Added a new guide, /guides/pest-control ("Pest control for grounds and building sites: how to choose a pest controller"): common pests, signs, why rodents matter on site, what to check and ask a pest controller, wildlife and the law, cutting the risk, six FAQs, Article and breadcrumb data. Why: Search Console showed "pest controller" queries reaching /trades/pest-control at positions 52 to 88, a page with only a short checklist. General guidance only, no prices or invented figures, says it is not legal or health advice.
 - Linked from /guides, and from the pest control, waste and muckaway, biohazard cleaning, grounds maintenance and groundworks trade guides; added to the sitemap.
