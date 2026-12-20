@@ -2,6 +2,13 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-20
+- Added a new guide, /guides/hoggin ("Hoggin: what it is, where to use it and what to ask a supplier"): what hoggin is, where it is used, how it is laid in outline, limits, what to ask a supplier, six FAQs, Article and breadcrumb data. Why: Search Console showed "hoggin suppliers" reaching /suppliers at position 37 with no page about hoggin anywhere on the site. General guidance only, no prices or invented figures, and it tells readers to follow their specification and the supplier's advice.
+- Linked from /guides, the topsoil and aggregates supplier page, the landscaper, hard landscaping and groundworks trade guides, and added to the sitemap.
+- Measure (sitemap and code): sitemap pages 367 to 368; pages about hoggin as a topic 0 to 1; internal links to the new guide 0 to 5 pages (guides index, aggregates page, three trade guides). Not a ranking or traffic claim.
+- Search Console not queried this run (no access from this session).
+- Ideas for later: pest control queries (/trades/pest-control); "construction product sourcing service" at /supply-chains (position 94).
+
 ## 2026-12-19 (asked for by Ed: articles hub)
 - Built the articles hub: /articles and /articles/<slug>, with title, description, canonical, Article and breadcrumb data (author, published and updated dates). Articles live in lib/articles.ts (newest first). The hub, its sitemap entry and the footer link stay hidden until the first article is added, so Google never sees an empty page.
 - Addresses are flat and carry no date or category, so an article can be updated or re-filed without breaking its link.

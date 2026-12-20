@@ -82,6 +82,9 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
       {(slug === 'ecology' || slug === 'landscape-architect' || slug === 'landscaper' || slug === 'landscape-designer') && (
         <p>Working on a planning application? Read <Link href="/guides/biodiversity-net-gain">biodiversity net gain: a guide for landscapers</Link>.</p>
       )}
+      {(slug === 'landscaper' || slug === 'hard-landscaping' || slug === 'groundworks') && (
+        <p>Laying a path or drive? Read <Link href="/guides/hoggin">hoggin: what it is and what to ask a supplier</Link>.</p>
+      )}
       <p><Link href={`/search?trade=${slug}`} className="sq sq-rust">Find {plural} near you</Link></p>
 
       {listed && <p><Link href={`/find/${slug}`}>{tradePluralCap(slug)} listed by area</Link></p>}

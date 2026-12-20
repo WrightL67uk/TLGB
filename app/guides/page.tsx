@@ -18,6 +18,7 @@ const KNOW_HOW = [
   { href: '/guides/landscaping-insurance', title: 'Insurance for landscapers', text: 'Public liability, employers liability and professional indemnity, and what clients ask to see.' },
   { href: '/guides/biodiversity-net-gain', title: 'Biodiversity net gain', text: 'What the 10% rule means in England, who does what, and what to ask an ecologist.' },
   { href: '/guides/choosing-a-landscaping-subcontractor', title: 'Finding and checking a subcontractor', text: 'Where to find landscaping subcontractors, what to check before you appoint one and the warning signs.' },
+  { href: '/guides/hoggin', title: 'Hoggin', text: 'What hoggin is, where it is used for paths and drives, its limits and what to ask a supplier.' },
   { href: '/guides/retention-ban', title: 'The retention ban', text: 'Where the law has got to, when it could start and what to do now.' },
 ];
 
