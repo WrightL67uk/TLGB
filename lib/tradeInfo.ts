@@ -15,6 +15,7 @@ export const TRADE_INFO: Record<string, TradeInfo> = {
     jobs: ['Soft landscaping and planting schemes', 'Turfing, seeding and topsoil', 'Paving, edging and small hard works', 'Fencing and boundary work'],
     checks: ['BALI membership or a similar trade body', 'Public liability and employers liability insurance', 'CSCS or LISS cards for site work', 'CHAS, SMAS or SafeContractor for commercial jobs', 'Constructionline for contractor supply chains'],
     ask: 'Can you show me two similar jobs finished in the last year, and the referee for each?',
+    insurance: ['Landscape contractors and subcontractors are usually asked for public liability insurance, which covers injury or damage to other people or their property while you work. If you employ staff, employers liability is normally needed as well, and main contractors often ask for both before you start on site.','Ask to see the certificate and check the limit of cover and the dates. A broker can confirm the policy suits the work you do. This is general guidance, not insurance advice.'],
   },
   'landscape-architect': {
     does: 'Landscape architects design outdoor spaces and produce the drawings, planting plans and specifications that contractors build from.',
