@@ -2,6 +2,24 @@
 
 Newest first. One entry per run.
 
+## 2026-12-21
+- Wrote a seasonal "shutdown and January" post for Ed to paste into the group (no site change). Text below.
+- Why: the site already carries the invite on nearly every page, and the group already has a welcome post, poll, weekly thread, About text, email signature and page post. What it lacks is something timely. Most trades finish for Christmas this week and start worrying about the January diary, so a post asking for shutdown dates and January gaps is easy to answer and gives members something to reply to while it is quiet. It claims nothing about member numbers or activity.
+- Use: post in the group as Ed on 22 or 23 December, and put the Monday work check thread on hold until 5 January so the two do not clash. Reply to the first few comments yourself. Re-use it every year in the second half of December.
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any; a "what did you learn this year" post for 28 to 30 December.
+
+Text:
+
+Last week before the break for most of us, so a quick one.
+
+When do you finish for Christmas and when are you back on the tools?
+
+And what does January look like? Diary full, a few gaps, or wide open?
+
+Say your trade and your area, for example "groundworker, Midlands, back 5 January, free from the 12th". If you need a hand or a gang for the new year, say so too.
+
+One reply each, no adverts please, and no one else's phone numbers or addresses. Have a good Christmas.
+
 ## 2026-12-20
 - Wrote the group "About" description and three membership questions for Ed to paste into the group settings (no site change). Text below.
 - Why: the About box is the first thing a trade reads on the group page before deciding to join, and the membership questions are what stop spam and chancers while keeping real trades coming in. Nothing in the group copy so far covers either. It claims nothing about member numbers or activity.
