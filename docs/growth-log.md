@@ -2,6 +2,26 @@
 
 Newest first. One entry per run.
 
+## 2026-12-22
+- Wrote a year end "what did this year teach you" post, plus a short reply to use when approving new members, for Ed to paste into the group (no site change). Text below.
+- Why: the 21 December post covers shutdown dates and January work. Between Christmas and New Year most trades are off the tools and scrolling their phones, and "what did this year teach you" is a question anyone can answer in one line without giving away prices or customers. It makes the group look like a place with real talk when new people check it, and it asks for nothing but a reply. The approval reply gives each new member a first prompt. It claims nothing about member numbers or activity.
+- Use: post the year end text in the group as Ed on 28 or 29 December (not before, so it does not clash with the 21 December post) and reply to the first few comments yourself. Paste the approval reply as a comment under the pinned welcome post, tagging the new member, whenever you approve someone.
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any; a first Monday work check thread on 5 January.
+
+Year end post:
+
+Last post of the year from me.
+
+What is the one thing this year taught you about the job? It could be about pricing, getting paid, a kit buy you regret or one you would make again, or a type of work you will take on or turn down next year.
+
+One line is plenty. Say your trade and area first, for example "paving, Yorkshire: never start without the ground levels in writing".
+
+No adverts, and no names or addresses of customers or other firms, please. Thanks for being part of it, and have a good New Year.
+
+Reply for new members (comment under the pinned welcome post):
+
+Welcome, [name]. Say what you do and which area you cover, and tell us the one job you wish you had priced differently. Everyone is on the tools or running a gang, so ask the daft questions too.
+
 ## 2026-12-21
 - Wrote a seasonal "shutdown and January" post for Ed to paste into the group (no site change). Text below.
 - Why: the site already carries the invite on nearly every page, and the group already has a welcome post, poll, weekly thread, About text, email signature and page post. What it lacks is something timely. Most trades finish for Christmas this week and start worrying about the January diary, so a post asking for shutdown dates and January gaps is easy to answer and gives members something to reply to while it is quiet. It claims nothing about member numbers or activity.
