@@ -8,13 +8,14 @@ import { SUPPLIER_CATEGORIES, supplierCategoryLabel, miles, shortUrl } from '@/l
 import { takesRequests, ratingsFor } from '@/lib/quotes';
 import { isLive, hasProfile, standardLabel } from '@/lib/supplierAccount';
 import { liveSuppliers, openTypes } from '@/lib/supplierTypes';
+import FaqList from '../FaqList';
 import './supplier.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Landscaping suppliers directory UK | The Little Green Book',
+  title: 'Local landscaping suppliers UK: search by postcode | TLGB',
   alternates: { canonical: '/suppliers' },
-  description: 'UK landscaping suppliers: topsoil, turf, trees, fencing, paving, drainage and more, plus business support services. Free to search.',
+  description: 'Find a local landscaping supplier by postcode: topsoil, turf, trees, fencing, paving, drainage and more, nearest first. Free to search, no account needed.',
 };
 
 type Supplier = {
@@ -23,6 +24,13 @@ type Supplier = {
   email: string | null; logo_path: string | null; quote_requests: boolean; quote_plan: string | null; quote_paid_until: string | null;
   standards?: string[]; status?: 'approved'; tier?: 'appear' | 'match' | null; subscription_status?: string; slug?: string | null; public_email?: string | null; does_domestic?: boolean;
 };
+const SUPPLIER_FAQS = [
+  { q: 'How do I find a local landscaping supplier?', a: 'Enter your postcode in the search above and choose what you need, such as topsoil, turf, fencing or paving. Suppliers are listed nearest first. It is free to search and you do not need an account.' },
+  { q: 'Will a supplier deliver to my site?', a: 'When you search by postcode, suppliers that say they do not deliver that far are left out. Each listing shows whether the supplier delivers nationally or within a set number of miles. Confirm delivery days and charges with the supplier before you order.' },
+  { q: 'Can homeowners buy from these suppliers?', a: 'Some can. Tick "Sells to homeowners" to show only the suppliers that say they sell to the public. Others may not sell to the public, so ask before you visit.' },
+  { q: 'What should I ask a supplier before ordering?', a: 'Ask what is included in the price, how it is delivered, what the minimum order is and what happens if the load is wrong. Our guide on how to choose a landscaping supplier has a full list of questions.' },
+];
+
 type SP = Promise<{ q?: string; category?: string; postcode?: string; home?: string }>;
 
 export default async function SuppliersPage({ searchParams }: { searchParams: SP }) {
@@ -108,9 +116,12 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
 
   return (
     <div>
-      <h1>Landscape suppliers directory</h1>
+      <h1>Local landscaping suppliers directory</h1>
       <p className="lead">
         Topsoil, turf, trees and hedging, fencing, paving and everything else a landscaping job needs. Need help in the office? Virtual assistants, bid and tender writers and business development support and insurance brokers are here too. Free for everyone to search.
+      </p>
+      <p>
+        To find a local landscaping supplier, enter your postcode below. Suppliers are listed nearest first, and any that say they do not deliver that far are left out. Choose a product, or browse by product, to narrow the list.
       </p>
       <p className="ok-box" style={{ marginTop: -8 }}>
         <strong>Members:</strong> send one plant or materials list to several of these suppliers and compare their prices side by side. {me.loggedIn
@@ -223,6 +234,8 @@ export default async function SuppliersPage({ searchParams }: { searchParams: SP
           </div>
         ))}
       </div>
+
+      <FaqList title="Finding a local landscaping supplier" faqs={SUPPLIER_FAQS} />
 
       <div className="res-form" style={{ marginTop: 32 }}>
         <h2 style={{ margin: 0 }}>Supply the landscaping trade?</h2>

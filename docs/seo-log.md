@@ -2,6 +2,12 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-22
+- Search Console, 1 Sep to 21 Dec (live): whole site 13 clicks, 871 impressions, average position 41.2. Top open query: "local landscaping supplier" 32 impressions at position 61, shown at /suppliers, whose title and H1 never said "local". Town queries ("landscaping suppliers rickmansworth" 23, berkhamsted 9, penkridge 9) also land there.
+- Change: /suppliers now has the title "Local landscaping suppliers UK: search by postcode | TLGB" (57 characters), a matching description (154 characters) and H1, a short intro explaining the postcode search (nearest first, suppliers that do not deliver that far left out), and four FAQs with FAQ structured data (finding a local supplier, delivery, homeowners, what to ask), linking to the supplier choosing guide. All statements match how the page behaves. No prices or invented figures.
+- Measure (code and live page): pages whose title and H1 name local landscaping suppliers, 0 to 1; FAQ structured data on /suppliers, 0 to 4 questions. Baseline position 61 for "local landscaping supplier", 0 clicks. Not a ranking or traffic claim.
+- Ideas for later: "landscape design help" (20 impressions, position 49, /trades/landscape-designer); "find subcontractors online" and "construction product sourcing service" at /supply-chains (members page); January review.
+
 ## 2026-12-21
 - Search Console, 1 Sep to 20 Dec (from the 20 Dec log): "landscape contractors uk" 30 impressions across two queries, positions 26 to 35, shown at /landscaping-subcontractors, a page that never used the phrase "landscape contractors". "landscape contractors insurance services" 8 impressions at position 50.8 landed on the consultancy guide.
 - Change: /landscaping-subcontractors now has the title "Landscape contractors and subcontractors UK | TLGB" (54 characters), a matching description and H1, a new "Landscape contractors across the UK" section linking to the insurance and CHAS/SMAS/Constructionline guides, and two new FAQs (finding landscape contractors in the UK; contractor versus subcontractor), which also feed the FAQ structured data. Added a general insurance section (public and employers liability) to the landscaper trade guide, linking to /guides/landscaping-insurance. No prices or invented figures.
