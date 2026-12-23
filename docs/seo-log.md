@@ -2,6 +2,13 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-23
+- Search Console, 1 Sep to 22 Dec (live, via Composio): top open queries are "find subcontractors online" (17 impressions, position 49.9) and "construction product sourcing service" (14, position 88.8), both shown at /supply-chains. That page is a contractor sign-up finder (members only), so hirers searching for subcontractors landed on the wrong page and the page had no route to the hirer pages.
+- Change: /supply-chains now has the title "Supply chain finder for contractors | TLGB", a description that points hirers to checked subcontractors, and a "Hiring rather than registering? Find subcontractors online" section (in both the public and members views) linking to /landscaping-subcontractors, /groundworks-subcontractors, /search and the subcontractor choosing guide. No other behaviour changed. No prices or invented figures.
+- Measure (code): links from /supply-chains to hirer pages, 1 (the choosing guide, members-gate view only) to 4 in both views; title and description that state who the page is for, 0 to 1. Baseline: 0 clicks, position 49.9 and 88.8. Not a ranking or traffic claim.
+- Left alone: "construction product sourcing service" (position 89) has no realistic page to serve it.
+- Ideas for later: "landscape design help" (/trades/landscape-designer); January review.
+
 ## 2026-12-22
 - Search Console, 1 Sep to 21 Dec (live): whole site 13 clicks, 871 impressions, average position 41.2. Top open query: "local landscaping supplier" 32 impressions at position 61, shown at /suppliers, whose title and H1 never said "local". Town queries ("landscaping suppliers rickmansworth" 23, berkhamsted 9, penkridge 9) also land there.
 - Change: /suppliers now has the title "Local landscaping suppliers UK: search by postcode | TLGB" (57 characters), a matching description (154 characters) and H1, a short intro explaining the postcode search (nearest first, suppliers that do not deliver that far left out), and four FAQs with FAQ structured data (finding a local supplier, delivery, homeowners, what to ask), linking to the supplier choosing guide. All statements match how the page behaves. No prices or invented figures.

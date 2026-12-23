@@ -7,8 +7,8 @@ import { getMembership } from '@/lib/membership';
 
 export const metadata = {
   alternates: { canonical: '/supply-chains' },
-  title: 'Supply chain finder | The Little Green Book',
-  description: 'Where to register with main contractors, housebuilders, tender portals and frameworks to get onto their approved supplier lists.',
+  title: 'Supply chain finder for contractors | TLGB',
+  description: 'Where subcontractors register with main contractors, housebuilders, tender portals and frameworks. Hiring? Find checked subcontractors instead.',
 };
 
 type SP = Promise<{ q?: string; group?: string }>;
@@ -71,11 +71,26 @@ export default async function SupplyChainsPage({ searchParams }: { searchParams:
         </section>
       ))}
 
+      <HirerLinks />
       <p className="muted small" style={{ marginTop: 32 }}>
         Links checked October 2026. Sign-up codes are the ones each buyer published on Constructionline and can change.
         Know a supply chain page that should be here? Email it to us and we will add it.
       </p>
     </div>
+  );
+}
+
+function HirerLinks() {
+  return (
+    <section className="res-group">
+      <h2>Hiring rather than registering? Find subcontractors online</h2>
+      <p>
+        This page is for contractors who want to join other firms&apos; approved supplier lists. If you need to hire, browse
+        <Link href="/landscaping-subcontractors"> landscaping subcontractors</Link> or
+        <Link href="/groundworks-subcontractors"> groundworks subcontractors</Link>, search by trade and postcode on the
+        <Link href="/search"> search page</Link>, or read <Link href="/guides/choosing-a-landscaping-subcontractor">how to find and check a subcontractor</Link>.
+      </p>
+    </section>
   );
 }
 
@@ -118,6 +133,7 @@ function MembersOnly({ loggedIn, approved, unpaidId, upgradeId, pricing }: { log
           </section>
         );
       })}
+      <HirerLinks />
       <p>Free reading: <Link href="/guides/winning-tenders">winning tenders and PQQs</Link>. Hiring instead? See <Link href="/guides/choosing-a-landscaping-subcontractor">how to find and check a subcontractor</Link>.</p>
     </div>
   );
