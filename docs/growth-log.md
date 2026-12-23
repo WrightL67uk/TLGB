@@ -2,6 +2,12 @@
 
 Newest first. One entry per run.
 
+## 2026-12-23
+- Added the group invite to the foot of the tenders page (/jobs), opening "Looking for work?". It reuses app/GroupInvite.tsx and shows whether or not the visitor is logged in.
+- Why: trades who open the tenders page are already hunting for packages, so it is the most natural place left that did not carry the invite. Nothing else on the page changed (no sign-up, login or pricing behaviour). It claims nothing about member numbers or activity.
+- Page: https://www.tlgb.co.uk/jobs
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any; a first Monday work check thread on 5 January.
+
 ## 2026-12-22
 - Wrote a year end "what did this year teach you" post, plus a short reply to use when approving new members, for Ed to paste into the group (no site change). Text below.
 - Why: the 21 December post covers shutdown dates and January work. Between Christmas and New Year most trades are off the tools and scrolling their phones, and "what did this year teach you" is a question anyone can answer in one line without giving away prices or customers. It makes the group look like a place with real talk when new people check it, and it asks for nothing but a reply. The approval reply gives each new member a first prompt. It claims nothing about member numbers or activity.

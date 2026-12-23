@@ -6,6 +6,7 @@ import { isPaid } from '@/lib/membership';
 import { meetsJob, openJobs, sectorLabel, type Candidate, type Job } from '@/lib/contractors';
 import { tradeLabel, TRADES } from '@/lib/config';
 import { valueBandLabel } from '@/lib/contractorPlans';
+import GroupInvite from '../GroupInvite';
 import '../contractor.css';
 
 export const dynamic = 'force-dynamic';
@@ -89,6 +90,8 @@ export default async function JobsBoard({ searchParams }: { searchParams: Promis
           </article>
         ))}
       </div>
+
+      <GroupInvite lead="Looking for work?" />
     </div>
   );
 }
