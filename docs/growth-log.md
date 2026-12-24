@@ -2,6 +2,22 @@
 
 Newest first. One entry per run.
 
+## 2026-12-24
+- Wrote a "pricing your days for the new year" post for Ed to paste into the group (no site change). Text below.
+- Why: the site is covered with invites, and the group already has a welcome post, poll, weekly thread, About text, signature line, page post, shutdown post and year end post. What is missing is a January post that people want to answer. Trades set their prices again in the first week back, and the free day rate calculator (/tools/day-rate) gives the post a real tool to point at, so it gives a reason to join and to come back. It asks what members forgot to count, not what they charge, so nobody is posting their prices. It claims nothing about member numbers or activity, and the calculator's figures are examples, not market rates.
+- Use: post in the group as Ed on Monday 4 January (the evening before most trades are back) or on 5 January in place of the Monday work check, then run the Monday work check from 11 January. Reply to the first few comments yourself.
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any.
+
+Text:
+
+New year, so time to look at your day rate.
+
+Before you quote January work, try the free calculator on our site: tlgb.co.uk/tools/day-rate. Put in what you want to take home, your yearly costs and how many days you realistically get paid for, and it gives you the lowest day rate you can work at.
+
+What is the one cost people forget to count? Van and fuel, tool replacement, insurance, days lost to weather, waiting for payment, something else?
+
+Say your trade first, for example "paving: days lost to rain". No need to say what you charge, and no adverts or other firms' details, please.
+
 ## 2026-12-23
 - Added the group invite to the foot of the tenders page (/jobs), opening "Looking for work?". It reuses app/GroupInvite.tsx and shows whether or not the visitor is logged in.
 - Why: trades who open the tenders page are already hunting for packages, so it is the most natural place left that did not carry the invite. Nothing else on the page changed (no sign-up, login or pricing behaviour). It claims nothing about member numbers or activity.
