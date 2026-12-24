@@ -5,8 +5,8 @@ import '../resources.css';
 
 export const metadata = {
   alternates: { canonical: '/guides' },
-  title: 'Guides | The Little Green Book',
-  description: 'How to use every part of The Little Green Book, plus practical guides on finding leads, winning tenders and the retention ban.',
+  title: 'Contractor guides: leads, tenders, insurance | TLGB',
+  description: 'Practical guides for landscaping and external works contractors: finding leads, winning tenders, accreditations, insurance, suppliers and the retention ban.',
 };
 
 const KNOW_HOW = [
@@ -25,10 +25,17 @@ const KNOW_HOW = [
 ];
 
 export default function GuidesPage() {
+  const list = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Contractor guides',
+    itemListElement: KNOW_HOW.map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: k.title, url: `https://www.tlgb.co.uk${k.href}` })),
+  };
   return (
     <div>
-      <h1>Guides</h1>
-      <p className="lead">How to use every part of the site, and straight answers on finding work, winning it and getting paid. Tools and templates are in the <Link href="/toolkit">Toolkit</Link>.</p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list).replace(/</g, '\\u003c') }} />
+      <h1>Contractor guides</h1>
+      <p className="lead">Practical guides for landscaping and external works contractors: finding work, winning it, getting accredited and insured, choosing suppliers and subcontractors, and getting paid. There are also how-tos for every part of the site. Tools and templates are in the <Link href="/toolkit">Toolkit</Link>.</p>
 
       <GroupInvite lead="Got a question the guides do not answer?" />
 

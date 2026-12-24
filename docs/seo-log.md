@@ -2,6 +2,12 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-24
+- Search Console, 1 Sep to 23 Dec (live, via Composio, https://www.tlgb.co.uk/): whole site 15 clicks, 1,252 impressions, average position 38.5. "contractor guides" 20 impressions at position 44.2, shown at /guides, whose title was "Guides | The Little Green Book" and H1 "Guides", with no mention of contractors.
+- Change: /guides now has the title "Contractor guides: leads, tenders, insurance | TLGB" (51 characters), a description naming landscaping and external works contractors (156 characters), the H1 "Contractor guides", a matching intro, and ItemList structured data for the 12 know-how guides. No prices or invented figures.
+- Measure (code): pages whose title and H1 say "contractor guides", 0 to 1; guides index structured data, 0 to 1 list of 12 guides. Baseline: 0 clicks, position 44.2 for "contractor guides". Not a ranking or traffic claim.
+- Ideas for later: "landscape design help" (/trades/landscape-designer); "garden consulting services" (18 impressions, position 67); January review.
+
 ## 2026-12-23
 - Search Console, 1 Sep to 22 Dec (live, via Composio): top open queries are "find subcontractors online" (17 impressions, position 49.9) and "construction product sourcing service" (14, position 88.8), both shown at /supply-chains. That page is a contractor sign-up finder (members only), so hirers searching for subcontractors landed on the wrong page and the page had no route to the hirer pages.
 - Change: /supply-chains now has the title "Supply chain finder for contractors | TLGB", a description that points hirers to checked subcontractors, and a "Hiring rather than registering? Find subcontractors online" section (in both the public and members views) linking to /landscaping-subcontractors, /groundworks-subcontractors, /search and the subcontractor choosing guide. No other behaviour changed. No prices or invented figures.
