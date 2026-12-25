@@ -31,14 +31,21 @@ export const generateStaticParams = () => TRADES.filter((t) => TRADE_INFO[t.slug
 /** Pages Google already shows for insurance searches get wording that says so. Each title is 60 characters or fewer and each description 160 or fewer. */
 const INSURANCE_TITLE: Record<string, string> = {
   'landscape-architect': 'Landscape architects: insurance and what to check | TLGB',
-  'landscape-designer': 'Garden designers: insurance and what to check | TLGB',
+  'landscape-designer': 'Landscape design help: garden designers and insurance | TLGB',
   ecology: 'Ecologists: insurance and what to check | TLGB',
 };
 const INSURANCE_DESC: Record<string, string> = {
   'landscape-architect': 'Landscape architect insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint.',
-  'landscape-designer': 'Garden designer insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint.',
+  'landscape-designer': 'Landscape design help: what a garden designer produces, how to brief one, when you need a landscape architect, and which insurance to check.',
   ecology: 'Ecologist insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint an ecologist.',
 };
+
+/** Extra questions for the garden designer page, which Google shows for "landscape design help". */
+const DESIGN_HELP_FAQS = [
+  { q: 'Do I need a garden designer or a landscaper?', a: 'A garden designer plans the space: the layout, the planting and the notes a builder works from. A landscaper builds it. Some designers also manage the build, so ask whether design only or design and build is on offer.' },
+  { q: 'How do I brief a garden designer?', a: 'Say how you use the space, what you want to keep, your budget range and your timescale. Mention shade, soil and which way the garden faces if you know. Photographs and a rough sketch help.' },
+  { q: 'When do I need a landscape architect instead?', a: 'Larger schemes, planning application landscape drawings and tender packages are usually landscape architect work. For a home garden or a small commercial site a garden designer is the usual choice.' },
+];
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -72,6 +79,7 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
     { q: `What should I check before hiring ${plural}?`, a: `${info.checks.join('; ')}. Ask for the certificate rather than trusting a logo.` },
     { q: 'What should I ask before they start?', a: info.ask },
     ...tradeFaqs(slug).filter((f) => !f.q.toLowerCase().startsWith('what does')),
+    ...(slug === 'landscape-designer' ? DESIGN_HELP_FAQS : []),
   ];
   return (
     <div className="narrow">
@@ -86,6 +94,15 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
       <h2>What to check before you appoint</h2>
       <ul>{info.checks.map((c) => <li key={c}>{c}</li>)}</ul>
       <p><strong>One question to ask:</strong> {info.ask}</p>
+
+      {slug === 'landscape-designer' && (
+        <>
+          <h2>Landscape design help: what to expect</h2>
+          <p>A garden or landscape designer works out how a space should be laid out and planted before anyone builds it. The usual result is a layout plan, a planting plan and notes for whoever does the work.</p>
+          <p>To get the most from a designer, tell them how you use the space, what you want to keep, your budget range and your timescale. Photographs, and any detail you know about shade, soil and which way the garden faces, save time at the first visit.</p>
+          <p>Some designers work on design only and others also manage the build, so ask which is on offer. For larger schemes, planning application drawings or tender packages, you are more likely to need a <Link href="/trades/landscape-architect">landscape architect</Link>.</p>
+        </>
+      )}
 
       {info.insurance && (
         <>

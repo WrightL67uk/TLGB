@@ -2,6 +2,12 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-25
+- Search Console, 1 Sep to 24 Dec (live, via Composio): whole site 15 clicks, 1,273 impressions, average position 38.1. "landscape design help" 25 impressions at position 49.8, shown at /trades/landscape-designer, whose title, description and text never used the phrase (the page was written around insurance).
+- Change: /trades/landscape-designer now has the title "Landscape design help: garden designers and insurance | TLGB" (60 characters), a description (140 characters) covering design help and insurance, a new "Landscape design help: what to expect" section (what a designer produces, how to brief one, design only versus design and build, when a landscape architect is needed) and three new FAQs, which also feed the FAQ structured data. Insurance section kept, so the existing insurance queries (positions 15 to 24) keep their wording. General guidance only, no prices or invented figures.
+- Measure (built page): occurrences of "landscape design help" on the page, 0 to 3 places (title, description, section heading); FAQ questions in structured data, 5 to 8. Baseline: 0 clicks, position 49.8. Not a ranking or traffic claim.
+- Ideas for later: "hoggin" (13 impressions, position 37, /guides/hoggin); "contractor guides" also shown at /toolkit (position 23); January review.
+
 ## 2026-12-24
 - Search Console, 1 Sep to 23 Dec (live, via Composio, https://www.tlgb.co.uk/): whole site 15 clicks, 1,252 impressions, average position 38.5. "contractor guides" 20 impressions at position 44.2, shown at /guides, whose title was "Guides | The Little Green Book" and H1 "Guides", with no mention of contractors.
 - Change: /guides now has the title "Contractor guides: leads, tenders, insurance | TLGB" (51 characters), a description naming landscaping and external works contractors (156 characters), the H1 "Contractor guides", a matching intro, and ItemList structured data for the 12 know-how guides. No prices or invented figures.
