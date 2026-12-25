@@ -2,6 +2,22 @@
 
 Newest first. One entry per run.
 
+## 2026-12-25
+- Wrote a "chasing payment" thread for Ed to paste into the group (no site change). Text below.
+- Why: the site carries the invite on nearly every page, and the group already has a welcome post, poll, weekly thread, About text, signature line, page post, shutdown, year end and January pricing posts. Getting paid late is the most common complaint among subcontractors, so it is a topic almost everyone can answer, and the free payment dates calculator (/tools/payment-dates) gives the post a real tool to point at. It asks for a tip, not a name, so nobody is naming customers. It claims nothing about member numbers or activity, and gives no legal advice.
+- Use: post in the group as Ed on Monday 11 January, or any quiet week in January when invoices for December work are going out. Reply to the first few comments yourself.
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any.
+
+Text:
+
+Invoices for December work are going out, so a question for the week.
+
+What is the one thing that has got you paid faster? It could be how you word the invoice, when you send it, a call or a text, stage payments, or something you agree before you start.
+
+Say your trade first, for example "groundworks: invoice the same day the stage is signed off". No customer or firm names, please.
+
+If you are working out when a payment is actually due, or the last day for a pay less notice, there is a free calculator at tlgb.co.uk/tools/payment-dates. Check your own contract and get advice on anything disputed.
+
 ## 2026-12-24
 - Wrote a "pricing your days for the new year" post for Ed to paste into the group (no site change). Text below.
 - Why: the site is covered with invites, and the group already has a welcome post, poll, weekly thread, About text, signature line, page post, shutdown post and year end post. What is missing is a January post that people want to answer. Trades set their prices again in the first week back, and the free day rate calculator (/tools/day-rate) gives the post a real tool to point at, so it gives a reason to join and to come back. It asks what members forgot to count, not what they charge, so nobody is posting their prices. It claims nothing about member numbers or activity, and the calculator's figures are examples, not market rates.
