@@ -2,6 +2,12 @@
 
 Newest first. One entry per run.
 
+## 2026-12-26
+- Added the group invite to the "You are subscribed" screen on the newsletter confirmation page (/newsletter/confirm), opening "Work in landscaping or groundworks?". It reuses app/GroupInvite.tsx and only shows after someone has confirmed their subscription. No sign-up, email or database behaviour changed.
+- Why: a person who has just confirmed the newsletter has just chosen to hear from us, so it is the warmest place left without an invite. The other thanks pages (join, contractors, agencies) were checked: the join thanks page already had a group link, and the contractor and agency pages are for main contractors, so they were left alone. It claims nothing about member numbers or activity.
+- Page: https://www.tlgb.co.uk/newsletter/confirm?state=done
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any; the invite on the supplier sign-up thanks screen.
+
 ## 2026-12-25
 - Wrote a "chasing payment" thread for Ed to paste into the group (no site change). Text below.
 - Why: the site carries the invite on nearly every page, and the group already has a welcome post, poll, weekly thread, About text, signature line, page post, shutdown, year end and January pricing posts. Getting paid late is the most common complaint among subcontractors, so it is a topic almost everyone can answer, and the free payment dates calculator (/tools/payment-dates) gives the post a real tool to point at. It asks for a tip, not a name, so nobody is naming customers. It claims nothing about member numbers or activity, and gives no legal advice.

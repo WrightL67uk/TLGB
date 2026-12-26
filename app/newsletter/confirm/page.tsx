@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GroupInvite from '../../GroupInvite';
 
 export const metadata = { title: 'Confirm your email | The Little Green Book', robots: { index: false } };
 
@@ -10,6 +11,7 @@ export default async function ConfirmPage({ searchParams }: { searchParams: Prom
         <>
           <h1>You are subscribed</h1>
           <p className="lead">Thank you. You will now receive the Little Green Book newsletter.</p>
+          <GroupInvite lead="Work in landscaping or groundworks?" />
           <p><Link href="/">Back to the home page</Link></p>
         </>
       ) : sp.state === 'bad' || !sp.t ? (
