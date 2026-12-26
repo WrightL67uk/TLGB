@@ -2,6 +2,12 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2026-12-26
+- Search Console, 1 Sep to 24 Dec (live, via Composio): whole site 15 clicks, 1,402 impressions, average position 37.4. The hoggin guide (/guides/hoggin) is shown for about 15 related queries, 0 clicks: "hoggin" 16 impressions at position 32.9, "hoggin suppliers" 4 at 18.8, "hoggin path material" 3 at 10.7, "hoggin path pros and cons" 1 at 22, "hoggin driveway" 1 at 24, "buy hoggin gravel" 4 at 15, "hogging path" and "hogging sand" at position 1. The page had no section on pros and cons, drives, or loose gravel versus hoggin.
+- Change: /guides/hoggin now has the title "Hoggin for paths and drives: pros, cons and buying | TLGB" (57 characters), a new description, a matching H1 and Article headline, a new "Hoggin paths and drives: pros and cons" section, and four new FAQs (pros and cons of a hoggin path, driveway use, hoggin versus loose gravel, hoggin or hogging spelling), which also feed the FAQ structured data. General guidance only, no prices or invented figures.
+- Measure (code): FAQ questions in structured data on the page, 6 to 10; sections on pros and cons or drives, 0 to 1; the page title names paths, drives and pros and cons, no to yes. Baseline: 0 clicks, position 32.9 for "hoggin". Not a ranking or traffic claim.
+- Ideas for later: /find/surfacing/e pages show for Wanstead and east London driveway queries (positions 4 to 14), worth a look for titles; "garden design insurance" (26 impressions, position 19) on /trades/landscape-designer; January review.
+
 ## 2026-12-25
 - Search Console, 1 Sep to 24 Dec (live, via Composio): whole site 15 clicks, 1,273 impressions, average position 38.1. "landscape design help" 25 impressions at position 49.8, shown at /trades/landscape-designer, whose title, description and text never used the phrase (the page was written around insurance).
 - Change: /trades/landscape-designer now has the title "Landscape design help: garden designers and insurance | TLGB" (60 characters), a description (140 characters) covering design help and insurance, a new "Landscape design help: what to expect" section (what a designer produces, how to brief one, design only versus design and build, when a landscape architect is needed) and three new FAQs, which also feed the FAQ structured data. Insurance section kept, so the existing insurance queries (positions 15 to 24) keep their wording. General guidance only, no prices or invented figures.

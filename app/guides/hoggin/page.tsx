@@ -4,8 +4,8 @@ import '../../resources.css';
 import FaqList from '@/app/FaqList';
 
 export const metadata = {
-  title: 'Hoggin: what it is, where to use it and what to ask a supplier | TLGB',
-  description: 'What hoggin is, where it is used for paths and drives, how it is laid, its limits, and what to ask a supplier before you order a load.',
+  title: 'Hoggin for paths and drives: pros, cons and buying | TLGB',
+  description: 'What hoggin is, how a hoggin path or drive is laid, the pros and cons, how it differs from loose gravel, and what to ask a supplier before you order a load.',
   alternates: { canonical: '/guides/hoggin' },
 };
 
@@ -16,15 +16,19 @@ const FAQS = [
   { q: 'Is hoggin the same as self-binding gravel?', a: 'The terms overlap and suppliers use them differently. Both describe a graded mix that binds when compacted. Ask the supplier for the actual grading, and the clay or fines content, rather than relying on the name.' },
   { q: 'Is hoggin priced by the tonne?', a: 'Usually it is sold by the tonne, by the cubic metre or in bulk bags, depending on the supplier. Ask which unit the quote uses so you can compare like with like, and ask how many tonnes cover your area at the depth you need.' },
   { q: 'Can I buy hoggin from a supplier listed here?', a: 'Many aggregate suppliers list hoggin or self-binding gravel among their products. Use the topsoil and aggregate suppliers page, or search the supplier directory by postcode, and ask each one what grades they hold.' },
+  { q: 'What are the pros and cons of a hoggin path?', a: 'On the plus side, it has a natural look that suits gardens, parks and rural settings, it binds firm when compacted, and it is usually simple to repair by raking and re-compacting. On the minus side, it can be soft in prolonged wet weather if the mix is too clayey or the drainage is poor, steep slopes can wash out the fines, and it needs occasional topping up and weeding.' },
+  { q: 'Can I use hoggin for a driveway?', a: 'Yes, hoggin is used for informal drives and parking areas, mainly in rural and heritage settings. A drive needs a stronger, deeper sub-base than a garden path because of the vehicle loads, so ask the supplier or your contractor what build-up suits your ground and the vehicles that will use it.' },
+  { q: 'What is the difference between hoggin and loose gravel?', a: 'Loose gravel is clean stone that stays loose and moves underfoot. Hoggin includes fines such as sand and clay or silt, so when it is damped and compacted it binds into a firm surface. Because of that it feels more like a path than a bed of stones.' },
+  { q: 'Is it hoggin or hogging?', a: 'Both spellings are in use. Suppliers also sell similar products under other names, such as self-binding gravel, so check the grading with the supplier rather than relying on the name alone.' },
 ];
 
 export default function HogginGuide() {
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Hoggin: what it is, where to use it and what to ask a supplier',
+    headline: 'Hoggin for paths and drives: pros, cons and buying',
     datePublished: '2026-12-20',
-    dateModified: '2026-12-20',
+    dateModified: '2026-12-26',
     author: { '@type': 'Organization', name: 'The Little Green Book' },
     publisher: { '@type': 'Organization', name: 'The Little Green Book' },
   };
@@ -41,7 +45,7 @@ export default function HogginGuide() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, '\\u003c') }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs).replace(/</g, '\\u003c') }} />
       <p className="small muted"><Link href="/guides">Guides</Link></p>
-      <h1>Hoggin: what it is, where to use it and what to ask a supplier</h1>
+      <h1>Hoggin for paths and drives: pros, cons and buying</h1>
       <p className="lead">
         Hoggin is a bound, natural looking surface for paths, tracks and drives. This guide is for landscapers, designers and site
         managers who are specifying it or ordering it, and for homeowners who want to know what they are being quoted for.
@@ -71,6 +75,18 @@ export default function HogginGuide() {
         <li><strong>Spread in layers.</strong> Damp the material, spread it and compact each layer before adding the next.</li>
         <li><strong>Shape for water.</strong> Give the surface a fall or slight camber so rain runs off and does not stand on it.</li>
       </ol>
+
+      <h2>Hoggin paths and drives: pros and cons</h2>
+      <p>
+        Hoggin suits people who want a firm but natural looking surface without the hard edge of tarmac or paving. It is not right
+        everywhere, so weigh it up for your site.
+      </p>
+      <ul>
+        <li><strong>In its favour:</strong> a natural look, a firm surface once compacted, and repairs that are usually a matter of raking and re-compacting.</li>
+        <li><strong>Against it:</strong> it can soften in long wet spells, it can wash out on slopes, and it needs topping up and weeding from time to time.</li>
+        <li><strong>Compared with loose gravel:</strong> hoggin includes fines so it binds into a surface, where loose gravel stays loose underfoot.</li>
+        <li><strong>For a drive:</strong> allow for a deeper, stronger sub-base than a garden path, and ask your contractor what suits the vehicles and the ground.</li>
+      </ul>
 
       <h2>Limits to know about</h2>
       <ul>
