@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import '../resources.css';
+import GroupInvite from '../GroupInvite';
 
 export const metadata = {
   alternates: { canonical: '/accreditation-help' },
@@ -66,6 +67,8 @@ export default async function AccreditationHelpPage({ searchParams }: { searchPa
       )}
 
       <p>Not sure where accreditations fit in? Read <Link href="/guides/winning-tenders">winning tenders and PQQs</Link>.</p>
+
+      <GroupInvite lead="Working through CHAS, SMAS or Constructionline?" />
     </article>
   );
 }

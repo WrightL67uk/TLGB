@@ -2,6 +2,12 @@
 
 Newest first. One entry per run.
 
+## 2026-12-27
+- Added the group invite to the foot of the accreditation help page (/accreditation-help), opening "Working through CHAS, SMAS or Constructionline?". It reuses app/GroupInvite.tsx and sits below the enquiry form, so the form and its posting behaviour are untouched.
+- Why: the SEO log shows people searching for CHAS and Constructionline help land on this page, and they are exactly the small subcontractors the group is for. Other pages without the invite were checked: contractor, agency and recruiter pages are for hirers, so they were left alone. It claims nothing about member numbers or activity.
+- Page: https://www.tlgb.co.uk/accreditation-help
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any; the invite on the supplier sign-up thanks screen.
+
 ## 2026-12-26
 - Added the group invite to the "You are subscribed" screen on the newsletter confirmation page (/newsletter/confirm), opening "Work in landscaping or groundworks?". It reuses app/GroupInvite.tsx and only shows after someone has confirmed their subscription. No sign-up, email or database behaviour changed.
 - Why: a person who has just confirmed the newsletter has just chosen to hear from us, so it is the warmest place left without an invite. The other thanks pages (join, contractors, agencies) were checked: the join thanks page already had a group link, and the contractor and agency pages are for main contractors, so they were left alone. It claims nothing about member numbers or activity.
