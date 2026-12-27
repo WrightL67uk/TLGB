@@ -33,12 +33,22 @@ const INSURANCE_TITLE: Record<string, string> = {
   'landscape-architect': 'Landscape architects: insurance and what to check | TLGB',
   'landscape-designer': 'Landscape design help: garden designers and insurance | TLGB',
   ecology: 'Ecologists: insurance and what to check | TLGB',
+  consultancy: 'Horticultural and landscape consultants | TLGB',
 };
 const INSURANCE_DESC: Record<string, string> = {
   'landscape-architect': 'Landscape architect insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint.',
   'landscape-designer': 'Landscape design help: what a garden designer produces, how to brief one, when you need a landscape architect, and which insurance to check.',
   ecology: 'Ecologist insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint an ecologist.',
+  consultancy: 'Horticultural, garden and landscape consultants: what they advise on, what to check, which insurance to ask about and how to brief one before you appoint.',
 };
+
+/** Extra questions for the consultancy page, which Google shows for horticultural and garden consulting searches. */
+const CONSULTANCY_FAQS = [
+  { q: 'What does a horticultural consultant do?', a: 'A horticultural consultant gives independent advice on plants, soils, planting schemes, turf, trees and the upkeep of grounds. Some write maintenance specifications or report on problems such as failing planting. Others advise growers and nurseries.' },
+  { q: 'When should I use a garden or grounds consultant?', a: 'Consider one when you need advice that is independent of whoever will do the work, for example before tendering a grounds maintenance contract, when planting keeps failing, or when you want an audit of an existing contractor.' },
+  { q: 'How do I brief a consultant?', a: 'Say what the site is, what the problem or decision is, what you need at the end (a report, a specification, a site visit) and by when. Send photographs, plans and any earlier reports.' },
+  { q: 'Does The Little Green Book list greenhouse or plant protection consultants?', a: 'Listings depend on who has joined and been checked. Use the search to see consultants near you, and ask each one whether they cover your type of site before you book a visit.' },
+];
 
 /** Extra questions for the garden designer page, which Google shows for "landscape design help". */
 const DESIGN_HELP_FAQS = [
@@ -80,6 +90,7 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
     { q: 'What should I ask before they start?', a: info.ask },
     ...tradeFaqs(slug).filter((f) => !f.q.toLowerCase().startsWith('what does')),
     ...(slug === 'landscape-designer' ? DESIGN_HELP_FAQS : []),
+    ...(slug === 'consultancy' ? CONSULTANCY_FAQS : []),
   ];
   return (
     <div className="narrow">
@@ -101,6 +112,15 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
           <p>A garden or landscape designer works out how a space should be laid out and planted before anyone builds it. The usual result is a layout plan, a planting plan and notes for whoever does the work.</p>
           <p>To get the most from a designer, tell them how you use the space, what you want to keep, your budget range and your timescale. Photographs, and any detail you know about shade, soil and which way the garden faces, save time at the first visit.</p>
           <p>Some designers work on design only and others also manage the build, so ask which is on offer. For larger schemes, planning application drawings or tender packages, you are more likely to need a <Link href="/trades/landscape-architect">landscape architect</Link>.</p>
+        </>
+      )}
+
+      {slug === 'consultancy' && (
+        <>
+          <h2>Horticultural and garden consulting: what a consultant advises on</h2>
+          <p>Horticultural, garden and landscape consultants give independent advice on plants, soils, turf, trees and the upkeep of grounds. They are usually paid for their advice, not for doing the work, which is why independence matters.</p>
+          <p>Typical requests include a written maintenance specification for a tender, a site visit to find out why planting is failing, an audit of an existing grounds contract, or advice on a plant collection or growing space. Tell the consultant what decision the advice must support and agree what you will receive at the end.</p>
+          <p>If your question is about design drawings, see <Link href="/trades/landscape-architect">landscape architects</Link> or <Link href="/trades/landscape-designer">garden designers</Link>. For wildlife and planning surveys, see <Link href="/trades/ecology">ecologists</Link>.</p>
         </>
       )}
 

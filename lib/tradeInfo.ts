@@ -224,6 +224,7 @@ export const TRADE_INFO: Record<string, TradeInfo> = {
     jobs: ['Maintenance specifications and tenders', 'Contract management', 'Audits of grounds contracts', 'Sports turf and amenity advice'],
     checks: ['Relevant chartered or professional body membership', 'Professional indemnity insurance', 'Independence from the contractors being appointed', 'References from similar projects'],
     ask: 'Do you have any financial interest in the contractors you recommend, and what professional indemnity cover do you hold?',
+    insurance: ['Consultants give advice that clients and contractors rely on, so professional indemnity insurance is the cover most clients ask for. It covers a claim that advice, a specification or a report caused a loss. Public liability does not cover that, and it is usually asked for as well, for injury or damage caused on a site visit.', 'Ask to see the certificate and check the limit of cover and the dates. A broker can confirm the policy suits the advice being given. This is general guidance, not insurance advice.'],
   },
   inspections: {
     does: 'Inspection and audit services check play areas, trees, sites and works for safety and quality.',
