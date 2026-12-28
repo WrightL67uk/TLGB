@@ -4,11 +4,12 @@ import '../resources.css';
 import { GROUP_HELP, GROUP_LABEL, SUPPLY_CHAINS, type ChainGroup } from '@/lib/supplyChains';
 import { shortUrl } from '@/lib/resources';
 import { getMembership } from '@/lib/membership';
+import FaqList from '../FaqList';
 
 export const metadata = {
   alternates: { canonical: '/supply-chains' },
-  title: 'Supply chain finder for contractors | TLGB',
-  description: 'Where subcontractors register with main contractors, housebuilders, tender portals and frameworks. Hiring? Find checked subcontractors instead.',
+  title: 'Approved supplier lists: supply chain finder | TLGB',
+  description: 'How to get onto approved supplier lists with main contractors, housebuilders and frameworks, and where to register. Hiring? Find checked subcontractors.',
 };
 
 type SP = Promise<{ q?: string; group?: string }>;
@@ -71,12 +72,35 @@ export default async function SupplyChainsPage({ searchParams }: { searchParams:
         </section>
       ))}
 
+      <ApprovedLists />
       <HirerLinks />
       <p className="muted small" style={{ marginTop: 32 }}>
         Links checked October 2026. Sign-up codes are the ones each buyer published on Constructionline and can change.
         Know a supply chain page that should be here? Email it to us and we will add it.
       </p>
     </div>
+  );
+}
+
+const APPROVED_LIST_FAQS = [
+  { q: 'What is an approved supplier list?', a: 'An approved supplier list (also called an approved list of suppliers or a supplier database) is the set of subcontractors and suppliers a main contractor, housebuilder or client has vetted and is happy to invite to price work. Firms that are not on it are often not asked.' },
+  { q: 'How do I get onto a main contractor\'s approved supplier list?', a: 'Most main contractors have a supply chain or procurement registration page. You usually supply company details, insurance certificates, a health and safety accreditation and references. Then follow up with the regional buyer for the area you want to work in. The finder on this page lists where to register.' },
+  { q: 'Do I need Constructionline or CHAS to be on an approved list?', a: 'Many buyers ask for a prequalification scheme such as Constructionline and an SSIP health and safety accreditation such as CHAS or SMAS, but each buyer sets its own rules. Check what the buyer asks for before you apply.' },
+  { q: 'Is being on an approved list a guarantee of work?', a: 'No. It means you can be invited to price. Answer every invitation, keep your insurance and accreditation certificates in date, and price the packages you are sent.' },
+  { q: 'I am hiring, not registering. Where do I find checked subcontractors?', a: 'This page is for firms that want to join other companies\' approved lists. To hire, search by trade and postcode on the search page, or browse landscaping and groundworks subcontractors.' },
+];
+
+function ApprovedLists() {
+  return (
+    <section className="res-group">
+      <h2>Approved supplier lists: how they work</h2>
+      <p>
+        Approved supplier lists decide who gets invited to price. Read <Link href="/guides/get-on-a-tier-1-supply-chain">how to get onto a tier 1 supply chain</Link>,
+        see what <Link href="/guides/chas-smas-constructionline">CHAS, SMAS and Constructionline</Link> mean, or get
+        <Link href="/accreditation-help"> help with an accreditation</Link>.
+      </p>
+      <FaqList title="Approved supplier lists: common questions" faqs={APPROVED_LIST_FAQS} />
+    </section>
   );
 }
 
@@ -133,6 +157,7 @@ function MembersOnly({ loggedIn, approved, unpaidId, upgradeId, pricing }: { log
           </section>
         );
       })}
+      <ApprovedLists />
       <HirerLinks />
       <p>Free reading: <Link href="/guides/winning-tenders">winning tenders and PQQs</Link>. Hiring instead? See <Link href="/guides/choosing-a-landscaping-subcontractor">how to find and check a subcontractor</Link>.</p>
     </div>
