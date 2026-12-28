@@ -5,6 +5,7 @@ import { GROUP_HELP, GROUP_LABEL, SUPPLY_CHAINS, type ChainGroup } from '@/lib/s
 import { shortUrl } from '@/lib/resources';
 import { getMembership } from '@/lib/membership';
 import FaqList from '../FaqList';
+import GroupInvite from '../GroupInvite';
 
 export const metadata = {
   alternates: { canonical: '/supply-chains' },
@@ -159,6 +160,7 @@ function MembersOnly({ loggedIn, approved, unpaidId, upgradeId, pricing }: { log
       })}
       <ApprovedLists />
       <HirerLinks />
+      <GroupInvite lead="Trying to get onto approved supplier lists?" />
       <p>Free reading: <Link href="/guides/winning-tenders">winning tenders and PQQs</Link>. Hiring instead? See <Link href="/guides/choosing-a-landscaping-subcontractor">how to find and check a subcontractor</Link>.</p>
     </div>
   );

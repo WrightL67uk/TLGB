@@ -2,6 +2,12 @@
 
 Newest first. One entry per run.
 
+## 2026-12-28
+- Added the group invite to the public view of the approved supplier lists page (/supply-chains), opening "Trying to get onto approved supplier lists?". It reuses app/GroupInvite.tsx and sits after the free approved lists and the hirer links, only in the view shown to visitors who are not paid members. No gate, pricing or sign-up behaviour changed.
+- Why: the SEO log shows this page now targets people searching for approved supplier lists, who are small subcontractors the group is for. It was one of the few trade-facing pages without the invite. Claims nothing about member numbers or activity.
+- Page: https://www.tlgb.co.uk/supply-chains
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any; the invite on the supplier sign-up thanks screen.
+
 ## 2026-12-27
 - Added the group invite to the foot of the accreditation help page (/accreditation-help), opening "Working through CHAS, SMAS or Constructionline?". It reuses app/GroupInvite.tsx and sits below the enquiry form, so the form and its posting behaviour are untouched.
 - Why: the SEO log shows people searching for CHAS and Constructionline help land on this page, and they are exactly the small subcontractors the group is for. Other pages without the invite were checked: contractor, agency and recruiter pages are for hirers, so they were left alone. It claims nothing about member numbers or activity.
