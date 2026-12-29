@@ -34,12 +34,14 @@ const INSURANCE_TITLE: Record<string, string> = {
   'landscape-designer': 'Landscape design help: garden designers and insurance | TLGB',
   ecology: 'Ecologists: insurance and what to check | TLGB',
   consultancy: 'Horticultural and landscape consultants | TLGB',
+  'pest-control': 'Pest controllers: how to choose one and what to check | TLGB',
 };
 const INSURANCE_DESC: Record<string, string> = {
   'landscape-architect': 'Landscape architect insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint.',
   'landscape-designer': 'Landscape design help: what a garden designer produces, how to brief one, when you need a landscape architect, and which insurance to check.',
   ecology: 'Ecologist insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint an ecologist.',
   consultancy: 'Horticultural, garden and landscape consultants: what they advise on, what to check, which insurance to ask about and how to brief one before you appoint.',
+  'pest-control': 'How to choose a pest controller for rats, mice, moles and rabbits: qualifications to ask for, what a written treatment plan covers, and questions to ask first.',
 };
 
 /** Extra questions for the consultancy page, which Google shows for horticultural and garden consulting searches. */
@@ -48,6 +50,13 @@ const CONSULTANCY_FAQS = [
   { q: 'When should I use a garden or grounds consultant?', a: 'Consider one when you need advice that is independent of whoever will do the work, for example before tendering a grounds maintenance contract, when planting keeps failing, or when you want an audit of an existing contractor.' },
   { q: 'How do I brief a consultant?', a: 'Say what the site is, what the problem or decision is, what you need at the end (a report, a specification, a site visit) and by when. Send photographs, plans and any earlier reports.' },
   { q: 'Does The Little Green Book list greenhouse or plant protection consultants?', a: 'Listings depend on who has joined and been checked. Use the search to see consultants near you, and ask each one whether they cover your type of site before you book a visit.' },
+];
+
+/** Extra questions for the pest control page, which Google shows for "pest controller" searches. */
+const PEST_FAQS = [
+  { q: 'How do I choose a pest controller?', a: 'Ask which qualification they hold and whether they belong to a trade body, ask for the certificate, and ask for the treatment plan in writing. Check that they carry public liability insurance and that the treatment suits your site, including any children, pets or wildlife nearby.' },
+  { q: 'What should a pest controller tell me before they start?', a: 'They should say what pest they have found, what treatment they propose, whether it is safe around people, pets and wildlife, how many visits to expect and what you need to do, for example storing food or clearing waste.' },
+  { q: 'Can a pest controller help with moles and rabbits as well as rats?', a: 'Many do rodent work, and some also deal with moles, rabbits and insects. Not every pest controller covers every pest, so say what you have found when you ask for a quote.' },
 ];
 
 /** Extra questions for the garden designer page, which Google shows for "landscape design help". */
@@ -91,6 +100,7 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
     ...tradeFaqs(slug).filter((f) => !f.q.toLowerCase().startsWith('what does')),
     ...(slug === 'landscape-designer' ? DESIGN_HELP_FAQS : []),
     ...(slug === 'consultancy' ? CONSULTANCY_FAQS : []),
+    ...(slug === 'pest-control' ? PEST_FAQS : []),
   ];
   return (
     <div className="narrow">
@@ -121,6 +131,15 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
           <p>Horticultural, garden and landscape consultants give independent advice on plants, soils, turf, trees and the upkeep of grounds. They are usually paid for their advice, not for doing the work, which is why independence matters.</p>
           <p>Typical requests include a written maintenance specification for a tender, a site visit to find out why planting is failing, an audit of an existing grounds contract, or advice on a plant collection or growing space. Tell the consultant what decision the advice must support and agree what you will receive at the end.</p>
           <p>If your question is about design drawings, see <Link href="/trades/landscape-architect">landscape architects</Link> or <Link href="/trades/landscape-designer">garden designers</Link>. For wildlife and planning surveys, see <Link href="/trades/ecology">ecologists</Link>.</p>
+        </>
+      )}
+
+      {slug === 'pest-control' && (
+        <>
+          <h2>Choosing a pest controller: what to expect</h2>
+          <p>A pest controller finds out what is causing the problem, decides on a treatment and, where it suits the job, advises on stopping it coming back. For rats and mice that often means proofing as well as treatment, because poison alone does not fix the way in.</p>
+          <p>Before you book, say what you have seen and where, and whether the site is used by children, pets or the public. Ask what qualification the pest controller holds, whether they belong to a trade body, and for the treatment plan in writing. Keep any certificate they give you.</p>
+          <p>Moles, rabbits and some other animals have their own rules and methods, so ask whether the pest controller covers them. For grounds and building sites, read the <Link href="/guides/pest-control">pest control guide for grounds and sites</Link>.</p>
         </>
       )}
 
