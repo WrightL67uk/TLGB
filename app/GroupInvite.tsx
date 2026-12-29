@@ -1,4 +1,4 @@
-/** Invitation to the free TLGB trades Facebook group, shown at the foot of guides, trade pages, the subcontractor pages, the homepage, looking for work, the toolkit, the guides index, the day rate calculator, the payment dates calculator and the tenders page, the newsletter confirmation page, the accreditation help page and the supply chain finder page. */
+/** Invitation to the free TLGB trades Facebook group, shown at the foot of guides, trade pages, the subcontractor pages, the homepage, looking for work, the toolkit, the guides index, the day rate calculator, the payment dates calculator and the tenders page and each regional tenders page, the newsletter confirmation page, the accreditation help page and the supply chain finder page. */
 export default function GroupInvite({ lead }: { lead?: string }) {
   return (
     <div className="callout group-invite" style={{ marginTop: 32 }}>

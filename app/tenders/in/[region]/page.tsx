@@ -1,4 +1,5 @@
 import Crumbs from '@/app/Crumbs';
+import GroupInvite from '@/app/GroupInvite';
 import { pageTitle, pageDescription } from '@/lib/seoText';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -86,6 +87,8 @@ export default async function RegionTenders({ params }: { params: Promise<{ regi
           <span key={x.slug}>{i ? ' · ' : ''}<Link href={`/tenders/in/${x.slug}`}>{x.name}</Link></span>
         ))}
       </p>
+
+      <GroupInvite lead={`Looking for work in ${r.phrase}?`} />
     </div>
   );
 }
