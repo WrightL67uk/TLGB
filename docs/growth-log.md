@@ -2,6 +2,12 @@
 
 Newest first. One entry per run.
 
+## 2026-12-30
+- Added a free guide, "CIS for landscapers and groundworkers" (/guides/cis-for-landscapers-and-groundworkers): the 20%, 30% and gross payment rates, what the deduction is taken from (labour, not VAT or materials bought and passed on), monthly statements, getting money back, common mistakes and seven FAQs. It ends with the group invite ("Got a CIS question, or a tip for a newer subcontractor?"). It is linked from the guides index, the all pages menu and the sitemap, and links to the day rate and payment dates calculators.
+- Why: CIS is the question every new self-employed landscaping and groundworks sub asks, so it is a real search and gives people a reason to join and swap tips. It gives no figures that change (no turnover thresholds, which are on GOV.UK) and says to check HMRC or an accountant. It claims nothing about member numbers or activity.
+- Page: https://www.tlgb.co.uk/guides/cis-for-landscapers-and-groundworkers
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any; a CIS question thread for the group once the guide is live.
+
 ## 2026-12-29
 - Added the group invite to the foot of every regional tenders page (/tenders/in/[region]), opening "Looking for work in <region>?". It reuses app/GroupInvite.tsx. Nothing else on the page changed (no sign-up, login or pricing behaviour).
 - Why: people who search for landscaping tenders in their area are small trades hunting for work, which is exactly who the group is for, and these pages were the largest set of trade-facing pages still without the invite. It claims nothing about member numbers or activity.

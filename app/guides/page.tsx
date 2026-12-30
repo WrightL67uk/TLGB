@@ -21,6 +21,7 @@ const KNOW_HOW = [
   { href: '/guides/pest-control', title: 'Pest control for grounds and sites', text: 'When to call a pest controller, what to check before you appoint one and what to ask them.' },
   { href: '/guides/choosing-a-landscaping-supplier', title: 'Choosing a landscaping supplier', text: 'How to find suppliers that deliver to you, what to ask before you order and how to compare quotes.' },
   { href: '/guides/hoggin', title: 'Hoggin', text: 'What hoggin is, where it is used for paths and drives, its limits and what to ask a supplier.' },
+  { href: '/guides/cis-for-landscapers-and-groundworkers', title: 'CIS for landscapers and groundworkers', text: 'The 20% and 30% deductions, what they are taken from and how to get money back.' },
   { href: '/guides/retention-ban', title: 'The retention ban', text: 'Where the law has got to, when it could start and what to do now.' },
 ];
 

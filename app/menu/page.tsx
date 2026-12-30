@@ -82,6 +82,7 @@ export default async function HubPage() {
       items: [
         { label: 'Contact us', href: '/contact', note: 'Job seekers, trades, suppliers, agencies and contractors: send us a message and we reply within two working days.', k: 'contact email message enquiry support help get in touch' },
         { label: 'The retention ban', href: '/guides/retention-ban', note: 'Where the Commercial Payments Bill has got to, when the ban could start, and what to do now.', k: 'retention ban commercial payments bill retentions bond defects 60 day payment terms law change' },
+        { label: 'CIS for landscapers and groundworkers', href: '/guides/cis-for-landscapers-and-groundworkers', note: 'The 20% and 30% deductions, what they come off and how to get money back.', k: 'cis construction industry scheme deduction subcontractor tax gross payment status 20% 30% statement' },
         { label: 'All guides', href: '/guides', note: 'Every how-to and know-how guide in one list.' },
         ...HOW_TOS.map((h) => ({ label: `How to: ${h.title}`, href: `/guides/${h.slug}`, note: h.summary, k: 'how to guide help instructions' })),
         { label: 'Finding leads worth chasing', href: '/guides/finding-leads', note: 'Which leads turn into work and how to work each type.' },
