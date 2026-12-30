@@ -32,14 +32,14 @@ export const generateStaticParams = () => TRADES.filter((t) => TRADE_INFO[t.slug
 const INSURANCE_TITLE: Record<string, string> = {
   'landscape-architect': 'Landscape architects: insurance and what to check | TLGB',
   'landscape-designer': 'Landscape design help: garden designers and insurance | TLGB',
-  ecology: 'Ecologists: insurance and what to check | TLGB',
+  ecology: 'Ecological and biodiversity consultants | TLGB',
   consultancy: 'Horticultural and landscape consultants | TLGB',
   'pest-control': 'Pest controllers: how to choose one and what to check | TLGB',
 };
 const INSURANCE_DESC: Record<string, string> = {
   'landscape-architect': 'Landscape architect insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint.',
   'landscape-designer': 'Landscape design help: what a garden designer produces, how to brief one, when you need a landscape architect, and which insurance to check.',
-  ecology: 'Ecologist insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint an ecologist.',
+  ecology: 'Ecological and biodiversity consultants: what they survey, what to check and which insurance to ask about before you appoint an ecologist.',
   consultancy: 'Horticultural, garden and landscape consultants: what they advise on, what to check, which insurance to ask about and how to brief one before you appoint.',
   'pest-control': 'How to choose a pest controller for rats, mice, moles and rabbits: qualifications to ask for, what a written treatment plan covers, and questions to ask first.',
 };
@@ -50,6 +50,13 @@ const CONSULTANCY_FAQS = [
   { q: 'When should I use a garden or grounds consultant?', a: 'Consider one when you need advice that is independent of whoever will do the work, for example before tendering a grounds maintenance contract, when planting keeps failing, or when you want an audit of an existing contractor.' },
   { q: 'How do I brief a consultant?', a: 'Say what the site is, what the problem or decision is, what you need at the end (a report, a specification, a site visit) and by when. Send photographs, plans and any earlier reports.' },
   { q: 'Does The Little Green Book list greenhouse or plant protection consultants?', a: 'Listings depend on who has joined and been checked. Use the search to see consultants near you, and ask each one whether they cover your type of site before you book a visit.' },
+];
+
+/** Extra questions for the ecology page, which Google shows for ecological and biodiversity consultant searches. */
+const ECOLOGY_FAQS = [
+  { q: 'What does an ecological consultant do?', a: 'An ecological consultant surveys a site for habitats and protected species, writes a report that a planning authority can rely on, and advises on how to avoid, reduce or make up for harm to wildlife.' },
+  { q: 'When do I need a biodiversity consultant?', a: 'Often when a development needs planning permission, because the council may ask for an ecological appraisal or a biodiversity net gain assessment. Ask the planning authority what it needs, then ask the consultant whether they have written that kind of report before.' },
+  { q: 'How do I choose an ecological consultant?', a: 'Ask whether they belong to a professional body such as CIEEM, whether they hold the licences needed for any protected species on your site, and whether their surveys fall in the right season. Ask to see a sample report and their insurance certificate.' },
 ];
 
 /** Extra questions for the pest control page, which Google shows for "pest controller" searches. */
@@ -101,6 +108,7 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
     ...(slug === 'landscape-designer' ? DESIGN_HELP_FAQS : []),
     ...(slug === 'consultancy' ? CONSULTANCY_FAQS : []),
     ...(slug === 'pest-control' ? PEST_FAQS : []),
+    ...(slug === 'ecology' ? ECOLOGY_FAQS : []),
   ];
   return (
     <div className="narrow">
@@ -140,6 +148,15 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
           <p>A pest controller finds out what is causing the problem, decides on a treatment and, where it suits the job, advises on stopping it coming back. For rats and mice that often means proofing as well as treatment, because poison alone does not fix the way in.</p>
           <p>Before you book, say what you have seen and where, and whether the site is used by children, pets or the public. Ask what qualification the pest controller holds, whether they belong to a trade body, and for the treatment plan in writing. Keep any certificate they give you.</p>
           <p>Moles, rabbits and some other animals have their own rules and methods, so ask whether the pest controller covers them. For grounds and building sites, read the <Link href="/guides/pest-control">pest control guide for grounds and sites</Link>.</p>
+        </>
+      )}
+
+      {slug === 'ecology' && (
+        <>
+          <h2>Ecological and biodiversity consultants: what they do</h2>
+          <p>An ecological consultant looks at the habitats and wildlife on a site, writes up what is there and says what a project needs to do about it. Typical work is a preliminary ecological appraisal, surveys for protected species and a biodiversity net gain assessment. Biodiversity consultants and ecological consultants are usually the same people under different names.</p>
+          <p>Surveys can only be done at certain times of year, so ask early. Say what the planning authority has asked for, and ask the consultant whether they have written that kind of report before. Check the professional body they belong to and whether any licences needed for protected species work are in place.</p>
+          <p>If your project also needs tree or planting advice, see <Link href="/trades/arb-consultant">arboricultural consultants</Link> and <Link href="/trades/landscape-architect">landscape architects</Link>.</p>
         </>
       )}
 
