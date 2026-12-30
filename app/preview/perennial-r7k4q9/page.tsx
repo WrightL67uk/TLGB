@@ -32,7 +32,7 @@ const HELP = [
 const GET_INVOLVED = [
   { t: 'Donate', d: 'One-off gifts, regular giving, gifts in memory and legacies. Gift Aid can add to what you give.', href: 'https://www.justgiving.com/charity/Perennial', l: 'Give on JustGiving' },
   { t: 'Fundraise', d: 'From a sponsored walk to a bake sale or a team challenge. Landscaping firms have walked hundreds of miles between them for Perennial.', href: 'https://perennial.org.uk/Corporate/corporate-fundraising', l: 'See fundraising ideas' },
-  { t: 'Become a partner', d: 'Businesses of any size can become a Perennial Partner. Partners support the charity and get access to its tools and resources for their own people.', href: 'https://perennial.org.uk/corporate/become-a-partner/', l: 'Partner with Perennial' },
+  { t: 'Become a partner', d: 'Businesses of any size can become a Perennial Partner. Partners support the charity and get access to its tools and resources for their own people.', href: 'https://perennial.org.uk/partners', l: 'Partner with Perennial' },
   { t: 'Speak up for them', d: 'Perennial has a speaker panel for people who can give talks, and attends trade shows around the UK where you can meet the team.', href: 'https://perennial.org.uk/', l: 'Visit perennial.org.uk' },
   { t: 'Visit a garden', d: 'Perennial looks after three gardens: Fullers Mill in Suffolk, The Laskett in Herefordshire and York Gate near Leeds. Visiting supports the charity.', href: 'https://perennial.org.uk/', l: 'Find the gardens' },
   { t: 'Use the support', d: 'The easiest way to help is to pass the helpline number to someone in your team who may need it. Free and confidential.', href: 'https://perennial.org.uk/ways-we-help/how-we-help/', l: 'How Perennial helps' },
@@ -129,7 +129,7 @@ export default function PerennialPreview() {
               Perennial says its partnerships help businesses strengthen staff wellbeing, which supports retention, productivity and morale.
               <small>From Perennial&apos;s corporate partnership information</small>
             </p>
-            <p style={{ marginTop: 18 }}><a className="pn-btn pn-btn-pn" href="https://perennial.org.uk/corporate/" target="_blank" rel="noopener">See Perennial for employers</a></p>
+            <p style={{ marginTop: 18 }}><a className="pn-btn pn-btn-pn" href="https://perennial.org.uk/partners" target="_blank" rel="noopener">See Perennial for employers</a></p>
           </div>
         </div>
       </section>
@@ -221,7 +221,7 @@ export default function PerennialPreview() {
             Information on this page comes from Perennial&apos;s own website and published material:{' '}
             <a href="https://perennial.org.uk/" target="_blank" rel="noopener">perennial.org.uk</a>,{' '}
             <a href="https://perennial.org.uk/about-us/our-impact/innovation-in-services/" target="_blank" rel="noopener">25 years of innovation in services</a>,{' '}
-            <a href="https://perennial.org.uk/corporate/become-a-partner/" target="_blank" rel="noopener">become a partner</a> and{' '}
+            <a href="https://perennial.org.uk/partners" target="_blank" rel="noopener">become a partner</a> and{' '}
             <a href="https://perennial.org.uk/volunteers-make-it-all-possible/" target="_blank" rel="noopener">volunteering</a>.
             Perennial is the working name of the Gardeners&apos; Royal Benevolent Society, registered charity 1155156 (England and Wales) and SC040180 (Scotland).
           </p>
