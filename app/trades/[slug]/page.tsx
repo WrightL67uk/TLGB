@@ -30,6 +30,7 @@ export const generateStaticParams = () => TRADES.filter((t) => TRADE_INFO[t.slug
 
 /** Pages Google already shows for insurance searches get wording that says so. Each title is 60 characters or fewer and each description 160 or fewer. */
 const INSURANCE_TITLE: Record<string, string> = {
+  landscaper: 'What does a landscaper do? Jobs and what to check | TLGB',
   'landscape-architect': 'Landscape architects: insurance and what to check | TLGB',
   'landscape-designer': 'Landscape design help: garden designers and insurance | TLGB',
   ecology: 'Ecological and biodiversity consultants | TLGB',
@@ -37,12 +38,20 @@ const INSURANCE_TITLE: Record<string, string> = {
   'pest-control': 'Pest controllers: how to choose one and what to check | TLGB',
 };
 const INSURANCE_DESC: Record<string, string> = {
+  landscaper: 'What does a landscaper do? The jobs they take on, how they differ from gardeners and designers, which checks and insurance to ask about before you hire one.',
   'landscape-architect': 'Landscape architect insurance explained: professional indemnity and public liability, what clients ask to see, and what else to check before you appoint.',
   'landscape-designer': 'Landscape design help: what a garden designer produces, how to brief one, when you need a landscape architect, and which insurance to check.',
   ecology: 'Ecological and biodiversity consultants: what they survey, what to check and which insurance to ask about before you appoint an ecologist.',
   consultancy: 'Horticultural, garden and landscape consultants: what they advise on, what to check, which insurance to ask about and how to brief one before you appoint.',
   'pest-control': 'How to choose a pest controller for rats, mice, moles and rabbits: qualifications to ask for, what a written treatment plan covers, and questions to ask first.',
 };
+
+/** Extra questions for the landscaper page, which Google shows for "what does a landscaper do" searches. */
+const LANDSCAPER_FAQS = [
+  { q: 'What do landscapers do day to day?', a: 'It depends on the job. A landscaper might prepare ground, lay turf or topsoil, plant beds, build paths, patios and walls, put up fencing and sort out drainage. Some work mainly on gardens and others on commercial sites, so ask whether they have done work like yours.' },
+  { q: 'What is the difference between a landscaper and a gardener?', a: 'A landscaper builds or changes a space, for example paving, turfing, fencing and new planting. A gardener looks after a space that already exists, such as mowing, pruning and weeding. Some businesses do both, so say which you need.' },
+  { q: 'Do landscapers design the garden as well?', a: 'Some do, but many build to a plan from a garden designer or landscape architect. If you want a design first, ask whether the landscaper offers one or whether you need a separate designer.' },
+];
 
 /** Extra questions for the consultancy page, which Google shows for horticultural and garden consulting searches. */
 const CONSULTANCY_FAQS = [
@@ -107,6 +116,7 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
     ...tradeFaqs(slug).filter((f) => !f.q.toLowerCase().startsWith('what does')),
     ...(slug === 'landscape-designer' ? DESIGN_HELP_FAQS : []),
     ...(slug === 'consultancy' ? CONSULTANCY_FAQS : []),
+    ...(slug === 'landscaper' ? LANDSCAPER_FAQS : []),
     ...(slug === 'pest-control' ? PEST_FAQS : []),
     ...(slug === 'ecology' ? ECOLOGY_FAQS : []),
   ];
@@ -130,6 +140,14 @@ export default async function TradeInfoPage({ params }: { params: Promise<{ slug
           <p>A garden or landscape designer works out how a space should be laid out and planted before anyone builds it. The usual result is a layout plan, a planting plan and notes for whoever does the work.</p>
           <p>To get the most from a designer, tell them how you use the space, what you want to keep, your budget range and your timescale. Photographs, and any detail you know about shade, soil and which way the garden faces, save time at the first visit.</p>
           <p>Some designers work on design only and others also manage the build, so ask which is on offer. For larger schemes, planning application drawings or tender packages, you are more likely to need a <Link href="/trades/landscape-architect">landscape architect</Link>.</p>
+        </>
+      )}
+
+      {slug === 'landscaper' && (
+        <>
+          <h2>What does a landscaper do?</h2>
+          <p>A landscaper builds or changes outdoor space. That can mean preparing the ground, laying turf or topsoil, planting beds, building paths, patios and walls, putting up fencing and dealing with drainage. Some landscapers work mainly on home gardens and others on commercial sites, so ask whether they have done work like yours.</p>
+          <p>A landscaper is not the same as a gardener, who looks after a space that already exists, or a designer, who plans it. For a plan before the build, see <Link href="/trades/landscape-designer">garden designers</Link> or <Link href="/trades/landscape-architect">landscape architects</Link>. For ongoing upkeep, see <Link href="/trades/grounds-maintenance">grounds maintenance</Link>.</p>
         </>
       )}
 
