@@ -335,6 +335,7 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
           {(seekersWaiting ?? 0) > 0 && <span className="count"> {seekersWaiting} waiting</span>}
         </Link>
         <Link href="/admin/usage">Tool usage</Link>
+        <Link href="/admin/cancellations">Cancellations</Link>
         <Link href="/admin/waitlist">Waiting list</Link>
         <Link href="/admin/newsletter">Newsletter</Link>
         <Link href="/admin/vacancies">Vacancies</Link>

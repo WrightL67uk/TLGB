@@ -86,6 +86,25 @@ async function applySupplierSubscription(sub: Json) {
   }
 }
 
+/** Makes sure every member cancellation shows on the admin Cancellations page, even if they skipped our own
+ *  "why are you leaving" page. Stripe's own reason (if it asked) is kept. One row per subscription. */
+async function noteCancellation(sub: Json, b: { id: string; trading_name: string }) {
+  if (!sub.cancel_at_period_end && sub.status !== 'canceled') return;
+  const since = new Date(Date.now() - 90 * 86_400_000).toISOString();
+  const { data: seen } = await db().from('cancellation_feedback').select('id').eq('subscription_id', sub.id).gte('created_at', since).limit(1);
+  if (seen && seen.length) return;
+  const fb = sub.cancellation_details?.feedback as string | undefined;
+  const map: Record<string, string> = { too_expensive: 'too_expensive', missing_features: 'no_tenders', switched_service: 'found_other', unused: 'too_busy', customer_service: 'hard_to_use', too_complex: 'hard_to_use', low_quality: 'no_work', other: 'other' };
+  await db().from('cancellation_feedback').insert({
+    business_id: b.id,
+    business_name: b.trading_name,
+    subscription_id: sub.id,
+    source: 'stripe',
+    reason: fb && map[fb] ? map[fb] : 'not_given',
+    detail: typeof sub.cancellation_details?.comment === 'string' ? sub.cancellation_details.comment.slice(0, 1000) : null,
+  });
+}
+
 async function applySubscription(sub: Json) {
   if (sub.metadata?.agency_id) return applyAgencySubscription(sub);
   if (sub.metadata?.supplier_id) return applySupplierSubscription(sub);
@@ -100,6 +119,7 @@ async function applySubscription(sub: Json) {
     ...(sub.metadata?.plan === 'pro' || sub.metadata?.plan === 'verified' ? { plan: sub.metadata.plan } : {}),
     ...(sub.metadata?.interval === 'month' || sub.metadata?.interval === 'year' ? { billing_interval: sub.metadata.interval } : {}),
   }).eq('id', b.id);
+  await noteCancellation(sub, b).catch((err) => console.error('cancellation note failed', err));
   if (status !== b.subscription_status) {
     await db().from('review_events').insert({ business_id: b.id, action: 'billing', actor: 'stripe', detail: `Membership ${b.subscription_status} to ${status}` });
     if (status === 'active' && (b.subscription_status === 'none' || b.subscription_status === 'cancelled')) {

@@ -161,8 +161,11 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
                 <form method="post" action="/api/billing/portal">
                   <input type="hidden" name="business_id" value={b.id} />
                   <button type="submit">Manage billing</button>
-                  <span className="muted small"> Change your card, download invoices or cancel.</span>
+                  <span className="muted small"> Change your card or download invoices.</span>
                 </form>
+              )}
+              {b.stripe_customer_id && b.stripe_subscription_id && (
+                <p className="small" style={{ marginTop: 10 }}><Link href={`/account/${b.id}/cancel`}>Cancel my membership</Link></p>
               )}
               {pricing.mode === 'plans' && b.plan === 'verified' && b.stripe_subscription_id && stripeEnabled() && (
                 <form method="post" action="/api/billing/upgrade" style={{ marginTop: 12 }}>
