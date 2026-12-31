@@ -2,6 +2,12 @@
 
 Newest first. One entry per run.
 
+## 2026-12-31
+- Added a free guide, "Self assessment for landscapers and groundworkers" (/guides/self-assessment-for-landscapers-and-groundworkers): the 31 January online deadline, the 6 April to 5 April tax year, what to gather (invoices, CIS statements, cost receipts, NI number and UTR), why to file early, what to do if late, common mistakes and seven FAQs. It ends with the group invite ("Sorting your tax return, or got a tip for a newer subcontractor?"). It is linked from the guides index, the all pages menu and the sitemap, and links to the CIS guide and both calculators.
+- Why: the deadline is a month away, so self-employed subcontractors are searching for it now, and it follows on from the CIS guide. It gives a reason to join and swap tips. It gives no rates, penalty amounts or thresholds (those are on GOV.UK) and claims nothing about member numbers or activity.
+- Page: https://www.tlgb.co.uk/guides/self-assessment-for-landscapers-and-groundworkers
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any; a "tax return week" thread in the group in January.
+
 ## 2026-12-30
 - Added a free guide, "CIS for landscapers and groundworkers" (/guides/cis-for-landscapers-and-groundworkers): the 20%, 30% and gross payment rates, what the deduction is taken from (labour, not VAT or materials bought and passed on), monthly statements, getting money back, common mistakes and seven FAQs. It ends with the group invite ("Got a CIS question, or a tip for a newer subcontractor?"). It is linked from the guides index, the all pages menu and the sitemap, and links to the day rate and payment dates calculators.
 - Why: CIS is the question every new self-employed landscaping and groundworks sub asks, so it is a real search and gives people a reason to join and swap tips. It gives no figures that change (no turnover thresholds, which are on GOV.UK) and says to check HMRC or an accountant. It claims nothing about member numbers or activity.
