@@ -18,6 +18,7 @@ export default async function AdminCancellations() {
     <div>
       <p><Link href="/admin">&larr; Back to listings</Link></p>
       <h1>Cancellations</h1>
+      <p><Link href="/admin/cancellations/preview">See the page members get before cancelling</Link></p>
       <p>
         Why members cancel. Answers come from the page shown before cancelling. If someone skips it, or cancels some other way, the row still appears with &ldquo;No reason given&rdquo;.
         A failed payment is not a cancellation and is not listed here.
