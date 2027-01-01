@@ -22,7 +22,7 @@ export default async function Consent({ searchParams }: { searchParams: Promise<
     <div style={{ maxWidth: 520 }}>
       <h1>Connect {client?.client_name ?? 'an AI assistant'} to your TLGB account?</h1>
       <p>You are logged in as <strong>{email}</strong> ({names.join(', ')}).</p>
-      <p>If you approve, it will be able to <strong>read</strong> your listing, your insurance and accreditation expiry dates, your payment tracker, your supplier price requests and the leads that match your trades.</p>
+      <p>If you approve, it will be able to <strong>read</strong> your listing, your insurance, accreditation, compliance document and staff ticket expiry dates, your payment tracker, your supplier price requests and the leads that match your trades.</p>
       <p>It cannot change anything, and it cannot see or do anything to do with payments, refunds or your card. You can stop it at any time by changing your login or letting the connection expire after 30 days.</p>
       <form method="post" action="/oauth/authorize/decision" style={{ display: 'flex', gap: 12, marginTop: 16 }}>
         <input type="hidden" name="r" value={reqRow.id} />

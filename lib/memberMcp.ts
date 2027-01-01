@@ -4,6 +4,8 @@ import { siteUrl } from './config';
 import { businessPath } from './businessUrl';
 import { isPaid } from './membership';
 import { expiryItems, daysUntil, fmtDate } from './expiries';
+import { qualLabel } from './teamTypes';
+import { docType } from './complianceTypes';
 import { keyDates, SCHEME_TERMS, todayUK, ukDay, money, type Terms } from './payDates';
 
 // Member-only, read-only AI connector. Every tool reads only rows that belong to the signed-in member's email.
@@ -22,13 +24,19 @@ const none = { type: 'object', properties: {}, additionalProperties: false };
 export const MEMBER_TOOLS = [
   { name: 'my_listing', description: 'Show the signed-in member\'s own TLGB listing: status, trades, accreditations, insurance cover and whether it is live.', inputSchema: none, annotations: RO },
   { name: 'my_expiries', description: 'List the member\'s insurance and accreditation expiry dates, soonest first, with days remaining. Use this to say what needs renewing.', inputSchema: none, annotations: RO },
+  { name: 'my_team_tickets', description: 'List staff cards, tickets and training (CSCS, NPTC, first aid and so on) with expiry dates, soonest first. Can filter to a person, or to those expiring within a number of days. Use it to answer "whose ticket runs out next" or "who needs renewing this quarter".',
+    inputSchema: { type: 'object', properties: { person: { type: 'string', description: 'Optional part of a staff member\'s name.' }, within_days: { type: 'integer', minimum: 1, maximum: 730, description: 'Only show tickets that expire within this many days (or have already expired).' } }, additionalProperties: false }, annotations: RO },
+  { name: 'my_team', description: 'List each staff member with their role and which tickets they hold, so gaps are easy to spot.', inputSchema: none, annotations: RO },
+  { name: 'whats_next_to_expire', description: 'The single most urgent renewals across everything: insurance, accreditations, compliance documents and staff tickets, soonest first. Use it for "what do I need to renew next".',
+    inputSchema: { type: 'object', properties: { max_results: { type: 'integer', minimum: 1, maximum: 25, default: 8 } }, additionalProperties: false }, annotations: RO },
+  { name: 'my_documents', description: 'List the documents in the member\'s compliance pack (insurance certificates, policies, RAMS and so on) with type, expiry date and whether our team has checked them. Does not return the files themselves.', inputSchema: none, annotations: RO },
   { name: 'my_payments', description: 'Show the member\'s payment tracker: each job, which applications are unpaid, and the due date, payment notice date and final date under the Construction Act. Paid members only. Read only: it does not chase anyone or send anything.', inputSchema: none, annotations: RO },
   { name: 'my_price_requests', description: 'List the member\'s recent supplier price requests and their status.', inputSchema: none, annotations: RO },
   { name: 'find_leads', description: 'Find open public-sector tenders and leads that match the member\'s trades. Paid members only.',
     inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Optional words to look for in the title, for example "planting".' }, max_results: { type: 'integer', minimum: 1, maximum: 15, default: 8 } }, additionalProperties: false }, annotations: RO },
 ];
 
-const INSTRUCTIONS = 'Read-only access to one TLGB member\'s own account. Use my_expiries to say what needs renewing, my_payments to see unpaid applications and Construction Act dates, and find_leads for tenders that match their trades. You cannot change anything. Never guess figures: quote what the tools return, and say so if something is missing.';
+const INSTRUCTIONS = 'Read-only access to one TLGB member\'s own account. Use whats_next_to_expire for what to renew next, my_team_tickets for staff card and ticket expiries, my_expiries for insurance and accreditations, my_payments to see unpaid applications and Construction Act dates, and find_leads for tenders that match their trades. You cannot change anything. Never guess figures: quote what the tools return, and say so if something is missing.';
 
 async function mine(email: string): Promise<B[]> {
   const { data } = await db().from('businesses')
@@ -93,6 +101,62 @@ async function leads(bs: B[], a: Json) {
     `${i + 1}. ${l.title}${l.buyer ? ` (${l.buyer})` : ''}\n   ${[l.kind, l.region, l.value_amount ? `value ${money(Number(l.value_amount))}` : '', l.deadline ? `deadline ${String(l.deadline).slice(0, 10)}` : ''].filter(Boolean).join(', ')}${l.url ? `\n   ${l.url}` : ''}`)].join('\n');
 }
 
+
+const dleft = (d: string) => daysUntil(d);
+const when = (d: number) => (d < 0 ? `expired ${-d} days ago` : d === 0 ? 'expires today' : `${d} days left`);
+
+async function quals(b: B) {
+  const { data } = await db().from('team_quals').select('qual_type, detail, number, expiry, person_id').eq('business_id', b.id);
+  const { data: people } = await db().from('team_people').select('id, name, role').eq('business_id', b.id);
+  const byId = new Map((people ?? []).map((p) => [p.id as string, p]));
+  return { people: people ?? [], rows: (data ?? []).map((q) => ({ ...q, person: (byId.get(q.person_id as string)?.name as string) ?? 'Unknown', type: `${qualLabel(q.qual_type as string)}${q.detail ? ` (${q.detail})` : ''}` })) };
+}
+
+async function teamTickets(bs: B[], a: Json) {
+  const who = str(a.person, 60).toLowerCase();
+  const within = Number(a.within_days) || null;
+  const out: string[] = [];
+  for (const b of bs) {
+    const { rows } = await quals(b);
+    let list = rows.filter((r) => !who || r.person.toLowerCase().includes(who));
+    const noExpiry = list.filter((r) => !r.expiry).length;
+    list = list.filter((r) => r.expiry).sort((x, y) => (x.expiry as string).localeCompare(y.expiry as string));
+    if (within) list = list.filter((r) => dleft(r.expiry as string) <= within);
+    out.push(`${b.trading_name}:`, ...(list.length ? list.slice(0, 40).map((r) => `- ${r.person}: ${r.type}, ${fmtDate(r.expiry as string)} (${when(dleft(r.expiry as string))})`) : ['- Nothing matching']), ...(noExpiry && !within ? [`(${noExpiry} more entries have no expiry date)`] : []));
+  }
+  return out.join('\n');
+}
+
+async function team(b: B) {
+  const { people, rows } = await quals(b);
+  if (!people.length) return `${b.trading_name}: no staff recorded in Team and training.`;
+  return [`${b.trading_name}: ${people.length} people`, ...people.map((p) => {
+    const mine = rows.filter((r) => r.person_id === p.id);
+    return `- ${p.name}${p.role ? ` (${p.role})` : ''}: ${mine.length ? mine.map((r) => `${r.type}${r.expiry ? ` ${fmtDate(r.expiry as string)}` : ''}`).join('; ') : 'no tickets recorded'}`;
+  })].join('\n');
+}
+
+async function docs(b: B) {
+  const { data } = await db().from('compliance_docs').select('doc_type, title, expiry, status').eq('business_id', b.id).is('archived_at', null).order('expiry', { ascending: true, nullsFirst: false }).limit(60);
+  if (!data?.length) return `${b.trading_name}: no documents in the compliance pack.`;
+  return [`${b.trading_name}:`, ...data.map((d) => `- ${d.title} (${docType(d.doc_type as string)?.label ?? d.doc_type}): ${d.expiry ? `${fmtDate(d.expiry as string)}, ${when(dleft(d.expiry as string))}` : 'no expiry'}; ${d.status === 'checked' ? 'checked by our team' : d.status === 'pending' ? 'waiting for our check' : d.status === 'rejected' ? 'not accepted' : 'provided by you'}`)].join('\n');
+}
+
+async function nextUp(bs: B[], a: Json) {
+  const max = Math.min(Math.max(Number(a.max_results) || 8, 1), 25);
+  const items: { who: string; what: string; expiry: string }[] = [];
+  for (const b of bs) {
+    for (const i of expiryItems(b)) items.push({ who: b.trading_name, what: i.label, expiry: i.expiry });
+    const { rows } = await quals(b);
+    for (const r of rows) if (r.expiry) items.push({ who: `${r.person}`, what: r.type, expiry: r.expiry as string });
+    const { data } = await db().from('compliance_docs').select('title, expiry').eq('business_id', b.id).is('archived_at', null).not('expiry', 'is', null);
+    for (const d of data ?? []) items.push({ who: b.trading_name, what: `Document: ${d.title}`, expiry: d.expiry as string });
+  }
+  items.sort((x, y) => x.expiry.localeCompare(y.expiry));
+  if (!items.length) return 'No expiry dates are recorded yet.';
+  return ['Soonest to expire first:', ...items.slice(0, max).map((i, n) => `${n + 1}. ${i.what} (${i.who}): ${fmtDate(i.expiry)}, ${when(dleft(i.expiry))}`)].join('\n');
+}
+
 async function run(name: string, email: string, a: Json): Promise<string> {
   const bs = await mine(email);
   if (!bs.length) return 'No TLGB listing is linked to this login.';
@@ -107,6 +171,10 @@ async function run(name: string, email: string, a: Json): Promise<string> {
       return p.length ? (await Promise.all(p.map(payments))).join('\n\n') : 'The payment tracker is part of paid membership. This account is not a paying member.';
     }
     case 'my_price_requests': return (await Promise.all(bs.map(priceRequests))).join('\n\n');
+    case 'my_team_tickets': return teamTickets(bs, a);
+    case 'my_team': return (await Promise.all(bs.map(team))).join('\n\n');
+    case 'my_documents': return (await Promise.all(bs.map(docs))).join('\n\n');
+    case 'whats_next_to_expire': return nextUp(bs, a);
     case 'find_leads': return leads(bs, a);
     default: throw new Error('unknown tool');
   }

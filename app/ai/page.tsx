@@ -35,7 +35,7 @@ export default function AiPage() {
 
       <h2>For TLGB members: your own account</h2>
       <p>
-        Members can also connect a second, private connector that lets their assistant read their own account: insurance and accreditation expiry dates, the payment tracker with Construction Act dates, supplier price requests, and open leads matching their trades. It is read-only, and you approve it by logging in with your usual TLGB email link.
+        Members can also connect a second, private connector that lets their assistant read their own account: insurance, accreditation and staff ticket expiry dates (for example whose CSCS card runs out next), the payment tracker with Construction Act dates, supplier price requests, and open leads matching their trades. It is read-only, and you approve it by logging in with your usual TLGB email link.
       </p>
       <p><code style={{ padding: '6px 10px', background: '#f4f3ec', borderRadius: 6, wordBreak: 'break-all' }}>https://www.tlgb.co.uk/mcp/member</code></p>
       <p>Add it the same way as above. When your assistant asks you to sign in, log in with the email on your membership and choose &ldquo;Yes, connect it&rdquo;. The connection lasts 30 days. It cannot change anything, and it never touches payments or your card.</p>
