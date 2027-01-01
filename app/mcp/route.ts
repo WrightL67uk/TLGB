@@ -14,8 +14,11 @@ const CORS = {
 
 export function OPTIONS() { return new NextResponse(null, { status: 204, headers: CORS }); }
 
-// No server-sent streams here, so a GET is politely refused as the protocol allows
-export function GET() { return new NextResponse(null, { status: 405, headers: { ...CORS, Allow: 'POST, OPTIONS' } }); }
+// Browsers get sent to the how-to page. Streams are not offered, so other GETs are politely refused as the protocol allows.
+export function GET(req: NextRequest) {
+  if ((req.headers.get('accept') ?? '').includes('text/html')) return NextResponse.redirect(new URL('/ai', req.url), 302);
+  return new NextResponse(null, { status: 405, headers: { ...CORS, Allow: 'POST, OPTIONS' } });
+}
 
 export async function POST(req: NextRequest) {
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
