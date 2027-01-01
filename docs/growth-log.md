@@ -2,6 +2,22 @@
 
 Newest first. One entry per run.
 
+## 2027-01-01
+- Wrote a "tax return week" thread for Ed to paste into the group (no site change). Text below.
+- Why: the 31 January online deadline is a month away and the free self assessment guide (/guides/self-assessment-for-landscapers-and-groundworkers) went live yesterday, so the thread gives that guide a home in the group and a reason for newer subcontractors to join and ask. It asks for tips and what people wish they had known, not amounts or personal figures, and it gives no tax advice. It claims nothing about member numbers or activity.
+- Use: post in the group as Ed on Monday 4 January, or any evening that week. Reply to the first few comments yourself, and pin it until the end of January if you like.
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any.
+
+Text:
+
+31 January is the deadline for the online tax return, so it is worth a look this month rather than the last weekend.
+
+What is the one thing you wish someone had told you in your first year of self-employment? It could be keeping receipts, setting money aside, your CIS statements, or using an accountant.
+
+Say your trade first, for example "fencing: photograph every receipt the same day". No amounts, names of firms or personal details, please, and check anything specific with HMRC or an accountant.
+
+There are free plain guides on our site if you are not sure where to start: tlgb.co.uk/guides/self-assessment-for-landscapers-and-groundworkers and tlgb.co.uk/guides/cis-for-landscapers-and-groundworkers
+
 ## 2026-12-31
 - Added a free guide, "Self assessment for landscapers and groundworkers" (/guides/self-assessment-for-landscapers-and-groundworkers): the 31 January online deadline, the 6 April to 5 April tax year, what to gather (invoices, CIS statements, cost receipts, NI number and UTR), why to file early, what to do if late, common mistakes and seven FAQs. It ends with the group invite ("Sorting your tax return, or got a tip for a newer subcontractor?"). It is linked from the guides index, the all pages menu and the sitemap, and links to the CIS guide and both calculators.
 - Why: the deadline is a month away, so self-employed subcontractors are searching for it now, and it follows on from the CIS guide. It gives a reason to join and swap tips. It gives no rates, penalty amounts or thresholds (those are on GOV.UK) and claims nothing about member numbers or activity.
