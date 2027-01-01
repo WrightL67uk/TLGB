@@ -5,6 +5,7 @@ import { stripe, stripeEnabled } from '@/lib/stripe';
 import { siteUrl } from '@/lib/config';
 import { db } from '@/lib/supabase';
 import { CANCEL_REASONS, RETURN_OPTIONS } from '@/lib/cancelReasons';
+import { stayOfferAvailable } from '@/lib/retention';
 
 export const runtime = 'nodejs';
 
@@ -20,15 +21,21 @@ export async function POST(req: NextRequest) {
   const sub = b.stripe_subscription_id;
   if (!stripeEnabled() || !customer) return NextResponse.redirect(new URL(`/account/${id}`, req.url), 303);
 
+  // "go" means they saw the offer and said no thanks, so nothing is saved twice
+  const go = fd?.get('go') === '1';
+  let offerFor: string | null = null;
+  let offerReason = '';
+
   // Feedback is best effort. A failure here must never get in the way of cancelling.
-  try {
+  if (!go) try {
     const reason = String(fd?.get('reason') ?? '');
     const detail = String(fd?.get('detail') ?? '').trim().slice(0, 1000);
     const ret = String(fd?.get('would_return') ?? '');
     const okReason = CANCEL_REASONS.some((r) => r.key === reason);
     const okRet = RETURN_OPTIONS.some((r) => r.key === ret);
+    offerReason = okReason ? reason : '';
     if (okReason || detail || okRet) {
-      await db().from('cancellation_feedback').insert({
+      const { data: row } = await db().from('cancellation_feedback').insert({
         business_id: b.id,
         business_name: b.trading_name,
         subscription_id: sub ?? null,
@@ -36,10 +43,21 @@ export async function POST(req: NextRequest) {
         reason: okReason ? reason : 'not_given',
         detail: detail || null,
         would_return: okRet ? ret : null,
-      });
+      }).select('id').single();
+      offerFor = row?.id ?? null;
     }
   } catch (err) {
     console.error('cancellation feedback not saved', err);
+  }
+
+  // Offer a way to stay, unless they are closing down or retiring, or have already had it
+  if (!go && offerReason !== 'closing') {
+    try {
+      if (await stayOfferAvailable(b)) {
+        if (offerFor) await db().from('cancellation_feedback').update({ offer_shown: true }).eq('id', offerFor);
+        return NextResponse.redirect(new URL(`/account/${id}/cancel/offer${offerFor ? `?f=${offerFor}` : ''}`, req.url), 303);
+      }
+    } catch (err) { console.error('stay offer check failed', err); }
   }
 
   const back = `${siteUrl()}/account/${id}`;

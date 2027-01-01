@@ -4,7 +4,7 @@ import { reasonLabel } from '@/lib/cancelReasons';
 
 export const dynamic = 'force-dynamic';
 
-type Row = { id: string; business_id: string | null; business_name: string | null; source: string; reason: string; detail: string | null; would_return: string | null; created_at: string };
+type Row = { id: string; business_id: string | null; business_name: string | null; source: string; reason: string; detail: string | null; would_return: string | null; offer_shown?: boolean; accepted_offer?: boolean; created_at: string };
 
 export default async function AdminCancellations() {
   const { data, error } = await db().from('cancellation_feedback').select('*').order('created_at', { ascending: false }).limit(500);
@@ -36,7 +36,7 @@ export default async function AdminCancellations() {
 
           <h2>Every cancellation</h2>
           <table>
-            <thead><tr><th>Date</th><th>Member</th><th>Reason</th><th>Their words</th><th>Would return</th></tr></thead>
+            <thead><tr><th>Date</th><th>Member</th><th>Reason</th><th>Their words</th><th>Would return</th><th>Half price offer</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id}>
@@ -45,6 +45,7 @@ export default async function AdminCancellations() {
                   <td>{reasonLabel(r.reason)}</td>
                   <td>{r.detail ?? ''}</td>
                   <td>{r.would_return ?? ''}</td>
+                  <td>{r.accepted_offer ? 'Took it, stayed' : r.offer_shown ? 'Shown, declined' : ''}</td>
                 </tr>
               ))}
             </tbody>
