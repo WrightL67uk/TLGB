@@ -336,6 +336,7 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
         </Link>
         <Link href="/admin/usage">Tool usage</Link>
         <Link href="/admin/cancellations">Cancellations</Link>
+        <Link href="/admin/ai-usage">AI connector</Link>
         <Link href="/admin/waitlist">Waiting list</Link>
         <Link href="/admin/newsletter">Newsletter</Link>
         <Link href="/admin/vacancies">Vacancies</Link>
