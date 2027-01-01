@@ -4,8 +4,8 @@ import '../../resources.css';
 import FaqList from '@/app/FaqList';
 
 export const metadata = {
-  title: 'How to choose a landscaping supplier: what to ask before you order | TLGB',
-  description: 'How to find and compare landscaping suppliers for topsoil, turf, plants, paving and fencing: what to ask about delivery, stock, samples, quotes and returns.',
+  title: 'Choosing a landscaping supplier: questions and example | TLGB',
+  description: 'How a landscaping business can choose a supplier for topsoil, turf, plants, paving or fencing: best practice questions, a worked example and comparing quotes.',
   alternates: { canonical: '/guides/choosing-a-landscaping-supplier' },
 };
 
@@ -15,6 +15,9 @@ const FAQS = [
   { q: 'What should a supplier quote include?', a: 'The product and grade, the quantity and unit, the delivery charge, any minimum order, the vehicle that will arrive, and how long the quote stays valid. If any of these are missing, ask.' },
   { q: 'Can I ask for a sample before ordering?', a: 'Yes, and for products where colour or grading matters, such as topsoil, stone or paving, you should. Ask whether the sample matches what will be delivered.' },
   { q: 'What if the load is wrong or damaged?', a: 'Check the delivery against your order before the vehicle leaves, and note any problem on the delivery note. Contact the supplier straight away and keep photos. Ask about their returns policy before you order, not after.' },
+  { q: 'What are the best practices for choosing a supplier for a landscaping business?', a: 'Write down exactly what you need, ask every supplier the same questions, compare the total cost delivered, ask for a sample where grade or colour matters, and check how they handle returns before you order. Keep the quotes and delivery notes for each job.' },
+  { q: 'How do I find suppliers for my landscaping business?', a: 'Search the supplier directory by postcode or browse by product, then shortlist two or three that deliver to your sites. Ask each for the same written quote. Suppliers that deliver to where you work matter more than the nearest on a map.' },
+  { q: 'How do I choose a landscaper rather than a supplier?', a: 'A landscaper installs the work and a supplier sells the materials. To choose a landscaper, compare written quotes, ask about insurance and accreditations, and look at recent similar work. See the guide to finding and checking a landscaping subcontractor.' },
   { q: 'How do I compare two suppliers fairly?', a: 'Compare the total cost delivered, not just the price per tonne or per unit. Include the delivery charge, the minimum order, lead time and any charge for pallets or bulk bags.' },
 ];
 
@@ -24,7 +27,7 @@ export default function ChoosingSupplierGuide() {
     '@type': 'Article',
     headline: 'How to choose a landscaping supplier: what to ask before you order',
     datePublished: '2026-12-20',
-    dateModified: '2026-12-20',
+    dateModified: '2027-01-01',
     author: { '@type': 'Organization', name: 'The Little Green Book' },
     publisher: { '@type': 'Organization', name: 'The Little Green Book' },
   };
@@ -86,6 +89,22 @@ export default function ChoosingSupplierGuide() {
         Put the quotes side by side and compare the total cost delivered, not just the headline price per unit. Delivery, pallet
         or bulk bag charges and minimum orders can change which supplier is cheapest. If one quote looks very different from the
         others, check that it is for the same product and quantity.
+      </p>
+
+      <h2>An example: choosing a topsoil supplier</h2>
+      <p>
+        Say a landscaping business needs topsoil for a planting bed and a lawn at a customer&rsquo;s house. It writes down the
+        product (screened topsoil), the quantity and unit, the delivery postcode and the date, then sends the same request to three
+        suppliers from the <Link href="/suppliers/type/topsoil-and-aggregates">topsoil and aggregates list</Link>.
+      </p>
+      <ol>
+        <li>One supplier does not deliver that far, so it drops out at once.</li>
+        <li>The other two quote. One price looks lower, but it leaves out delivery and is for bulk bags, not a loose load. Asked again for the same terms, the two are much closer.</li>
+        <li>The business asks both for a sample and for the grade and source of the soil, and picks the one whose sample suits the planting.</li>
+        <li>It confirms the delivery day and the vehicle in writing, and checks the load against the order when it arrives.</li>
+      </ol>
+      <p>
+        The example is only an illustration of the method. The same steps work for turf, paving, fencing or plants.
       </p>
 
       <h2>On the day of delivery</h2>
