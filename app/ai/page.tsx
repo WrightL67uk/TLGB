@@ -33,6 +33,13 @@ export default function AiPage() {
         <li>&ldquo;What does TLGB check before listing a business?&rdquo;</li>
       </ul>
 
+      <h2>For TLGB members: your own account</h2>
+      <p>
+        Members can also connect a second, private connector that lets their assistant read their own account: insurance and accreditation expiry dates, the payment tracker with Construction Act dates, supplier price requests, and open leads matching their trades. It is read-only, and you approve it by logging in with your usual TLGB email link.
+      </p>
+      <p><code style={{ padding: '6px 10px', background: '#f4f3ec', borderRadius: 6, wordBreak: 'break-all' }}>https://www.tlgb.co.uk/mcp/member</code></p>
+      <p>Add it the same way as above. When your assistant asks you to sign in, log in with the email on your membership and choose &ldquo;Yes, connect it&rdquo;. The connection lasts 30 days. It cannot change anything, and it never touches payments or your card.</p>
+
       <h2>What it shares, and what it does not</h2>
       <p>
         It only returns what anyone can already see on the website: business names, trades, accreditations, public liability cover, rough distance and a link to the full listing. It is read-only, it cannot change anything, and it does not share contact details, member tenders or anyone&rsquo;s private information.
