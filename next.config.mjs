@@ -14,6 +14,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The newsletter section is now the magazine; links already emailed keep working.
+      { source: '/newsletter', destination: '/magazine', permanent: true },
+      { source: '/newsletter/:path*', destination: '/magazine/:path*', permanent: true },
       // The Help board was renamed the Help Hub; old links keep working.
       { source: '/help-board', destination: '/help-hub', permanent: true },
       { source: '/help-board/:path*', destination: '/help-hub/:path*', permanent: true },

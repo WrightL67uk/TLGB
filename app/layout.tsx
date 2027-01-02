@@ -104,7 +104,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/supply-chains">Supply chain finder</Link>
                 <Link href="/accreditation-help">Accreditation help</Link>
                 <Link href="/tour">See how it works</Link>
-                <Link href="/newsletter">Newsletter</Link>
+                <Link href="/magazine">Magazine</Link>
               </div>
               <div>
                 <h3>Join</h3>

@@ -9,7 +9,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
       {sp.state === 'done' ? (
         <>
           <h1>You have been unsubscribed</h1>
-          <p className="lead">You will not get any more newsletters from us. Sorry to see you go.</p>
+          <p className="lead">You will not get any more magazine emails from us. Sorry to see you go.</p>
           <p><Link href="/">Back to the home page</Link></p>
         </>
       ) : sp.state === 'bad' || !sp.id ? (
@@ -20,7 +20,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
       ) : (
         <>
           <h1>Unsubscribe</h1>
-          <p className="lead">Press the button to stop receiving the Little Green Book newsletter.</p>
+          <p className="lead">Press the button to stop receiving the Little Green Book magazine.</p>
           <form method="post" action="/api/newsletter/unsubscribe">
             <input type="hidden" name="id" value={sp.id} />
             <button type="submit">Unsubscribe me</button>

@@ -1375,12 +1375,12 @@ ${m.reason ? `<p>Their reason: ${esc(m.reason).replace(/\n/g, '<br>')}</p>` : ''
 export async function emailAdminContributor(m: { name: string; email: string; business?: string; website?: string }) {
   await send(
     CONTACT_RECIPIENTS,
-    `Newsletter: ${m.name} would like to write an article`,
-    `<p><strong>${esc(m.name)}</strong> ticked that they are interested in writing an article for the newsletter.</p>
+    `Magazine: ${m.name} would like to write an article`,
+    `<p><strong>${esc(m.name)}</strong> ticked that they are interested in writing an article for the magazine.</p>
 <p>Email: <a href="mailto:${esc(m.email)}">${esc(m.email)}</a><br>
 Business: ${esc(m.business || 'not given')}<br>
 Website: ${esc(m.website || 'not given')}</p>
-<p>Reply to this email to get in touch with them. The list is also in admin under Newsletter.</p>`,
+<p>Reply to this email to get in touch with them. The list is also in admin under Magazine.</p>`,
     'newsletter-contributor',
     m.email
   );
@@ -1388,14 +1388,14 @@ Website: ${esc(m.website || 'not given')}</p>
 
 /** Double opt-in: the person must press the button before they are added to the newsletter. */
 export async function emailNewsletterConfirm(to: string, name: string, token: string) {
-  const link = `https://tlgb.co.uk/newsletter/confirm?t=${encodeURIComponent(token)}`;
+  const link = `https://tlgb.co.uk/magazine/confirm?t=${encodeURIComponent(token)}`;
   await send(
     to,
     'Please confirm your email address',
     `<p>Hi ${esc(name.split(' ')[0] || name)},</p>
-<p>Thanks for signing up to the Little Green Book newsletter. Please press the button to confirm your email address.</p>
+<p>Thanks for signing up to the Little Green Book magazine. Please press the button to confirm your email address.</p>
 <p><a href="${link}" style="display:inline-block;background:#163f27;color:#ffffff;padding:12px 22px;text-decoration:none;border-radius:4px;font-weight:bold">Confirm my subscription</a></p>
-<p>You will not get the newsletter until you do. If you did not sign up, ignore this email and nothing will happen.</p>`,
+<p>You will not get the magazine until you do. If you did not sign up, ignore this email and nothing will happen.</p>`,
     'newsletter-confirm'
   );
 }

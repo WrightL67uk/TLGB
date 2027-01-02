@@ -13,9 +13,9 @@ export default async function AdminNewsletter() {
   return (
     <div>
       <p><Link href="/admin">&larr; Back to listings</Link></p>
-      <h1>Newsletter subscribers</h1>
+      <h1>Magazine subscribers</h1>
       {error && <p className="err big">The newsletter table is not set up yet (migration 044 needs running).</p>}
-      <p><strong>{live}</strong> confirmed, <strong>{pending}</strong> waiting to confirm, <strong>{gone}</strong> unsubscribed. The page address to share is <Link href="/newsletter">tlgb.co.uk/newsletter</Link>.</p>
+      <p><strong>{live}</strong> confirmed, <strong>{pending}</strong> waiting to confirm, <strong>{gone}</strong> unsubscribed. The page address to share is <Link href="/magazine">tlgb.co.uk/magazine</Link>.</p>
       <p><strong>{rows.filter((r) => r.wants_to_write).length}</strong> people have said they would like to write an article.</p>
       <p><a href="/api/admin/newsletter">Download confirmed subscribers (CSV)</a>. Only people who confirmed and have not unsubscribed are included. Only email people from this list.</p>
       <table>

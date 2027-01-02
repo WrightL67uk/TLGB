@@ -20,7 +20,7 @@ const Schema = z.object({
 export async function POST(req: NextRequest) {
   const fd = await req.formData().catch(() => null);
   const src = String(fd?.get('src') ?? '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30) || null;
-  const back = (q: string) => NextResponse.redirect(new URL(`/newsletter?${q}${src ? `&src=${src}` : ''}`, req.url), 303);
+  const back = (q: string) => NextResponse.redirect(new URL(`/magazine?${q}${src ? `&src=${src}` : ''}`, req.url), 303);
   if (!fd) return back('error=' + encodeURIComponent('Something went wrong. Please try again.'));
   if (fd.get('website_url')) return back('sent=1'); // a bot filled the hidden box
   if (!sameOrigin(req)) return back('error=' + encodeURIComponent('Please use the form on this website.'));

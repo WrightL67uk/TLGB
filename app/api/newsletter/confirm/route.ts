@@ -8,7 +8,7 @@ export const runtime = 'nodejs';
 /** The person pressed Confirm on the page their email link opened. */
 export async function POST(req: NextRequest) {
   const fd = await req.formData().catch(() => null);
-  const back = (q: string) => NextResponse.redirect(new URL(`/newsletter/confirm?${q}`, req.url), 303);
+  const back = (q: string) => NextResponse.redirect(new URL(`/magazine/confirm?${q}`, req.url), 303);
   if (!fd || !sameOrigin(req)) return back('state=bad');
   const t = String(fd.get('t') ?? '');
   if (t.length < 20 || t.length > 100) return back('state=bad');

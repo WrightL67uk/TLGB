@@ -85,6 +85,7 @@ export default async function HubPage() {
         { label: 'CIS for landscapers and groundworkers', href: '/guides/cis-for-landscapers-and-groundworkers', note: 'The 20% and 30% deductions, what they come off and how to get money back.', k: 'cis construction industry scheme deduction subcontractor tax gross payment status 20% 30% statement' },
         { label: 'Self assessment for landscapers and groundworkers', href: '/guides/self-assessment-for-landscapers-and-groundworkers', note: 'The 31 January deadline, what to gather and what to do if you are late.', k: 'self assessment tax return 31 january deadline sole trader self employed hmrc records payments on account' },
         { label: 'All guides', href: '/guides', note: 'Every how-to and know-how guide in one list.' },
+        { label: 'Magazine', href: '/magazine', note: 'TLGB In Focus, our free monthly magazine. Read the latest issue or sign up.', k: 'newsletter magazine in focus monthly issue news subscribe' },
         ...HOW_TOS.map((h) => ({ label: `How to: ${h.title}`, href: `/guides/${h.slug}`, note: h.summary, k: 'how to guide help instructions' })),
         { label: 'Finding leads worth chasing', href: '/guides/finding-leads', note: 'Which leads turn into work and how to work each type.' },
         { label: 'Winning tenders and PQQs', href: '/guides/winning-tenders', note: 'Prequalification, pricing to win and getting on approved lists.', k: 'pqq tender bid' },
