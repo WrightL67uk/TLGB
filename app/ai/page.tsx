@@ -47,6 +47,7 @@ export default function AiPage() {
       <p>
         Every business is approved by a person and checked against Companies House, public liability insurance and accreditations. An AI assistant can still make mistakes when summarising, so always check the listing before you hire.
       </p>
+      <p>Members: see the full list of questions you can ask in the <Link href="/guides/ai-assistant">AI assistant guide</Link>.</p>
       <p><Link href="/search">Prefer the website? Search trades here.</Link></p>
     </div>
   );

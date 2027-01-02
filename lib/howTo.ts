@@ -335,6 +335,91 @@ export const HOW_TOS: HowTo[] = [
   },
 
   {
+    slug: 'ai-assistant',
+    group: 'trades',
+    title: 'Ask your AI assistant about your account',
+    summary: 'Connect Claude or another AI assistant to your TLGB account and ask it things like whose ticket runs out next or which payments are overdue.',
+    intro: 'Instead of clicking through pages, you can ask an AI assistant in plain English. It reads your own TLGB account and answers. It can only read, it cannot change anything, and it never touches payments or your card.',
+    sections: [
+      {
+        h: 'Connect it',
+        steps: [
+          'On a computer, open Claude (claude.ai) and go to Settings, then Connectors, then Add custom connector. Other AI assistants have a similar place for custom connectors or MCP servers. The phone app cannot add connectors, but once one is added it works there too.',
+          'Paste this address: https://www.tlgb.co.uk/mcp/member',
+          'When it asks you to sign in, log in with the email on your TLGB membership and choose "Yes, connect it".',
+          'Start a chat and ask a question. The connection lasts 30 days, then you approve it again.',
+        ],
+        tip: 'Use the email your membership is under. If your login email is different, the assistant will tell you that no listing is linked.',
+      },
+      {
+        h: 'Renewals and expiry dates',
+        list: [
+          'What do I need to renew next?',
+          'Whose ticket runs out next?',
+          'Who has a card or ticket expiring in the next 90 days?',
+          'When does my CHAS accreditation expire?',
+          'What is the next accreditation to expire, and on what date?',
+          'When does my public liability insurance run out?',
+          'Does anyone on my team have an expired ticket?',
+        ],
+      },
+      {
+        h: 'Your team',
+        list: [
+          'Show me everyone on my team and the tickets they hold.',
+          'What tickets does Sam have, and when do they expire?',
+          'Who has no tickets recorded at all?',
+        ],
+        p: ['This uses what you have entered under [team and training](/guides/team-training). It is only as complete as your records.'],
+      },
+      {
+        h: 'Your documents',
+        list: [
+          'What is in my compliance pack?',
+          'Which documents have expired or are waiting for a check?',
+          'Which of my documents has the soonest expiry date?',
+        ],
+        p: ['It lists names, dates and check status. It does not open or send the files themselves.'],
+      },
+      {
+        h: 'Getting paid',
+        list: [
+          'Which of my applications are unpaid?',
+          'What is overdue, and what was the final date for payment?',
+          'When is the payment notice due on my latest application?',
+          'Give me the position on each job in my payment tracker.',
+        ],
+        p: ['This reads your [payment tracker](/guides/payment-tracker), so it shows the dates from the Construction Act rules for the applications you have entered. It does not chase anyone or send anything. Paid members only.'],
+      },
+      {
+        h: 'Leads and supplier prices',
+        list: [
+          'Find open tenders that match my trades.',
+          'Any planting tenders I should look at?',
+          'What is the status of my price requests to suppliers?',
+        ],
+        p: ['Leads come from the same daily feed as the [leads page](/leads), matched to the trades on your listing. Leads are for paid members.'],
+      },
+      {
+        h: 'Your listing',
+        list: [
+          'Is my listing live, and what does it show?',
+          'What trades and accreditations are on my listing?',
+        ],
+      },
+      {
+        h: 'Good to know',
+        list: [
+          'It can read, never change. To update anything, use your account on the website.',
+          'AI assistants can make mistakes when they summarise. Check an important date on your account before you act on it.',
+          'Only you can see your own account through it, and only while you have it connected.',
+          'Not a member but want to find a checked trade or supplier? There is a free public version too. See [connect TLGB to your AI assistant](/ai).',
+        ],
+      },
+    ],
+    cta: [{ label: 'Connect your assistant', href: '/ai' }, { label: 'Log in to your account', href: '/login' }],
+  },
+  {
     slug: 'main-contractors',
     group: 'contractors',
     title: 'Using TLGB as a main contractor',
