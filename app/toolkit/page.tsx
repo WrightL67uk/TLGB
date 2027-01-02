@@ -5,9 +5,18 @@ import '../resources.css';
 
 export const metadata = {
   alternates: { canonical: '/toolkit' },
-  title: 'Toolkit | The Little Green Book',
-  description: 'Tools for landscaping and external works businesses: get estimates from suppliers, payment date calculator, supply chain finder, document signing, accreditation help and Word templates.',
+  title: 'Contractor toolkit: calculators, templates and guides | TLGB',
+  description: 'Toolkit and contractor guides for landscaping and external works businesses: payment date and day rate calculators, supply chain finder, document signing, Word templates and how-to guides.',
 };
+
+const GUIDE_LINKS = [
+  { href: '/guides/finding-leads', title: 'Finding leads worth chasing', text: 'Which leads turn into work, and how to work each type.' },
+  { href: '/guides/winning-tenders', title: 'Winning tenders and PQQs', text: 'Prequalification, pricing to win and getting onto contractors’ approved lists.' },
+  { href: '/guides/landscaping-insurance', title: 'Insurance for landscapers', text: 'Public liability, employers liability and professional indemnity, and what clients ask to see.' },
+  { href: '/guides/chas-smas-constructionline', title: 'CHAS vs SMAS vs Constructionline', text: 'What each accreditation covers and which to get first.' },
+  { href: '/guides/cis-for-landscapers-and-groundworkers', title: 'CIS for landscapers and groundworkers', text: 'The 20% and 30% deductions, what they are taken from and how to get money back.' },
+  { href: '/guides/retention-ban', title: 'The retention ban', text: 'Where the law has got to, when it could start and what to do now.' },
+];
 
 const TOOLS = [
   { href: '/account/quotes', title: 'Estimates', text: 'Send one plant or materials list to several suppliers and compare their prices side by side. For members.', tag: 'Members' },
@@ -32,8 +41,8 @@ const MEMBER_TOOLS = [
 export default function ToolkitPage() {
   return (
     <div>
-      <h1>Toolkit</h1>
-      <p className="lead">The tools that save you time and paperwork. Guides on how to use them are in <Link href="/guides">Guides</Link>.</p>
+      <h1>Contractor toolkit</h1>
+      <p className="lead">The tools that save you time and paperwork, plus our <Link href="/guides">contractor guides</Link> on leads, tenders, insurance and accreditation.</p>
 
       <section style={{ marginBottom: 28 }}>
         <h2 style={{ color: 'var(--forest)', marginBottom: 4 }}>Tools and finders</h2>
@@ -48,6 +57,14 @@ export default function ToolkitPage() {
         <p className="muted" style={{ margin: '0 0 12px' }}>Included with membership. You will be asked to log in.</p>
         <div className="guide-index">
           {MEMBER_TOOLS.map((k) => <Link key={k.href} href={k.href}><h2>{k.title}</h2><p>{k.text}</p></Link>)}
+        </div>
+      </section>
+
+      <section style={{ marginBottom: 28 }}>
+        <h2 style={{ color: 'var(--forest)', marginBottom: 4 }}>Contractor guides</h2>
+        <p className="muted" style={{ margin: '0 0 12px' }}>Plain guides for landscaping and external works contractors. <Link href="/guides">See all contractor guides</Link>.</p>
+        <div className="guide-index">
+          {GUIDE_LINKS.map((k) => <Link key={k.href} href={k.href}><h2>{k.title}</h2><p>{k.text}</p></Link>)}
         </div>
       </section>
 

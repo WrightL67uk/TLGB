@@ -2,6 +2,12 @@
 
 Newest first. One entry per run: date, what changed, the measure before and after, commit, and anything Ed needs to do.
 
+## 2027-01-02
+- Search Console, 1 Sep to 30 Dec (live, via Composio): whole site 21 clicks, 2,205 impressions, average position 35.3. "contractor guides" is shown at /toolkit (17 impressions, position 22.9) as well as /guides (17 at 65.5), 0 clicks. /toolkit was titled "Toolkit | The Little Green Book" and had one plain link to the guides.
+- Change: /toolkit now has the title "Contractor toolkit: calculators, templates and guides | TLGB" (60 characters), a new description, the H1 "Contractor toolkit", and a "Contractor guides" section with six guide links (leads, tenders, insurance, CHAS/SMAS/Constructionline, CIS, retention ban) and a link to /guides. No prices or invented figures.
+- Measure (code): links from /toolkit to guide pages, 1 to 8; pages with a title that names contractor guides, 1 (/guides) to 2 (/guides and /toolkit). Baseline: 0 clicks, position 22.9 for "contractor guides" on /toolkit. Not a ranking or traffic claim.
+- Left alone: "local landscaping supplier" 89 at 65 and many town queries on /suppliers (changed 22 Dec; town pages would be thin); /landscaping-subcontractors "landscape subcontractor" 42 at 73 (changed 21 Dec); "garden design insurance" 29 at 19 (changed 20 and 25 Dec); January review.
+
 ## 2027-01-01
 - Search Console, 1 Sep to 29 Dec (live, via Composio): whole site 19 clicks, 2,077 impressions, average position 35.4. /guides/choosing-a-landscaping-supplier is shown 60 times at position 6.3 with 0 clicks, mostly for "examples for choosing a supplier at a landscaping business" (29 impressions, position 5.8), plus "how to choose a landscaper" (4 at 13.5) and "how to find suppliers for your landscaping business" (2 at 16.5). The page had no example and no FAQ for these.
 - Change: the guide now has the title "Choosing a landscaping supplier: questions and example | TLGB" (61 characters), a new description (158 characters), a worked example section (choosing a topsoil supplier, method only, no prices or figures, stated as an illustration) and three new FAQs (best practice, finding suppliers for a landscaping business, landscaper versus supplier with a pointer to the subcontractor guide), which also feed the FAQ structured data. dateModified updated.
