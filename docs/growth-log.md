@@ -2,6 +2,12 @@
 
 Newest first. One entry per run.
 
+## 2027-01-02
+- Added a free guide, "Starting out self-employed as a landscaper or groundworker" (/guides/starting-out-self-employed-landscaper): an eight step checklist (tell HMRC, CIS, insurance, day rate, simple records, accreditations, first work, getting paid) that links to the existing guides and calculators, plus common mistakes and six FAQs. It ends with the group invite ("Just started out, or been at it a few years and got a tip for someone who has?"). It is linked from the guides index, the all pages menu and the sitemap.
+- Why: January is when people go self-employed, and newer subcontractors are the people the group helps most. It pulls the CIS, tax, insurance and day rate guides together for a real search, and gives experienced trades a reason to join and answer. It gives no rates, thresholds or penalty amounts (those are on GOV.UK) and claims nothing about member numbers or activity.
+- Page: https://www.tlgb.co.uk/guides/starting-out-self-employed-landscaper
+- Not yet used: a monthly "best answer" post naming members (only with their say so); a QR code for printed handouts if Ed has any.
+
 ## 2027-01-01
 - Wrote a "tax return week" thread for Ed to paste into the group (no site change). Text below.
 - Why: the 31 January online deadline is a month away and the free self assessment guide (/guides/self-assessment-for-landscapers-and-groundworkers) went live yesterday, so the thread gives that guide a home in the group and a reason for newer subcontractors to join and ask. It asks for tips and what people wish they had known, not amounts or personal figures, and it gives no tax advice. It claims nothing about member numbers or activity.

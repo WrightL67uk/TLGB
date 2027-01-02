@@ -23,6 +23,7 @@ const KNOW_HOW = [
   { href: '/guides/hoggin', title: 'Hoggin', text: 'What hoggin is, where it is used for paths and drives, its limits and what to ask a supplier.' },
   { href: '/guides/cis-for-landscapers-and-groundworkers', title: 'CIS for landscapers and groundworkers', text: 'The 20% and 30% deductions, what they are taken from and how to get money back.' },
   { href: '/guides/self-assessment-for-landscapers-and-groundworkers', title: 'Self assessment for landscapers and groundworkers', text: 'The 31 January deadline, what to gather and what to do if you are late.' },
+  { href: '/guides/starting-out-self-employed-landscaper', title: 'Starting out self-employed', text: 'A checklist for going self-employed in landscaping or groundworks: HMRC, CIS, insurance, day rate and first work.' },
   { href: '/guides/retention-ban', title: 'The retention ban', text: 'Where the law has got to, when it could start and what to do now.' },
 ];
 
