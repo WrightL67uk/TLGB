@@ -38,7 +38,7 @@ export default async function HowToPage({ params }: { params: Promise<{ slug: st
       <GuideLd slug={h.slug} title={h.title} description={h.summary} />
       <p className="small muted"><Link href="/guides">Guides</Link> · {group?.title}</p>
       <h1>{h.title}</h1>
-      <p className="lead">{h.intro}</p>
+      <p className="lead"><Text s={h.intro} /></p>
       {h.sections.map((s) => (
         <section key={s.h}>
           <h2>{s.h}</h2>

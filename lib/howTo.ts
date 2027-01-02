@@ -339,13 +339,13 @@ export const HOW_TOS: HowTo[] = [
     group: 'trades',
     title: 'Ask your AI assistant about your account',
     summary: 'Connect Claude or another AI assistant to your TLGB account and ask it things like whose ticket runs out next or which payments are overdue.',
-    intro: 'Instead of clicking through pages, you can ask an AI assistant in plain English. It reads your own TLGB account and answers. It can only read, it cannot change anything, and it never touches payments or your card.',
+    intro: 'Important: there are two separate AI connectors. This guide is for the members-only one (address ending /mcp/member), which reads your own account. The free public one (address ending /mcp) only finds trades and suppliers and knows nothing about your account. See [both connectors](/ai). Instead of clicking through pages, you can ask an AI assistant in plain English. It reads your own TLGB account and answers. It can only read, it cannot change anything, and it never touches payments or your card.',
     sections: [
       {
         h: 'Connect it',
         steps: [
           'On a computer, open Claude (claude.ai) and go to Settings, then Connectors, then Add custom connector. Other AI assistants have a similar place for custom connectors or MCP servers. The phone app cannot add connectors, but once one is added it works there too.',
-          'Paste this address: https://www.tlgb.co.uk/mcp/member',
+          'Paste this address, and make sure it ends in /mcp/member: https://www.tlgb.co.uk/mcp/member',
           'When it asks you to sign in, log in with the email on your TLGB membership and choose "Yes, connect it".',
           'Start a chat and ask a question. The connection lasts 30 days, then you approve it again.',
         ],
